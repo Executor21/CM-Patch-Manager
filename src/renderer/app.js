@@ -265,8 +265,8 @@ async function init() {
     else if (a === 'tabHistory') tab('history');
     else if (a === 'themeDark') setTheme('dark');
     else if (a === 'themeLight') setTheme('light');
-    else if (a === 'about') showModal('<b>CM Patch Manager ' + esc(INFO.version) + '</b><br>Shows which patches the original Championship Manager 01/02 exe (cm0102.exe 3.9.68) has, puts patches in and takes them out after checking every old byte, and finds changes that no known patch explains.<br><br>'
-      + 'Patches: CM0102Patcher by Nick (with work by Tapani, Saturn, xeno and the champman0102.co.uk community) and the .patch files of the community, by their authors. Function names: cm0102 function map (Bosman Edition project, by maxevans60). Disassembly: Capstone.<br><br>Code: MIT licence, Executor21.');
+    else if (a === 'about') showModal('<b>CM Patch Manager</b><br>Version ' + esc(INFO.version) + '<br><br>Shows which patches the original Championship Manager 01/02 exe (cm0102.exe 3.9.68) has, puts patches in and takes them out after checking every old byte, and finds changes that no known patch explains.<br><br>'
+      + 'Patches: CM0102Patcher by Nick (with work by Tapani, Saturn, xeno and the champman0102.co.uk community) and the .patch files of the community, by their authors. Function names: cm0102 function map (Bosman Edition project, by maxevans60). Disassembly: Capstone.<br><br>Free and open source software (MIT license): everyone can take the code.<br><a href="https://github.com/Executor21/CM-Patch-Manager" target="_blank">github.com/Executor21/CM-Patch-Manager</a><br><br>\u00a9 2026 Executor21');
   });
   renderExe(); renderUnknown();
   if (s.exe) { const r = await window.api.describe(s.exe); if (r) load(r); }

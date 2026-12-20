@@ -33,30 +33,30 @@ const send = (action) => { if (win && !win.isDestroyed()) win.webContents.send('
 function buildMenu() {
   Menu.setApplicationMenu(Menu.buildFromTemplate([
     { label: '&File', submenu: [
-      { label: '&Open cm0102.exe...', accelerator: 'CmdOrCtrl+O', click: () => send('open') },
-      { label: 'Open the game &folder', click: () => send('openFolder') },
+      { label: '&Open cm0102.exe…', accelerator: 'CmdOrCtrl+O', click: () => send('open') },
+      { label: 'Open The Game &Folder', click: () => send('openFolder') },
       { type: 'separator' },
-      { label: 'Choose the &original exe for the comparison...', click: () => send('chooseOriginal') },
-      { label: '&Add a .patch file...', click: () => send('addPatch') },
+      { label: 'Choose The &Original Exe For The Comparison…', click: () => send('chooseOriginal') },
+      { label: '&Add A .patch File…', click: () => send('addPatch') },
       { type: 'separator' },
-      { label: '&Save the report...', accelerator: 'CmdOrCtrl+S', click: () => send('report') },
-      { label: 'Save the unknown changes as a &.patch file...', click: () => send('exportUnknown') },
+      { label: '&Save The Report…', accelerator: 'CmdOrCtrl+S', click: () => send('report') },
+      { label: 'Save The Unknown Changes As A &.patch File…', click: () => send('exportUnknown') },
       { type: 'separator' },
       { label: 'E&xit', click: () => app.quit() },
     ] },
     { label: '&Edit', submenu: [
-      { label: '&Undo the last change', accelerator: 'CmdOrCtrl+Z', click: () => send('undo') },
-      { label: '&Restore the backup', click: () => send('restore') },
+      { label: '&Undo The Last Change', accelerator: 'CmdOrCtrl+Z', click: () => send('undo') },
+      { label: '&Restore The Backup', click: () => send('restore') },
       { type: 'separator' },
-      { label: '&Scan again', accelerator: 'F5', click: () => send('rescan') },
+      { label: '&Scan Again', accelerator: 'F5', click: () => send('rescan') },
     ] },
     { label: '&View', submenu: [
       { label: '&Patches', accelerator: 'CmdOrCtrl+1', click: () => send('tabPatches') },
-      { label: '&Unknown changes', accelerator: 'CmdOrCtrl+2', click: () => send('tabUnknown') },
+      { label: '&Unknown Changes', accelerator: 'CmdOrCtrl+2', click: () => send('tabUnknown') },
       { label: '&History', accelerator: 'CmdOrCtrl+3', click: () => send('tabHistory') },
       { type: 'separator' },
-      { label: '&Dark theme', click: () => send('themeDark') },
-      { label: '&Light theme', click: () => send('themeLight') },
+      { label: '&Dark Theme', click: () => send('themeDark') },
+      { label: '&Light Theme', click: () => send('themeLight') },
     ] },
     { label: '&Help', submenu: [{ label: '&About ' + APP_NAME, click: () => send('about') }] },
   ]));
@@ -72,7 +72,7 @@ function createWindow() {
   if (s.maximized) win.maximize();
   buildMenu();
   win.loadFile(path.join(__dirname, 'src', 'renderer', 'index.html'));
-  win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+  win.webContents.setWindowOpenHandler(({ url }) => { if (/^https:\/\/github\.com\/Executor21\//.test(url)) shell.openExternal(url); return { action: 'deny' }; });
   win.webContents.on('will-navigate', (e) => e.preventDefault());
   win.on('close', () => {
     const cur = readSettings();
@@ -177,7 +177,7 @@ function runScan() {
 ipcMain.handle('settings:get', () => readSettings());
 ipcMain.handle('settings:set', (_e, p) => patchSettings(p));
 ipcMain.handle('app:info', () => ({
-  version: app.getVersion(),
+  version: app.getVersion().replace(/\.0$/, ''),
   patches: cat.CATALOG.filter(p => !p.hidden).map(p => ({ id: p.id, name: p.name, source: p.source, group: p.group || 'Other', desc: p.desc || '', note: p.note || '', file: p.file || '',
     bytes: p.runs.reduce((s, r) => s + r.nw.length, 0), edits: p.runs.length, expand: !!p.needsExpanded, user: !!p.user,
     needs: cat.relations.needs(p.id), clash: cat.relations.clash(p.id), neededBy: cat.relations.neededBy(p.id), oldDiffers: p.runs.some(r => r.fo) })),

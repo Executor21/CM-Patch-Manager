@@ -15,3 +15,7 @@
 ## 1.2.0
 - Four patches made from the Rust CM0102 v2.0 bug list (the list gives the place and the cause of each bug; the bytes were worked out from the original code, not tested in game): Penalty Shootout Taker Fix (signed kick counter, 0x6BE931), Injury Pace Loss Fix (acceleration instead of pace, 0x62BBF3 and 0x62BC0A), Ban Appeal Days Cut Fix (0x5570BC), Club History Competition Order Fix (comparison always returned 1, 0x444516). Group: Bug fixes. The other bugs of the list need more code or are not worth a patch; the list is in the project files (CM Patch Manager/rust-v2).
 - Every patch name now starts each word with a capital letter, and every patch has a description of what it does for the player (`tools/catalog-texts.js`). Descriptions marked "Description from the patch name" were written from the name and the code area, not from a readme.
+
+## 1.3
+- **One look for all the tools.** The same About window everywhere (name, version, short description, free and open source note with a link to the repository, and `© 2026 Executor21` last). Every label, button and heading starts each word with a capital letter, menus included.
+- Rounded version number (1.3).
