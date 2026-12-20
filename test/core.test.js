@@ -119,3 +119,21 @@ test('the colour changers of the forum: the two goalkeeper kit patches and the t
   const plan = cat.planApply(orig, ['fo:Dynamic goalkeeper kit colours v2', 'pf:Two Independent Goalkeeper Kit Colors']);
   assert.ok(!plan.ok);
 });
+
+test('every patch name starts every word with a capital letter and every patch has a description', () => {
+  for (const p of cat.CATALOG) {
+    for (const w of p.name.split(' ')) {
+      const m = /[A-Za-z]/.exec(w);
+      if (m && /^[^A-Za-z0-9]*[A-Za-z]/.test(w)) assert.ok(/^[^A-Za-z0-9]*[A-Z]/.test(w), p.id + ': "' + w + '" in "' + p.name + '"');
+    }
+    assert.ok(p.desc && p.desc.length >= 30, p.id + ' has no real description');
+  }
+});
+
+test('the four Rust v2.0 patches are in the catalog with the original bytes they replace', { skip }, () => {
+  for (const id of ['rust:penaltytaker', 'rust:injurypace', 'rust:appealdays', 'rust:historyorder']) {
+    const p = cat.CATALOG.find(x => x.id === id);
+    assert.ok(p, id);
+    for (const [o, ov] of p.edits) assert.strictEqual(Buffer.from(orig.subarray(o, o + ov.length / 2)).toString('hex'), ov, id);
+  }
+});

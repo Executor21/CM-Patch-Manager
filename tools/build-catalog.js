@@ -157,5 +157,6 @@ for (const [f, p] of [...files].sort()) {
   }
   flush();
 }
+require('./finish-catalog').finish(catalog, orig);   // Rust v2.0 patches, descriptions, Title Case names
 fs.writeFileSync(path.join(__dirname, '..', 'data', 'catalog.json'), JSON.stringify(catalog));
 console.log(catalog.length, 'patches;', catalog.map(c => c.id + ':' + c.edits.length + (c.oldMismatch ? '!' + c.oldMismatch : '')).join(' '));
