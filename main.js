@@ -178,7 +178,7 @@ ipcMain.handle('settings:get', () => readSettings());
 ipcMain.handle('settings:set', (_e, p) => patchSettings(p));
 ipcMain.handle('app:info', () => ({
   version: app.getVersion(),
-  patches: cat.CATALOG.filter(p => !p.hidden).map(p => ({ id: p.id, name: p.name, source: p.source, desc: p.desc || '', note: p.note || '', file: p.file || '',
+  patches: cat.CATALOG.filter(p => !p.hidden).map(p => ({ id: p.id, name: p.name, source: p.source, group: p.group || 'Other', desc: p.desc || '', note: p.note || '', file: p.file || '',
     bytes: p.runs.reduce((s, r) => s + r.nw.length, 0), edits: p.runs.length, expand: !!p.needsExpanded, user: !!p.user,
     needs: cat.relations.needs(p.id), clash: cat.relations.clash(p.id), neededBy: cat.relations.neededBy(p.id), oldDiffers: p.runs.some(r => r.fo) })),
 }));

@@ -1,5 +1,5 @@
 # Patches read from the champman0102 forum (see NOTICE.md). Format: "## name | source | description", then lines "OFFSET OLD [OLD...] -> NEW [NEW...]" (hex, file offsets).
-## Training Level Fix | Forum: melanzalko | Facility description thresholds (285 / 435 / 585 / 950): all clubs keep their training level. Made for an exe patched with Nick's CM0102Patcher.
+## Training Level Fix | Forum: melanzalko | Facility description thresholds (285 / 435 / 585 / 950): all clubs keep their training level. Made for an exe patched with Nick's CM0102Patcher. | Economy and board
 61532 90 -> 1D
 61533 01 -> 01
 61552 58 -> B3
@@ -8,23 +8,23 @@
 61573 03 -> 02
 61592 E8 -> B6
 61593 03 -> 03
-## Financial Board Status Fix | Forum: melanzalko | Board status "Secure" about 70M and "Rich" about 150M (reputation 17 / 20).
+## Financial Board Status Fix | Forum: melanzalko | Board status "Secure" about 70M and "Rich" about 150M (reputation 17 / 20). | Economy and board
 1986EE 70 -> 98
 1986EF 17 -> 93
 198716 04 -> 38
 198717 29 -> 95
-## Percentage of next sale max 50% | Forum: melanzalko | The percentage of the next sale in a contract can go up to 50% (a button above 25%); davdav's final byte.
+## Percentage of next sale max 50% | Forum: melanzalko | The percentage of the next sale in a contract can go up to 50% (a button above 25%); davdav's final byte. | Economy and board
 4EDB67 19 -> 32
-## Smooth Dividend (taxation) threshold | Forum: melanzalko | Bypasses the chairman's random decisions on dividends and sets the threshold to 4 (1-8; original 3).
+## Smooth Dividend (taxation) threshold | Forum: melanzalko | Bypasses the chairman's random decisions on dividends and sets the threshold to 4 (1-8; original 3). | Economy and board
 19DB0C 74 -> EB
 19DCBB C1 -> 6B
 19DCBC E0 -> C0
 19DCBD 03 -> 04
-## Pitch condition on Next Match screen | Forum: melanzalko | Shows the pitch condition forecast (13 days) on the Next Match screen.
+## Pitch condition on Next Match screen | Forum: melanzalko | Shows the pitch condition forecast (13 days) on the Next Match screen. | Screens and menus
 5E8C3 0F 85 1C 01 00 00 -> EB 09 90 90 90 90
 5E8CE 0F 85 11 01 00 00 -> EB 04 90 90 90 90
 5E920 06 -> 02
-## Menu Buttons Remove Borders | Forum: melanzalko | Main menu, submenus and Enter Name buttons without borders (byte 22 becomes 02 in 8 places).
+## Menu Buttons Remove Borders | Forum: melanzalko | Main menu, submenus and Enter Name buttons without borders (byte 22 becomes 02 in 8 places). | Screens and menus
 1ED5D0 22 -> 02
 1ED5F1 22 -> 02
 18FBFD 22 -> 02
@@ -33,14 +33,194 @@
 421114 22 -> 02
 42120F 22 -> 02
 421313 22 -> 02
-## Season Tickets -> Sponsorship (text) | Forum: melanzalko | Renames the finance column text (16 bytes). Optional; Here2Win79 disagreed with the name.
+## Season Tickets -> Sponsorship (text) | Forum: melanzalko | Renames the finance column text (16 bytes). Optional; Here2Win79 disagreed with the name. | Texts
 58FA94 -> 20 20 53 70 6F 6E 73 6F 72 73 68 69 70 00 00 00
-## Leinster Senior Cup 13th club overrun | Forum: Known bugs (untested) | Code reading by Rudi Assauer, not tested in the game: the comparison allows one club too many.
+## Leinster Senior Cup 13th club overrun | Forum: Known bugs (untested) | Code reading by Rudi Assauer, not tested in the game: the comparison allows one club too many. | Bug fixes
 236B8E 4E -> 48
-## "Wants first team football" story never fires | Forum: Known bugs (untested) | Code reading by Rudi Assauer, not tested in the game: the day-of-week test ((day%7)+id==0) is rewritten.
+## "Wants first team football" story never fires | Forum: Known bugs (untested) | Code reading by Rudi Assauer, not tested in the game: the day-of-week test ((day%7)+id==0) is rewritten. | Bug fixes
 1D2485 0F BF 05 90 2C AE 00 99 B9 07 00 00 00 F7 F9 03 55 00 -> 0F BF 05 90 2C AE 00 03 45 00 99 6A 07 59 F7 F9 85 D2
-## FA request allowance order | Forum: Known bugs (untested) | Code reading by Rudi Assauer, not tested in the game: the FA request allowance is always 3 above reputation 3250; the two tests are swapped.
+## FA request allowance order | Forum: Known bugs (untested) | Code reading by Rudi Assauer, not tested in the game: the FA request allowance is always 3 above reputation 3250; the two tests are swapped. | Bug fixes
 2A9F3A 66 3D B2 0C -> 66 3D 46 1E
 2A9F40 B1 03 -> B1 07
 2A9F56 66 3D 46 1E -> 66 3D B2 0C
 2A9F5C B1 07 -> B1 03
+## Assistant comment on a fine repeats daily | Forum: Known bugs (untested) | Code reading by Rudi Assauer, not tested in the game: the assistant's comment on a fine uses the wrong register, so it repeats every day. | Bug fixes
+1A5918 8B 4C 24 10 -> 8B CE 90 90
+## "Install seats" enlarges the stadium | Forum: Known bugs (untested) | Code reading by Rudi Assauer, not tested in the game: installing seats also raised the capacity instead of only converting terraces. | Bug fixes
+19D7FD 89 53 3C -> 90 90 90
+## Background players processed only 3 days a year | Forum: Known bugs (untested) | Code reading by Rudi Assauer, not tested in the game: the test (day%7)+id==0 has the wrong operator precedence; the fix makes it (day+id)%7. | Bug fixes
+1CE483 8B C7 B9 07 00 00 00 99 F7 F9 0F BF 05 90 2C AE 00 03 D0 -> 0F BF 05 90 2C AE 00 03 C7 B9 07 00 00 00 99 F7 F9 85 D2
+## Assistant negative training reports never appear | Forum: Known bugs (untested) | Code reading by Rudi Assauer, not tested in the game: same precedence error, modulo 14. | Bug fixes
+1CF23C 0F BF 05 90 2C AE 00 99 B9 0E 00 00 00 F7 F9 03 55 00 -> 0F BF 05 90 2C AE 00 03 45 00 99 6A 0E 59 F7 F9 85 D2
+## "Upset manager signed a rival" fades too slowly | Forum: Known bugs (untested) | Code reading by Rudi Assauer, not tested in the game: same precedence error, modulo 10. | Bug fixes
+1CF890 0F BF 05 90 2C AE 00 99 B9 0A 00 00 00 F7 F9 03 55 00 -> 0F BF 05 90 2C AE 00 03 45 00 99 6A 0A 59 F7 F9 85 D2
+## "Feels he deserves more pay" almost never arises | Forum: Known bugs (untested) | Code reading by Rudi Assauer, not tested in the game: same precedence error, modulo 7. | Bug fixes
+1CFBE8 8B 45 00 B9 07 00 00 00 99 F7 F9 0F BF 05 90 2C AE 00 03 D0 -> 0F BF 05 90 2C AE 00 03 45 00 B9 07 00 00 00 99 F7 F9 85 D2
+## Referee name fix | Forum: Offsets (davdav) | Changes two bytes in the referee name code (0x39D099, 0x39D09A). Reported on the forum; not tested by this tool. | Bug fixes
+39D099 C3 CB -> 13 D1
+## Staff transfer status text: "Set Transfer Status" | Forum: melanzalko | Renames "Set Staff Transfer Status" to "Set Transfer Status" (padded with empty bytes). | Texts
+6A0DEC 53 65 74 20 53 74 61 66 66 20 54 72 61 6E 73 66 65 72 20 53 74 61 74 75 73 -> 53 65 74 20 54 72 61 6E 73 66 65 72 20 53 74 61 74 75 73 00 00 00 00 00 00
+## "Non-Playing Staff" -> "Team Staff" (text) | Forum: melanzalko | Renames the staff heading "Non-Playing Staff" to "Team Staff". | Texts
+58FF14 4E 6F 6E 2D 50 6C 61 79 69 6E 67 20 53 74 61 66 66 -> 54 65 61 6D 20 53 74 61 66 66 00 00 00 00 00 00 00
+## Club info "Stats" -> "Facts" (text) | Forum: melanzalko | Club information screen says "Facts"; the match screen keeps "Stats" (the pointer 0x56F85 goes to a new text at 0x58FF74). | Texts
+58EE70 20 53 74 61 74 73 -> 20 46 61 63 74 73
+18FF74 90 90 90 90 90 90 90 -> 20 53 74 61 74 73 00
+56F85 70 EE 98 -> 74 FF 58
+## Menu banner colour | Forum: melanzalko | One colour (default dark purple) for the banners of the main menu and setup screens, kept in a code cave. | Colours and kits | The patch writes its colour into a table area at 0x57FF00 (file). The forum post lists 00 as the old bytes there; the original 3.9.68 exe holds other data in that area. It works for its author, but is not tested by this tool in the game.
+18F8B6 56 55 53 B9 50 44 B7 00 -> E8 55 06 3F 00 90 90 90
+41BB1D A8 31 AE -> 00 FF 97
+41D0D6 A8 31 AE -> 00 FF 97
+41E935 A8 31 AE -> 00 FF 97
+41EE2F A8 31 AE -> 00 FF 97
+41F1EF A8 31 AE -> 00 FF 97
+41F7B9 A8 31 AE -> 00 FF 97
+41F7F8 A8 31 AE -> 00 FF 97
+41F952 A8 31 AE -> 00 FF 97
+41FF49 A8 31 AE -> 00 FF 97
+420FBA A8 31 AE -> 00 FF 97
+421AD2 A8 31 AE -> 00 FF 97
+4222B5 A8 31 AE -> 00 FF 97
+422AF4 A8 31 AE -> 00 FF 97
+422D73 A8 31 AE -> 00 FF 97
+422E06 A8 31 AE -> 00 FF 97
+422EFC A8 31 AE -> 00 FF 97
+423208 A8 31 AE -> 00 FF 97
+423455 A8 31 AE -> 00 FF 97
+42376A A8 31 AE -> 00 FF 97
+423B17 EA BD AE -> 00 FF 97
+425D9E A8 31 AE -> 00 FF 97
+426940 A8 31 AE -> 00 FF 97
+426AD9 A8 31 AE -> 00 FF 97
+426D58 A8 31 AE -> 00 FF 97
+4395A0 A8 31 AE -> 00 FF 97
+57FF00 00 00 -> 0C 38
+57FF10 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 -> 58 0F B7 1D 00 FF 97 00 56 55 53 B9 50 44 B7 00 50 C3
+## Menu banner font colour | Forum: melanzalko | One colour (default dark graphite) for the text of the menu and setup banners. | Colours and kits | Five offsets of the forum post (41F7B3, 41F7F1, 422DFF, 423201, 423763) do not hold the instruction in 3.9.68; it is a few bytes later (41F7C0, 41F804, 422E0D, 42320F, 423771), and this tool writes there. The patch writes its colour into a table area at 0x57FF00 (file). The forum post lists 00 as the old bytes there; the original 3.9.68 exe holds other data in that area. It works for its author, but is not tested by this tool in the game.
+18F85C E8 AF F7 26 00 -> E8 5A 07 3F 00
+41BB16 84 31 AE -> CE FF 97
+41D0CF 84 31 AE -> CE FF 97
+41E92E 84 31 AE -> CE FF 97
+41EE28 84 31 AE -> CE FF 97
+41F1E8 84 31 AE -> CE FF 97
+41F7C0 84 31 AE -> CE FF 97
+41F804 84 31 AE -> CE FF 97
+41F94B 84 31 AE -> CE FF 97
+41FF42 84 31 AE -> CE FF 97
+420FB3 84 31 AE -> CE FF 97
+421ACC 84 31 AE -> CE FF 97
+4222AE 84 31 AE -> CE FF 97
+422AED 84 31 AE -> CE FF 97
+422E0D 84 31 AE -> CE FF 97
+422EF5 84 31 AE -> CE FF 97
+42320F 84 31 AE -> CE FF 97
+42344E 84 31 AE -> CE FF 97
+423771 84 31 AE -> CE FF 97
+423B11 84 31 AE -> CE FF 97
+425D97 84 31 AE -> CE FF 97
+426946 84 31 AE -> CE FF 97
+426AD2 84 31 AE -> CE FF 97
+426D51 84 31 AE -> CE FF 97
+439598 84 31 AE -> CE FF 97
+57FFBB 00 00 00 00 00 00 00 00 00 00 -> 0F B7 05 CE FF 97 00 C2 04 00
+57FFCE 00 00 -> 04 21
+## Game Settings window colour | Forum: melanzalko | Background of the Game Settings window (default dark grey 28 28 28). | Colours and kits
+423AB0 00 -> 28
+423AB5 38 -> 28
+423AB9 00 -> 28
+## Game Settings header colour | Forum: melanzalko | Background of the Game Settings header (default purple). | Colours and kits
+423B16 A1 EA BD AE 00 -> B8 0C 38 90 90
+## Game Settings arrow buttons colour | Forum: melanzalko | Colour of the four arrow buttons (Language, Currency, Fonts, Auto Save). | Colours and kits | The patch writes its colour into a table area at 0x57FF00 (file). The forum post lists 00 as the old bytes there; the original 3.9.68 exe holds other data in that area. It works for its author, but is not tested by this tool in the game.
+423D9F EA BD AE -> 02 FF 97
+423E01 EA BD AE -> 02 FF 97
+423F9D EA BD AE -> 02 FF 97
+424008 EA BD AE -> 02 FF 97
+424137 EA BD AE -> 02 FF 97
+424D1D EA BD AE -> 02 FF 97
+424D87 EA BD AE -> 02 FF 97
+57FF02 00 00 -> D3 68
+## Game Settings pitch and lines colour | Forum: melanzalko | Colour of the pitch and lines shown in Game Settings (the tactics pitch stays green). | Colours and kits | The patch writes its colour into a table area at 0x57FF00 (file). The forum post lists 00 as the old bytes there; the original 3.9.68 exe holds other data in that area. It works for its author, but is not tested by this tool in the game.
+423CEB E8 10 89 08 00 83 C4 2C 83 C5 05 -> E8 40 C2 15 00 E8 67 C2 15 00 90
+4AC675 8B F8 8B 44 24 7C -> E8 FA 38 0D 00 90
+57FF04 00 00 00 00 00 00 -> 86 31 45 29 08 42
+57FF30 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 -> 66 A1 04 FF 97 00 66 A3 34 1F DE 00 66 A1 06 FF 97 00 66 A3 24 1E DE 00 C6 05 20 1E DE 00 03 C6 05 F8 1F DE 00 01 E9 A5 C6 F2 FF
+57FF5C 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 -> 58 83 C4 2C 83 C5 05 C6 05 20 1E DE 00 00 C6 05 F8 1F DE 00 00 FF E0
+57FF74 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 -> 8B F8 8B 84 24 80 00 00 00 80 3D F8 1F DE 00 01 75 07 0F B7 3D 08 FF 97 00 C3
+## Game Settings options font colour | Forum: melanzalko | Colour of the option text in Game Settings (default light orange instead of green). | Colours and kits | The patch writes its colour into a table area at 0x57FF00 (file). The forum post lists 00 as the old bytes there; the original 3.9.68 exe holds other data in that area. It works for its author, but is not tested by this tool in the game.
+424487 C4 6E DD -> 0A FF 97
+4244F6 C4 6E DD -> 0A FF 97
+424565 C4 6E DD -> 0A FF 97
+42460B C4 6E DD -> 0A FF 97
+424674 C4 6E DD -> 0A FF 97
+424717 C4 6E DD -> 0A FF 97
+424785 C4 6E DD -> 0A FF 97
+424828 C4 6E DD -> 0A FF 97
+42489A C4 6E DD -> 0A FF 97
+424952 C4 6E DD -> 0A FF 97
+42497A C4 6E DD -> 0A FF 97
+4249E0 C4 6E DD -> 0A FF 97
+424A08 C4 6E DD -> 0A FF 97
+424A69 C4 6E DD -> 0A FF 97
+424A91 C4 6E DD -> 0A FF 97
+424B28 C4 6E DD -> 0A FF 97
+424B54 C4 6E DD -> 0A FF 97
+424BB5 C4 6E DD -> 0A FF 97
+424BE1 C4 6E DD -> 0A FF 97
+424C42 C4 6E DD -> 0A FF 97
+424C6E C4 6E DD -> 0A FF 97
+425321 C4 6E DD -> 0A FF 97
+425392 C4 6E DD -> 0A FF 97
+425455 C4 6E DD -> 0A FF 97
+4254F0 C4 6E DD -> 0A FF 97
+4255DA C4 6E DD -> 0A FF 97
+425651 C4 6E DD -> 0A FF 97
+4256FA C4 6E DD -> 0A FF 97
+42576E C4 6E DD -> 0A FF 97
+4257E2 C4 6E DD -> 0A FF 97
+425886 C4 6E DD -> 0A FF 97
+4258F5 C4 6E DD -> 0A FF 97
+42596D C4 6E DD -> 0A FF 97
+57FF0A 00 00 -> A3 FC
+## Dynamic goalkeeper kit colours v2 | Forum: melanzalko | Goalkeeper kit chosen from 2 palettes of 10 colours, so the goalkeeper does not clash with the outfield teams. Incompatible with v1. | Colours and kits | Writes into the added section (needs Nick's code cave). Incompatible with v1.
+499EF7 00 -> FF
+499EFB 90 -> 00
+499F00 00 -> 80
+49E440 80 BE EB 0D -> E9 3B 9E 54
+49E445 00 01 75 19 8B 16 8B 82 87 00 00 00 85 C0 74 0D 50 E8 C5 20 CA FF 83 C4 04 3C 05 74 44 80 BE EB 0D 00 00 02 75 19 8B 06 8B 80 8F 00 00 00 85 C0 74 0D 50 E8 A3 20 CA FF 83 C4 04 3C 05 74 22 80 BE EB 0D 00 00 03 75 32 8B 0E 8B 81 97 00 00 00 85 C0 74 26 50 E8 81 20 CA FF 83 C4 04 3C 05 75 19 66 8B 15 EA BD AE 00 66 A1 EC BD AE 00 66 89 54 24 7C 66 89 44 24 6C EB 16 66 8B 0D EA BD AE 00 8B 15 18 1E DE 00 66 89 4C 24 7C 89 54 24 6C -> 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90
+6DD280 00 00 00 00 -> 80 BE EB 0D
+6DD286 00 00 00 00 00 00 00 -> 01 74 17 80 BE EB 0D
+6DD28F 00 00 00 00 00 00 00 -> 02 74 20 80 BE EB 0D
+6DD298 00 00 00 00 00 -> 03 74 29 E9 D5
+6DD2A0 00 00 00 00 00 -> 8B 16 8B 82 87
+6DD2A8 00 00 00 00 00 -> 85 C0 0F 84 C5
+6DD2B0 00 00 00 00 00 00 00 -> EB 22 8B 06 8B 80 8F
+6DD2BA 00 00 00 00 00 -> 85 C0 0F 84 B3
+6DD2C2 00 00 00 00 00 00 00 -> EB 10 8B 0E 8B 81 97
+6DD2CC 00 00 00 00 00 -> 85 C0 0F 84 A1
+6DD2D4 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 -> 50 E8 46 82 75 FF 83 C4 04 E9 1E 01 00 00 02 74 29 3C 03 74 2C 3C 04 74 2F 3C 05 74 32 3C 06 74 48 3C 07 74 4B 3C 08 74 4E 3C 09 74 51 3C 0A 74 54 EB 6E BA F2 F2
+6DD30C 00 00 00 00 00 -> EB 52 BA E6 07
+6DD313 00 00 00 00 00 -> EB 4B BA 10 84
+6DD31A 00 00 00 00 00 -> EB 44 BA 5C 89
+6DD321 00 00 00 00 00 -> EB 3D BA 20 FB
+6DD328 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 -> EB 36 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 BA 60 F7
+6DD342 00 00 00 00 00 -> EB 1C BA E0 CF
+6DD349 00 00 00 00 00 -> EB 15 BA 3A 67
+6DD350 00 00 00 00 00 -> EB 0E BA 53 05
+6DD357 00 00 00 00 00 -> EB 07 BA 16 44
+6DD35E 00 -> EB
+6DD360 00 00 00 00 00 00 -> 66 8B 0D EA BD AE
+6DD367 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 -> 66 89 4C 24 7C 89 54 24 6C E9 60 61 AB FF 66 8B 0D EA BD AE
+6DD37C 00 00 00 00 00 -> 8B 15 18 1E DE
+6DD382 00 00 00 00 00 00 00 00 00 00 00 00 00 00 -> 66 89 4C 24 7C 89 54 24 6C E9 45 61 AB FF
+6DD400 00 00 00 00 00 00 00 00 00 -> 50 53 31 DB 8B 0E 8B 81 87
+6DD40C 00 00 00 00 00 -> 85 C0 0F 84 0E
+6DD414 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 -> 50 E8 06 81 75 FF 83 C4 04 0F B6 D0 01 D3 8B 0E 8B 81 8F
+6DD42A 00 00 00 00 00 -> 85 C0 0F 84 0E
+6DD432 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 -> 50 E8 E8 80 75 FF 83 C4 04 0F B6 D0 01 D3 8B 0E 8B 81 97
+6DD448 00 00 00 00 00 -> 85 C0 0F 84 0E
+6DD450 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 -> 50 E8 CA 80 75 FF 83 C4 04 0F B6 D0 01 D3 83 E3 01 85 DB 0F 85 0A
+6DD469 00 -> BA
+6DD46B 00 00 -> 85 DE
+6DD46E 00 00 -> E9 05
+6DD473 00 00 00 00 -> BA 14 85 DE
+6DD478 00 00 00 00 00 00 00 00 00 00 00 00 -> 5B 58 0F B6 C8 49 83 F9 09 0F 87 09
+6DD487 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 -> 0F B7 14 4A E9 D0 FE FF FF E9 E0 FE FF FF 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 F2 F2 E6 07 20 FB 00 C0 F7 BD 60 F7 E0 CF 60 FE E1 9F 10 84 AA 34 20 EC 1F 25 3C 9A 3B 5D A0 FE 18 C6 AB 3D 0C 63 AB F1

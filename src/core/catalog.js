@@ -7,6 +7,14 @@ const CATALOG = require('../../data/catalog.json');
 const pt = require('./patcher');
 const check = require('./check');
 const exe = require('./exe');
+const sy = require('./startyear');
+
+// the same context CM Start Year gives the patch check (data/shared.json lists the code both tools share)
+const ctxOf = (b) => ({ year: sy.currentYear(b) });
+// problems that the plan brings: 'stop' ones are errors, the others are warnings
+function checkPlan(before, after, errors, warnings) {
+  for (const b of check.newProblems(before, after, ctxOf(before), ctxOf(after))) (b.level === 'stop' ? errors : warnings).push(check.describe(b));
+}
 
 const byId = new Map(CATALOG.map(p => [p.id, p]));
 const prep = (p) => { p.runs = p.edits.map(([o, a, b, c]) => ({ o, old: H(a), nw: H(b), fo: c ? H(c) : null })); return p; };
@@ -167,10 +175,7 @@ function planApply(buf, ids, ctx = {}) {
     }
     done.add(id);
   }
-  if (!errors.length) {
-    const bad = check.newProblems(buf, work, {}).filter(x => x.level === 'stop');
-    for (const b of bad) errors.push(check.describe(b));
-  }
+  if (!errors.length) checkPlan(buf, work, errors, warnings);
   return { ok: errors.length === 0, errors, warnings, edits, buf: work, expand };
 }
 
@@ -214,10 +219,7 @@ function planRemove(buf, ids) {
     if (left) warnings.push(left + ' bytes of ' + p.name + ' stay: another patch in the exe writes the same bytes.');
   }
   const merged = mergeEdits(edits);
-  if (!errors.length) {
-    const bad = check.newProblems(buf, work, {}).filter(x => x.level === 'stop');
-    for (const b of bad) errors.push(check.describe(b));
-  }
+  if (!errors.length) checkPlan(buf, work, errors, warnings);
   return { ok: errors.length === 0, errors, warnings, edits: merged, buf: work };
 }
 function mergeEdits(list) {

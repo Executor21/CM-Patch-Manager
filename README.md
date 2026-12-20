@@ -3,7 +3,7 @@
 Shows, puts in and takes out patches of the **original** Championship Manager 01/02 `cm0102.exe` (3.9.68), and finds changes in an exe that no known patch explains. Windows (Electron, plain JavaScript).
 
 ## What it does
-- **Patches**: 54 known patches (CM0102Patcher options, the community `.patch` files, patches read from the champman0102 forum). Each is shown as *In the exe / Not in / Partly in / Blocked*, with what it needs and what it clashes with (found by comparing the bytes of all patches).
+- **Patches**: 71 known patches (CM0102Patcher options, the community `.patch` files, patches read from the champman0102 forum), in groups that open and close: Screens and menus, Colours and kits, Texts, Economy and board, Game rules, Bug fixes, Database and competitions, Start and system, Base code. Each is shown as *In the exe / Not in / Partly in / Blocked*, with what it needs and what it clashes with (found by comparing the bytes of all patches).
 - **Put in / Take out**: every old byte is checked first. A patch is not written when other code is where it writes. Needed patches (e.g. Assistant Pick IX needs Space to Continue, bug fixes need Tapani's space maker) are put in too after asking; clashing patches (e.g. the two School patches) are replaced after asking. A patch whose jump would land in empty added code is refused (patch check).
 - **Backup and undo**: the first change keeps `cm0102.exe.before-patch-manager.bak`; every change is in `cm0102.exe.patch-manager.json` with its bytes before and after, so the last one can be undone (Edit > Undo).
 - **Unknown changes**: compares the exe with the original 3.9.68 (found next to the exe, in a backup, or chosen with File > Choose the original exe) and explains every changed byte by a known patch, a setting of CM0102Patcher / CM Start Year, the names written by CM Start Year, or the code of a database maker (CM 65-66 ... 84-85). What is left is listed as *unknown changes* by place, with the function it sits in (cm0102 function map), the original and the new code (disassembly), the texts it touches and where it jumps. This is an estimate from the code, not proof. Save it as a `.patch` file.
@@ -17,3 +17,10 @@ Shows, puts in and takes out patches of the **original** Championship Manager 01
 
 ## Build
 `npm install`, `npm run catalog -- <original cm0102.exe> <Patch Files folder>` (rebuilds data/catalog.json; forum patches are in tools/forum/), `npm run funcmap` data from tools/build-funcmap.js, `npm test` (set `CM0102_EXE`), `npm run dist` (x64) / `npm run dist32`.
+
+
+## 1.1.0
+- 17 more forum patches (melanzalko: Game Settings colours, menu banner colour and font colour, dynamic goalkeeper kits v2, three text renames; Known bugs by Rudi Assauer: 6 code fixes; referee name fix). The goalkeeper kit v1 and the banner/Game Settings header patches exclude each other (found from the bytes).
+- Patches in groups with a Group filter; the search also looks in the description.
+- Same patch check as CM Start Year, with the same year information (Load All Competitions warns for an exe of a season before 2001); `data/shared.json` lists the files that are identical in both tools, and a test fails when they differ.
+- The five wrong offsets in the forum post of the banner font colour are corrected (the post's offsets are a few bytes before the instruction); the patch says so in its note.

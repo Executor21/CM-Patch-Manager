@@ -40,7 +40,26 @@ function fromLists(on, reverse) {
 }
 
 const catalog = [];
-const add = (e) => catalog.push(e);
+// group of each patch in the list (the forum patches say theirs in the header line)
+const GROUP = {
+  'cp:colouredattributes': 'Screens and menus', 'cp:idlesensitivity': 'Screens and menus', 'cp:showstarplayers': 'Screens and menus',
+  'cp:showhiddenattributes': 'Screens and menus', 'cp:positionintacticsview': 'Screens and menus',
+  'cp:disablesplashscreen': 'Start and system', 'cp:portable': 'Start and system', 'cp:disablecdremove': 'Start and system', 'cp:allowclosewindow': 'Start and system',
+  'cp:sevensubs': 'Game rules', 'cp:jobsabroadboost': 'Game rules', 'cp:manageanyteam': 'Game rules', 'cp:disableunprotectedcontracts': 'Game rules',
+  'cp:remove3playerlimit': 'Game rules', 'cp:hideprivatebids': 'Game rules', 'cp:tapaninewregencode': 'Game rules', 'cp:makeyourpotential200': 'Game rules',
+  'cp:forceloadallplayers': 'Database and competitions',
+  'cp:bugfixes': 'Bug fixes', 'cp:regenfixes': 'Bug fixes', 'cp:eurofix': 'Bug fixes', 'cp:worldcupfix': 'Bug fixes',
+  'cp:spacemaker': 'Base code', 'cp:res': 'Base code',
+  'pf:AI Squad Status Of Players In Contract': 'Game rules', 'pf:All Available Jobs Together': 'Screens and menus',
+  'pf:Allow Very Old Players': 'Game rules', 'pf:Allow Very Young Players': 'Game rules', 'pf:Allow Young And Old Staff': 'Game rules',
+  'pf:Assistant Pick IX Button': 'Screens and menus', 'pf:Clean Sheet Bonus for All Outfield Players': 'Economy and board',
+  "pf:Display Quality Of Club's Facilities": 'Screens and menus', 'pf:Find Player Search - School - PA180U19': 'Screens and menus',
+  'pf:Find Player Search - School - PA180U21': 'Screens and menus', 'pf:Global Continent Unlock for Tours': 'Game rules',
+  'pf:Load All Competitions': 'Database and competitions', 'pf:Logos UpRight': 'Screens and menus', 'pf:Prevent the Board Cancelling Deals': 'Economy and board',
+  'pf:Remove Print Buttons': 'Screens and menus', 'pf:Removes Control All Teams': 'Screens and menus', 'pf:Removes Control Reserve Team': 'Screens and menus',
+  'pf:See My Attributes': 'Screens and menus', 'pf:Space to Continue': 'Screens and menus', 'pf:Two Independent Goalkeeper Kit Colors': 'Colours and kits',
+};
+const add = (e) => { e.group = e.group || GROUP[e.id] || 'Other'; catalog.push(e); };
 
 // ---- CM0102Patcher options
 const DESC = {
@@ -92,6 +111,7 @@ const NOTES = {
 };
 const files = new Map();
 for (const dir of [patchDir, path.join(__dirname, '..', 'data', 'external_patch')]) {
+  if (!fs.existsSync(dir)) continue;
   for (const f of fs.readdirSync(dir)) if (f.endsWith('.patch') && !files.has(f)) files.set(f, path.join(dir, f));
 }
 const skip = new Set(['MakeExeRequireAdmin.patch']);   // = the "portable" option
@@ -102,6 +122,12 @@ for (const [f, p] of [...files].sort()) {
   let old = bytes.filter(([o, ov]) => (o < orig.length ? orig[o] : 0) !== ov).length;
   add({ id: 'pf:' + name, name, source: 'Patch file', file: f, desc: '', edits: runs(bytes.map(([o, ov, nv]) => [o, o < orig.length ? orig[o] : 0, nv, ov])),
     needsExpanded: bytes.some(([o]) => o >= orig.length), oldMismatch: old, note: [NOTES[name], bytes.dups ? 'The file lists ' + bytes.dups + ' lines for offsets that it already listed before (a table of other values, like colours). Only the first line of each offset is used.' : ''].filter(Boolean).join(' ') });
+}
+// .patch files that are not in the folders above (the community files the first version was built from) stay as they were
+{
+  let old = [];
+  try { old = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'catalog.json'), 'utf8')); } catch (e) { /* none */ }
+  for (const e of old) if (e.id.startsWith('pf:') && !catalog.some(c => c.id === e.id)) add(e);
 }
 // ---- patches read from the forum (tools/forum/forum-patches.txt)
 {
@@ -120,13 +146,13 @@ for (const [f, p] of [...files].sort()) {
       old.forEach((ov, i) => bytes.push([o + i, o + i < orig.length ? orig[o + i] : 0, nw[i], ov]));
     }
     const mism = bytes.filter(b => b[1] !== b[3]).length;
-    add({ id: 'fo:' + cur.name, name: cur.name, source: cur.source, desc: cur.desc, edits: runs(bytes), needsExpanded: false,
-      note: mism ? 'The forum post lists other old bytes than the original 3.9.68 has in ' + mism + ' places (it was made for an exe that other patches changed). This tool checks the original bytes.' : '' });
+    add({ id: 'fo:' + cur.name, name: cur.name, source: cur.source, desc: cur.desc, group: cur.group, edits: runs(bytes), needsExpanded: bytes.some(b => b[0] >= orig.length),
+      note: [cur.fnote, mism ? 'The forum post lists other old bytes than the original 3.9.68 has in ' + mism + ' places (it was made for an exe that other patches changed). This tool checks the original bytes.' : ''].filter(Boolean).join(' ') });
     cur = null;
   };
   for (const line of fs.readFileSync(path.join(__dirname, 'forum', 'forum-patches.txt'), 'utf8').split(/\r?\n/)) {
     if (!line.trim() || line.startsWith('# ')) continue;
-    if (line.startsWith('## ')) { flush(); const [name, source, desc] = line.slice(3).split(' | '); cur = { name, source, desc, lines: [] }; }
+    if (line.startsWith('## ')) { flush(); const [name, source, desc, group, fnote] = line.slice(3).split(' | '); cur = { name, source, desc, group, fnote, lines: [] }; }
     else cur.lines.push(line);
   }
   flush();

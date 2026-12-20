@@ -98,3 +98,24 @@ test('exes made by CM Start Year are fully explained', { skip: process.env.CMSY_
   const s = scan.scan(b, orig, { maker: false });
   assert.strictEqual(s.unknownBytes, 0);
 });
+
+test('the shared code is the same as in CM Start Year', () => {
+  const crypto = require('crypto');
+  const shared = require('../data/shared.json');
+  for (const [f, h] of Object.entries(shared.sha256)) {
+    assert.strictEqual(crypto.createHash('sha256').update(fs.readFileSync(require('path').join(__dirname, '..', 'src', 'core', f + '.js'))).digest('hex'), h, f + '.js differs from ' + shared.from);
+  }
+});
+
+test('forum patches are grouped and the groups are known', () => {
+  const groups = new Set(['Screens and menus', 'Colours and kits', 'Texts', 'Economy and board', 'Game rules', 'Bug fixes', 'Database and competitions', 'Start and system', 'Base code']);
+  for (const p of cat.CATALOG) assert.ok(groups.has(p.group), p.id + ' has group ' + p.group);
+  assert.ok(cat.CATALOG.filter(p => p.id.startsWith('fo:')).length >= 28);
+});
+
+test('the colour changers of the forum: the two goalkeeper kit patches and the two banner patches exclude each other', { skip }, () => {
+  assert.ok(cat.relations.clash('fo:Dynamic goalkeeper kit colours v2').includes('pf:Two Independent Goalkeeper Kit Colors'));
+  assert.ok(cat.relations.clash('fo:Menu banner colour').includes('fo:Game Settings header colour'));
+  const plan = cat.planApply(orig, ['fo:Dynamic goalkeeper kit colours v2', 'pf:Two Independent Goalkeeper Kit Colors']);
+  assert.ok(!plan.ok);
+});

@@ -2,6 +2,13 @@
 const $ = (id) => document.getElementById(id);
 let INFO = null, EXE = null, SCAN = null, SELG = null, SELR = null, ASK = null;
 const OPEN = new Set();
+const CLOSED = new Set();
+const GROUPS = ['Screens and menus', 'Colours and kits', 'Texts', 'Economy and board', 'Game rules', 'Bug fixes', 'Database and competitions', 'Start and system', 'Base code'];
+const GROUP_HELP = {
+  'Colours and kits': 'Colour changers by melanzalko keep their colour in a few bytes at the start of the patch; put in, then change the colour with a hex editor or save the patch as a .patch file and edit it.',
+  'Bug fixes': 'Forum fixes marked untested are code readings by the forum members and have not been played through.',
+  'Base code': 'Code that other patches need. Put in automatically when a patch needs it.',
+};
 
 function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 const hx = (n) => '0x' + Number(n).toString(16);
@@ -59,15 +66,34 @@ function renderPatches() {
   const fs = $('fState').value, src = $('fSource').value, q = $('fFind').value.trim().toLowerCase();
   const inCount = INFO.patches.filter(p => EXE.patches[p.id] && EXE.patches[p.id].state === 'on').length;
   $('patchNote').innerHTML = inCount + ' of ' + INFO.patches.length + ' known patches are in this exe. A patch is only written when every old byte is what the patch expects.';
-  let html = '', last = '';
+  const grp = $('fGroup').value;
+  // group by group, in the order of GROUPS; a group header opens and closes its patches (a search or a filter opens all)
+  const rows = new Map();
   for (const p of INFO.patches) {
     const st = EXE.patches[p.id]; if (!st) continue;
     const on = st.state === 'on';
     if (fs === 'in' && !(on || st.state.startsWith('partial'))) continue;
     if (fs === 'out' && (on)) continue;
     if (src !== 'all' && p.source !== src) continue;
-    if (q && !p.name.toLowerCase().includes(q)) continue;
-    if (p.source !== last) { html += '<tr class="src"><td colspan="4">' + esc(p.source) + '</td></tr>'; last = p.source; }
+    if (grp !== 'all' && p.group !== grp) continue;
+    if (q && !p.name.toLowerCase().includes(q) && !p.desc.toLowerCase().includes(q)) continue;
+    if (!rows.has(p.group)) rows.set(p.group, []);
+    rows.get(p.group).push(p);
+  }
+  const filtering = fs !== 'all' || src !== 'all' || grp !== 'all' || q;
+  let html = '';
+  const order = [...GROUPS, ...[...rows.keys()].filter(g => !GROUPS.includes(g))];
+  for (const g of order) {
+    const list = rows.get(g); if (!list) continue;
+    const inG = list.filter(p => EXE.patches[p.id].state === 'on').length;
+    const open = filtering || !CLOSED.has(g);
+    html += '<tr class="grp" data-group="' + esc(g) + '"><td colspan="4"><span class="arrow">' + (open ? '&#9662;' : '&#9656;') + '</span> ' + esc(g)
+      + ' <span class="muted small">' + list.length + ' patch' + (list.length === 1 ? '' : 'es') + (inG ? ', ' + inG + ' in the exe' : '') + '</span>'
+      + (GROUP_HELP[g] ? '<div class="muted small ghelp">' + esc(GROUP_HELP[g]) + '</div>' : '') + '</td></tr>';
+    if (!open) continue;
+    for (const p of list) {
+    const st = EXE.patches[p.id];
+    const on = st.state === 'on';
     const [cls, txt] = STATE[st.state] || ['off', st.state];
     const rel = [];
     if (p.needs.length) rel.push('needs ' + p.needs.map(nameOf).map(esc).join(', '));
@@ -87,6 +113,7 @@ function renderPatches() {
       d.push('<button class="btn mini" data-act="export" data-id="' + esc(p.id) + '">Save as a .patch file...</button>' + (p.user ? ' <button class="btn mini" data-act="forget" data-id="' + esc(p.id) + '">Forget this file</button>' : ''));
       html += '<tr class="det"><td colspan="4">' + d.join('<br>') + '</td></tr>';
     }
+    }
   }
   body.innerHTML = html || '<tr><td colspan="4" class="muted">No patch matches.</td></tr>';
 }
@@ -101,10 +128,12 @@ $('patchBody').addEventListener('click', async (e) => {
     else if (act === 'forget') { if (await window.api.forgetPatchFile(id)) { await refreshInfo(); renderExe(); } }
     return;
   }
+  const gh = e.target.closest('tr.grp');
+  if (gh) { const g = gh.dataset.group; if (CLOSED.has(g)) CLOSED.delete(g); else CLOSED.add(g); renderPatches(); return; }
   const row = e.target.closest('tr.prow');
   if (row) { const id = row.dataset.id; if (OPEN.has(id)) OPEN.delete(id); else OPEN.add(id); renderPatches(); }
 });
-['fState', 'fSource', 'fFind'].forEach(id => $(id).addEventListener('input', renderPatches));
+['fState', 'fSource', 'fGroup', 'fFind'].forEach(id => $(id).addEventListener('input', renderPatches));
 $('bAddPatch').addEventListener('click', addPatchFile);
 async function addPatchFile() { if (await window.api.addPatchFile()) { await refreshInfo(); if (EXE && EXE.path) load(await window.api.describe(EXE.path)); } }
 async function refreshInfo() {
@@ -113,6 +142,10 @@ async function refreshInfo() {
   const cur = $('fSource').value;
   $('fSource').innerHTML = '<option value="all">all sources</option>' + sources.map(s => '<option value="' + esc(s) + '">' + esc(s) + '</option>').join('');
   $('fSource').value = sources.includes(cur) ? cur : 'all';
+  const groups = [...new Set(INFO.patches.map(p => p.group))].sort((x, y) => (GROUPS.indexOf(x) + 99) % 99 - (GROUPS.indexOf(y) + 99) % 99);
+  const gc = $('fGroup').value;
+  $('fGroup').innerHTML = '<option value="all">all groups</option>' + groups.map(g => '<option value="' + esc(g) + '">' + esc(g) + '</option>').join('');
+  $('fGroup').value = groups.includes(gc) ? gc : 'all';
 }
 
 // ------------------------------------------------------------ unknown changes

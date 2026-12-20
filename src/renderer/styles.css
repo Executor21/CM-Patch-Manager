@@ -118,3 +118,7 @@ tr.sel td { background:rgba(63,167,255,.18) !important; }
 .code > div { min-width:0; }
 .cmt { color:var(--faint); font-weight:400; }
 #patchTable th { position:static; }
+
+table.list tr.grp td { background:var(--bg); color:var(--hi); font-weight:600; cursor:pointer; padding-top:8px; }
+table.list tr.grp .arrow { display:inline-block; width:14px; }
+table.list tr.grp .ghelp { font-weight:400; margin-top:2px; }

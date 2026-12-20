@@ -1,0 +1,10 @@
+{
+ "from": "CM Start Year 1.9.2",
+ "note": "These files hold the same code as in CM Start Year (patch check, guard, patcher, start-year code). A change goes into both tools or into neither.",
+ "sha256": {
+  "check": "892017d5f996027e3c3075ac01d8744be0bfb332ed6d19e340a41d8aa6176fdd",
+  "guard": "79a9b61e1ed5bb4145a76b4ce4be1868bcab15cde3a992d01fd015832ca4f63d",
+  "patcher": "d7cf701cdb335722194aba23db32d809bacbccf386bd0af2c534a24093e531c8",
+  "startyear": "8d4bd6365064297c476e1021c62ebcd6bd4debebd8fbd5082aef28d2bb5a0114"
+ }
+}
