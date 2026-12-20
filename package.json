@@ -12,7 +12,8 @@
     "catalog": "node tools/build-catalog.js",
     "funcmap": "node tools/build-funcmap.js",
     "dist": "electron-builder --win portable --x64",
-    "dist32": "electron-builder --win portable --ia32"
+    "dist32": "electron-builder --win portable --ia32",
+    "dist:win7": "electron-builder --win portable --x64 --ia32 -c.electronVersion=22.3.27"
   },
   "dependencies": {
     "capstone-wasm": "^1.0.3"
