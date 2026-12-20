@@ -1,0 +1,53 @@
+{
+  "name": "cm-patch-manager",
+  "productName": "CM Patch Manager",
+  "version": "1.0.0",
+  "description": "CM Patch Manager - shows, adds and removes patches of the original Championship Manager 01/02 cm0102.exe (3.9.68), and finds changes that no known patch explains",
+  "main": "main.js",
+  "author": "Executor21",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/",
+    "catalog": "node tools/build-catalog.js",
+    "funcmap": "node tools/build-funcmap.js",
+    "dist": "electron-builder --win portable --x64",
+    "dist32": "electron-builder --win portable --ia32"
+  },
+  "dependencies": {
+    "capstone-wasm": "^1.0.3"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8",
+    "resedit": "^2.0.3"
+  },
+  "build": {
+    "appId": "net.executor21.cmpatchmanager",
+    "productName": "CM Patch Manager",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "package.json",
+      "build/icon.png",
+      "data/*.json",
+      "data/*.json.gz",
+      "data/dbcode/*.json.gz",
+      "src/**/*"
+    ],
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": false
+    },
+    "portable": {
+      "artifactName": "CM Patch Manager ${version} ${arch}.exe"
+    },
+    "afterPack": "scripts/afterPack.js"
+  }
+}

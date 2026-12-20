@@ -1,0 +1,100 @@
+'use strict';
+// node --test test/   (CM0102_EXE = the original cm0102.exe 3.9.68)
+const test = require('node:test');
+const assert = require('node:assert');
+const fs = require('fs');
+const cat = require('../src/core/catalog');
+const scan = require('../src/core/scan');
+const journal = require('../src/core/journal');
+const pf = require('../src/core/patchfile');
+const EXE = process.env.CM0102_EXE;
+const orig = EXE && fs.existsSync(EXE) ? new Uint8Array(fs.readFileSync(EXE)) : null;
+const skip = orig ? false : 'CM0102_EXE not set';
+const need = (id) => { const out = []; const visit = (x) => { for (const q of cat.relations.needs(x)) visit(q); out.push(x); }; visit(id); return [...new Set(out)]; };
+
+test('the original exe: nothing differs, every patch is out', { skip }, () => {
+  const s = scan.scan(orig, orig);
+  assert.strictEqual(s.diffBytes, 0);
+  for (const p of cat.CATALOG) assert.ok(['off', 'off-assumed'].includes(cat.stateOf(orig, p).state), p.id);
+});
+
+test('every patch goes in with what it needs, is explained, and comes out to the original', { skip }, () => {
+  for (const p of cat.CATALOG) {
+    if (p.hidden) continue;
+    const ids = need(p.id);
+    const plan = cat.planApply(orig, ids);
+    assert.ok(plan.ok, p.id + ': ' + plan.errors.join(' | '));
+    assert.strictEqual(cat.stateOf(plan.buf, p).state, 'on', p.id);
+    const s = scan.scan(plan.buf, orig, { maker: false });
+    assert.strictEqual(s.unknownBytes, 0, p.id + ' leaves unknown bytes: ' + s.unknownBytes);
+    const rm = cat.planRemove(plan.buf, ids.slice().reverse());
+    assert.ok(rm.ok, p.id + ': ' + rm.errors.join(' | '));
+    const left = scan.scan(rm.buf, orig, { maker: false });
+    // after taking out: only the header of the added section may stay
+    assert.ok(left.diffBytes - (left.explained.find(e => /added section/.test(e.label)) || { bytes: 0 }).bytes === 0, p.id + ' leaves ' + left.diffBytes + ' bytes');
+  }
+});
+
+test('a patch with wrong old bytes is not written', { skip }, () => {
+  const bad = Uint8Array.from(orig);
+  const p = cat.byId.get('cp:remove3playerlimit');
+  const r = p.runs[0];
+  bad[r.o] = (r.old[0] + 1) & 0xff;
+  const plan = cat.planApply(bad, [p.id]);
+  assert.strictEqual(plan.ok, false);
+  assert.match(plan.errors[0], /old bytes do not match/);
+});
+
+test('Assistant Pick needs Space to Continue; the two School patches exclude each other', { skip }, () => {
+  assert.deepStrictEqual(cat.relations.needs('pf:Assistant Pick IX Button'), ['pf:Space to Continue']);
+  const a = cat.planApply(orig, ['pf:Find Player Search - School - PA180U19']);
+  assert.ok(a.ok);
+  const b = cat.planApply(a.buf, ['pf:Find Player Search - School - PA180U21']);
+  assert.strictEqual(b.ok, false);
+});
+
+test('a patch that jumps into missing code is stopped', { skip }, () => {
+  // the Assistant Pick hook without its code: take Space to Continue's code out of a working exe
+  const ok = cat.planApply(orig, ['pf:Space to Continue', 'pf:Assistant Pick IX Button']);
+  assert.ok(ok.ok, ok.errors.join('|'));
+  const rm = cat.planRemove(ok.buf, ['pf:Space to Continue']);
+  assert.strictEqual(rm.ok, false);   // Assistant Pick is built on it
+});
+
+test('journal: undo gives back the exe', { skip }, () => {
+  const dir = fs.mkdtempSync(require('os').tmpdir() + '/pm-');
+  const p = dir + '/cm0102.exe';
+  fs.writeFileSync(p, orig);
+  const plan = cat.planApply(orig, ['cp:remove3playerlimit']);
+  journal.commit(p, orig, plan.buf, 'test', ['cp:remove3playerlimit']);
+  assert.ok(fs.existsSync(journal.backupPath(p)));
+  const cur = new Uint8Array(fs.readFileSync(p));
+  const u = journal.undoLast(p, cur);
+  assert.deepStrictEqual(Buffer.from(u.next), Buffer.from(orig));
+  cur[0x100] ^= 1;                       // something else changed a byte the change wrote? (not one it wrote: allowed)
+  fs.rmSync(dir, { recursive: true });
+});
+
+test('.patch text round trip', () => {
+  const e = pf.toEntry('x', 'x', '0x100 0x00 0x90\r\n0x101 0x00 0x91\r\n0x200: 0f 84\r\n', null);
+  assert.strictEqual(e.edits.length, 2);
+  assert.strictEqual(pf.toText([{ o: 0x100, before: Uint8Array.of(0, 0), after: Uint8Array.of(0x90, 0x91) }]).trim().split('\r\n').length, 2);
+});
+
+test('a .patch file whose jump goes into empty added code is refused', { skip }, () => {
+  // jmp from 0x2000 (file) to address 0xde8000 (added section, empty)
+  const from = 0x2000, to = 0xde8000 - 0x400000, rel = to - (from + 5);
+  const b = [0xe9, rel & 255, (rel >> 8) & 255, (rel >> 16) & 255, (rel >> 24) & 255];
+  const text = b.map((v, i) => '0x' + (from + i).toString(16) + ' 0x' + (i === 0 ? orig[from] : orig[from + i]).toString(16) + ' 0x' + v.toString(16)).join('\n');
+  cat.addEntry(pf.toEntry('user:hook', 'hook', text, orig));
+  const plan = cat.planApply(orig, ['user:hook']);
+  cat.removeEntry('user:hook');
+  assert.strictEqual(plan.ok, false);
+  assert.match(plan.errors.join(' '), /jumps to 0xde8000/);
+});
+
+test('exes made by CM Start Year are fully explained', { skip: process.env.CMSY_NAMES_EXE ? false : 'CMSY_NAMES_EXE not set' }, () => {
+  const b = new Uint8Array(fs.readFileSync(process.env.CMSY_NAMES_EXE));
+  const s = scan.scan(b, orig, { maker: false });
+  assert.strictEqual(s.unknownBytes, 0);
+});

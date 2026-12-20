@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:">
+<title>CM Patch Manager</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div style="padding:12px 12px 0">
+  <section class="box">
+    <h2>Game exe</h2>
+    <div class="row">
+      <input id="exePath" type="text" readonly placeholder="Choose the game's cm0102.exe (the original, version 3.9.68)">
+      <button id="bChoose" class="btn def">Choose...</button>
+    </div>
+    <div id="exeInfo" class="info"></div>
+  </section>
+</div>
+<div class="tabs">
+  <button class="tab on" data-tab="patches">Patches</button>
+  <button class="tab" data-tab="unknown">Unknown changes</button>
+  <button class="tab" data-tab="history">History</button>
+</div>
+<main>
+  <div id="page-patches" class="page">
+    <section class="box">
+      <div class="toolbar">
+        <label class="inline">Show <select id="fState"><option value="all">all patches</option><option value="in">only those in the exe</option><option value="out">only those not in the exe</option></select></label>
+        <label class="inline">From <select id="fSource"><option value="all">all sources</option></select></label>
+        <label class="inline">Find <input id="fFind" type="text" placeholder="a name"></label>
+        <span class="grow"></span>
+        <button id="bAddPatch" class="btn" title="Add a .patch file to the list">Add a .patch file...</button>
+      </div>
+      <div id="patchNote" class="info small"></div>
+      <table class="list" id="patchTable"><thead><tr><th>Patch</th><th>In the exe?</th><th>Needs / clashes with</th><th></th></tr></thead><tbody id="patchBody"></tbody></table>
+    </section>
+  </div>
+  <div id="page-unknown" class="page hidden">
+    <section class="box">
+      <h2>What differs from the original 3.9.68 <button id="bRescan" class="btn tiny">Scan again</button></h2>
+      <div id="scanInfo" class="info"></div>
+    </section>
+    <section class="box" id="unknownBox">
+      <h2>Unknown changes</h2>
+      <div class="muted small" id="unknownHelp">Bytes that differ from the original and that no known patch or setting explains, in the places of the game's code where they sit. What each one probably does is a guess from the code (cm0102 function map and the disassembly), not a proof.</div>
+      <div class="toolbar" style="margin-top:8px">
+        <button id="bExportAll" class="btn">Save all as a .patch file...</button>
+        <button id="bExportOne" class="btn" disabled>Save the selected place as a .patch file...</button>
+      </div>
+      <div class="split">
+        <div class="left"><table class="list"><thead><tr><th>Place in the game</th><th>Bytes</th></tr></thead><tbody id="groupBody"></tbody></table></div>
+        <div class="right" id="groupDetail"></div>
+      </div>
+    </section>
+  </div>
+  <div id="page-history" class="page hidden">
+    <section class="box">
+      <h2>Changes made by this tool</h2>
+      <div id="histInfo" class="info small"></div>
+      <table class="list"><thead><tr><th>When</th><th>What</th><th>Bytes</th></tr></thead><tbody id="histBody"></tbody></table>
+      <div class="row"><button id="bUndo" class="btn" disabled>Undo the last change</button><button id="bRestore" class="btn" disabled>Restore the backup</button></div>
+    </section>
+  </div>
+</main>
+<div id="modal" class="hidden"><div class="dlg"><div id="modalBody"></div><div class="actions"><button id="modalOk" class="btn def">OK</button></div></div></div>
+<div id="ask" class="hidden"><div class="dlg ask"><div class="askHead"><span id="askIcon" class="askIcon"></span><span id="askMsg"></span></div><div id="askDetail" class="askDetail"></div><div id="askButtons" class="actions"></div></div></div>
+<script src="app.js"></script>
+</body>
+</html>

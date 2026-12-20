@@ -1,0 +1,46 @@
+# Patches read from the champman0102 forum (see NOTICE.md). Format: "## name | source | description", then lines "OFFSET OLD [OLD...] -> NEW [NEW...]" (hex, file offsets).
+## Training Level Fix | Forum: melanzalko | Facility description thresholds (285 / 435 / 585 / 950): all clubs keep their training level. Made for an exe patched with Nick's CM0102Patcher.
+61532 90 -> 1D
+61533 01 -> 01
+61552 58 -> B3
+61553 02 -> 01
+61572 20 -> 49
+61573 03 -> 02
+61592 E8 -> B6
+61593 03 -> 03
+## Financial Board Status Fix | Forum: melanzalko | Board status "Secure" about 70M and "Rich" about 150M (reputation 17 / 20).
+1986EE 70 -> 98
+1986EF 17 -> 93
+198716 04 -> 38
+198717 29 -> 95
+## Percentage of next sale max 50% | Forum: melanzalko | The percentage of the next sale in a contract can go up to 50% (a button above 25%); davdav's final byte.
+4EDB67 19 -> 32
+## Smooth Dividend (taxation) threshold | Forum: melanzalko | Bypasses the chairman's random decisions on dividends and sets the threshold to 4 (1-8; original 3).
+19DB0C 74 -> EB
+19DCBB C1 -> 6B
+19DCBC E0 -> C0
+19DCBD 03 -> 04
+## Pitch condition on Next Match screen | Forum: melanzalko | Shows the pitch condition forecast (13 days) on the Next Match screen.
+5E8C3 0F 85 1C 01 00 00 -> EB 09 90 90 90 90
+5E8CE 0F 85 11 01 00 00 -> EB 04 90 90 90 90
+5E920 06 -> 02
+## Menu Buttons Remove Borders | Forum: melanzalko | Main menu, submenus and Enter Name buttons without borders (byte 22 becomes 02 in 8 places).
+1ED5D0 22 -> 02
+1ED5F1 22 -> 02
+18FBFD 22 -> 02
+18FC51 22 -> 02
+42101F 22 -> 02
+421114 22 -> 02
+42120F 22 -> 02
+421313 22 -> 02
+## Season Tickets -> Sponsorship (text) | Forum: melanzalko | Renames the finance column text (16 bytes). Optional; Here2Win79 disagreed with the name.
+58FA94 -> 20 20 53 70 6F 6E 73 6F 72 73 68 69 70 00 00 00
+## Leinster Senior Cup 13th club overrun | Forum: Known bugs (untested) | Code reading by Rudi Assauer, not tested in the game: the comparison allows one club too many.
+236B8E 4E -> 48
+## "Wants first team football" story never fires | Forum: Known bugs (untested) | Code reading by Rudi Assauer, not tested in the game: the day-of-week test ((day%7)+id==0) is rewritten.
+1D2485 0F BF 05 90 2C AE 00 99 B9 07 00 00 00 F7 F9 03 55 00 -> 0F BF 05 90 2C AE 00 03 45 00 99 6A 07 59 F7 F9 85 D2
+## FA request allowance order | Forum: Known bugs (untested) | Code reading by Rudi Assauer, not tested in the game: the FA request allowance is always 3 above reputation 3250; the two tests are swapped.
+2A9F3A 66 3D B2 0C -> 66 3D 46 1E
+2A9F40 B1 03 -> B1 07
+2A9F56 66 3D 46 1E -> 66 3D B2 0C
+2A9F5C B1 07 -> B1 03
