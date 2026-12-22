@@ -138,13 +138,7 @@ for (const [f, p] of [...files].sort()) {
     return runs(bytes);
   };
   const S = 'CM Start Year';
-  for (const [label, value] of [['0.5 Times', 20000], ['2 Times', 5000], ['4 Times', 2500], ['8 Times', 1250], ['20 Times', 500], ['200 Times', 50]])
-    add({ id: 'sy:speed' + value, name: 'Game Speed ' + label, source: S, group: 'Game Speed', desc: '', edits: diffEdits(b => pt.setSpeed(b, value)), needsExpanded: false });
   add({ id: 'sy:nocd', name: 'No CD', source: S, group: 'Start And System', desc: '', edits: diffEdits(b => pt.applyNoCd(b)), needsExpanded: false });
-  for (const [w, h] of pt.RESOLUTIONS) {
-    if (w === 800 && h === 600) continue;
-    add({ id: 'sy:res' + w + 'x' + h, name: 'Screen Resolution ' + w + 'x' + h, source: S, group: 'Screens And Menus', desc: '', edits: diffEdits(b => pt.setResolution(b, w, h)), needsExpanded: false });
-  }
 }
 // ---- patches of agevak (tools/agevak/*.patch; github.com/agevak/CM0102, folder Patches)
 {

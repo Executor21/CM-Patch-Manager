@@ -31,5 +31,5 @@
   - Relations come from the bytes: Marking Cap 75 Repatch needs Tapani's Bug Fixes; the Benchmark Modes clash with Make Your Potential 200.
 - New groups **Game Speed** (No Pause, Idle Sensitivity moved here), **Match Engine Fixes** and **For Testing**.
 - Fix: a `.patch` file that starts with a byte order mark (Notepad's UTF-8) lost its first line; it is kept now (No Manager Sacking has one).
-- **The settings of CM Start Year are patches here too** (source "CM Start Year"): Game Speed 0.5 / 2 / 4 / 8 / 20 / 200 Times, No CD, and the 12 screen resolutions (720x480 up to 1920x1080). The 20 CM0102Patcher options and the 7 community patches that CM Start Year offers were already in the list. Their clashes come from the bytes (only one speed, only one resolution). The fastest speed setting of Start Year equals No Pause. Currency is not here (it needs a number you choose).
-- 108 patches. Every label, filter, group and source name starts each word with a capital letter. Not tested in game by us.
+- **No CD** from CM Start Year is a patch here too (source "CM Start Year"). The 20 CM0102Patcher options and the 7 community patches that CM Start Year offers were already in the list. Game speed and screen resolution stay in CM Start Year only.
+- 90 patches. Every label, filter, group and source name starts each word with a capital letter. Not tested in game by us.
