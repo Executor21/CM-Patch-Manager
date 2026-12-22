@@ -1,0 +1,1181 @@
+Title: Known bugs - Page 2 - champman0102
+URL: https://champman0102.co.uk/viewtopic.php?t=11157&start=40
+Source element: <div>
+---
+Known bugs
+Post Reply
+
+Search
+Advanced search
+First unread post • 78 posts
+Previous
+ 1 2 3 4
+Next
+Rudi Assauer
+Reserve Team Player
+Posts: 197
+Joined: Thu Jan 14, 2021 11:55 am
+Has thanked: 152 times
+Been thanked: 105 times
+Contact:
+Contact Rudi Assauer
+Re: Known bugs
+Report
+Quote
+Thanks
+
+Post
+ by Rudi Assauer » Fri Nov 27, 2026 9:42 am
+
+CM 01/02 3.9.68: the assistant's comment on a fine repeats every day
+
+Summary. 0x5a5820 walks two lists of pending items once a day. In the first loop it keeps the current node in the local [ESP + 0xc] and removes the node that is due from the first list. In the second loop (node in ESI) it calls the assistant's comment 0x5a7f20 for the node that is due and then removes a node from the second list with 0x68d1f0, but passes the local from the first loop, [ESP + 0x10] after the PUSH EBP (the same slot as [ESP + 0xc]), instead of ESI. The item in the second list is never removed. (If the first list is empty, the slot still holds the ECX value pushed at entry.)
+
+Effect in the game. The assistant gives the same comment on a fine every day (observed on five consecutive days).
+
+Where. Unpatched cm0102.exe 3.9.68, image base 0x400000; file offset = address minus 0x400000.
+
+first loop keeps its node in [ESP + 0xc]: address 0x5a5840; file offset 0x1a5840
+second loop: comment, then removal with the wrong node: address 0x5a5913 to 0x5a5920; file offset 0x1a5913
+Original machine code.
+
+CODE: COPY TO CLIPBOARD
+
+005a5837 e874790e00 CALL 0x0068d1b0 ; first list: next node
+005a583c 8bd8 MOV EBX,EAX
+005a5840 895c240c MOV dword ptr [ESP + 0xc],EBX ; kept in a local
+005a586c 8b0f MOV ECX,dword ptr [EDI]
+005a586e 53 PUSH EBX
+005a586f e87c790e00 CALL 0x0068d1f0 ; remove from the first list
+005a588b e820790e00 CALL 0x0068d1b0 ; second list: next node
+005a5890 8bf0 MOV ESI,EAX ; second-loop node in ESI
+005a58c2 55 PUSH EBP
+005a5913 e808260000 CALL 0x005a7f20 ; the assistant's comment
+005a5918 8b4c2410 MOV ECX,dword ptr [ESP + 0x10] ; node from the FIRST loop <--
+005a591c 51 PUSH ECX
+005a591d 8b4f04 MOV ECX,dword ptr [EDI + 0x4] ; the second list
+005a5920 e8cb780e00 CALL 0x0068d1f0 ; remove: wrong node, nothing removed
+
+The same logic in readable form.
+
+CODE: COPY TO CLIPBOARD
+
+// 0x5a5820
+let mut kept = /* stack slot */;
+for node in self.list1.iter() { kept = node; if date_reached(node.date) { self.list1.remove(node); break; } }
+for node in self.list2.iter() {
+    if date_reached(node.date) {
+        if /* more than 30 days, not injured */ { assistant_comment(node.person, node.other, node.kind); }
+        self.list2.remove(kept); // intended: self.list2.remove(node)
+        break;
+    }
+}
+
+Suggested fix. At 0x5a5918 push the second loop's node (ESI) instead of the local [ESP + 0x10].
+
+Byte patch (not tested in the game). MOV ECX,dword ptr [ESP + 0x10] becomes MOV ECX,ESI followed by two NOP; the PUSH ECX at 0x5a591c then pushes the second loop's node, and ECX is loaded again at 0x5a591d.
+
+file offset 0x1a5918 (address 0x5a5918): 8b 4c 24 10 -> 8b ce 90 90
+Top
+Rudi Assauer
+Reserve Team Player
+Posts: 197
+Joined: Thu Jan 14, 2021 11:55 am
+Has thanked: 152 times
+Been thanked: 105 times
+Contact:
+Contact Rudi Assauer
+Report
+Quote
+Thanks
+
+Post
+ by Rudi Assauer » Fri Nov 27, 2026 9:43 am
+
+CM 01/02 3.9.68: an abandoned match always gets the generic news text, never the reason
+
+Summary. The text builder 0x924160 for news item 0x2a ("match abandoned") picks its text by testing its third parameter for bit 0x10 (floodlight failure, string 0xad5520), bit 4 (excessive snowfall, 0xad544c) and bit 8 (water-logged pitch, 0xad5378), else the generic text (0xad52b0). These bits match the weather codes of 0x923630 (snow abandonment 6, floodlight failure 0x12). But at kick-off 0x6b7f20 keeps only code & 3 in bits 12 and 13 of fixture word +0x4d, and the post-match routine 0x6b5f00 passes (word >> 12) & 3 to the news producer 0x924050, which passes it on to the text builder. For an abandoned match that value is always 2, so none of the three tests can succeed.
+
+Effect in the game. The manager of an abandoned match always reads "... was abandoned and will be replayed at a later date", whatever the cause.
+
+Where. Unpatched cm0102.exe 3.9.68, image base 0x400000; file offset = address minus 0x400000.
+
+kick-off keeps only code & 3: address 0x6b8075 to 0x6b8089; file offset 0x2b8075
+post-match: (word >> 12) & 3 passed on: address 0x6b6062 to 0x6b6074; file offset 0x2b6062
+producer puts it in parameter 3: address 0x924106 to 0x924115; file offset 0x524106
+text builder tests 0x10, 4, 8: address 0x92423a, 0x9242a0, 0x924306; file offset 0x52423a
+Original machine code. Kick-off, in 0x6b7f20:
+
+CODE: COPY TO CLIPBOARD
+
+006b806a e8c1b52600 CALL 0x00923630 ; weather code (6 snow, 0x12 floodlights)
+006b8075 2403 AND AL,0x3 ; <-- the reason bits are dropped here
+006b807f c1e20c SHL EDX,0xc
+006b8089 6689514d MOV word ptr [ECX + 0x4d],DX
+
+After the match, in 0x6b5f00:
+
+CODE: COPY TO CLIPBOARD
+
+006b6062 668b454d MOV AX,word ptr [EBP + 0x4d]
+006b606d c1e80c SHR EAX,0xc
+006b6070 2403 AND AL,0x3 ; 2 for an abandoned match
+006b6072 50 PUSH EAX
+006b6074 e8d7df2600 CALL 0x00924050 ; news item 0x2a
+
+In the text builder 0x924160 (AL = parameter 3):
+
+CODE: COPY TO CLIPBOARD
+
+0092423a a810 TEST AL,0x10 ; floodlight failure: never set
+00924296 682055ad00 PUSH 0xad5520
+009242a0 a804 TEST AL,0x4 ; snowfall: never set
+009242fc 684c54ad00 PUSH 0xad544c
+00924306 a808 TEST AL,0x8 ; water-logged: never set
+00924362 687853ad00 PUSH 0xad5378
+009243be 68b052ad00 PUSH 0xad52b0 ; generic text: always this one
+
+The same logic in readable form.
+
+CODE: COPY TO CLIPBOARD
+
+// 0x6b806a
+let code = weather.decide(fixture); // 6 or 0x12 when the match will be abandoned
+fixture.flags_4d = (fixture.flags_4d & 0xcfff) | ((code & 3) as u16) << 12;
+// 0x6b6062
+let reason = ((fixture.flags_4d >> 12) & 3) as u8; // 2
+news.abandoned(fixture, reason);
+// 0x92423a
+let text = if reason & 0x10 != 0 { FLOODLIGHTS }
+    else if reason & 4 != 0 { SNOWFALL }
+    else if reason & 8 != 0 { WATERLOGGED }
+    else { GENERIC }; // always
+
+Suggested fix. Keep the full weather code of the kick-off call (for example in a spare field of the fixture or match) and pass that to the news producer instead of (word >> 12) & 3; the text builder then needs no change.
+Top
+Rudi Assauer
+Reserve Team Player
+Posts: 197
+Joined: Thu Jan 14, 2021 11:55 am
+Has thanked: 152 times
+Been thanked: 105 times
+Contact:
+Contact Rudi Assauer
+Report
+Quote
+Thanks
+
+Post
+ by Rudi Assauer » Fri Nov 27, 2026 9:45 am
+
+CM 01/02 3.9.68: suspension appeals always fail for clubs in Greece and Australia
+
+Summary. When a suspension is appealed (Appeal button), 0x6ab800 first draws the outcome: score = (club reputation + manager reputation) / 2 − 125 × (aggression + dirtiness − professionalism, × 1.5 for world reputation above 5250); above 6250 the appeal succeeds unless random(3) == 0, above 3250 only if random(20) == 0, otherwise only if random(50) == 0. Directly after the draw, the result is forced to "rejected" when the club's nation is one of two nations held in [0x9cf31c] and [0x9cf224] (looked up by name at load time in 0x60d810; Greece and Australia). This is an explicit rule, not a slip in the code; its reason is unknown.
+
+Effect in the game. Clubs in Greece and Australia never win a suspension appeal. Only the later reduction of long suspensions (over 60 days) still applies.
+
+Where. Unpatched cm0102.exe 3.9.68, image base 0x400000; file offset = address minus 0x400000.
+
+the draw: address 0x6abbad to 0x6abbe9; file offset 0x2abbad
+nation override: address 0x6abbee to 0x6abc05; file offset 0x2abbee
+Original machine code. [ESP + 0x28] is the outcome (non-zero = appeal upheld), ESI the club.
+
+CODE: COPY TO CLIPBOARD
+
+006abbad 3d6a180000 CMP EAX,0x186a ; score > 6250?
+006abbb2 7e10 JLE 0x006abbc4
+006abbb4 6a03 PUSH 0x3
+006abbb6 e805142600 CALL 0x0090cfc0 ; random(3)
+006abbbe 85c0 TEST EAX,EAX
+006abbc0 752c JNZ 0x006abbee ; 2 in 3: keep
+006abbc2 eb25 JMP 0x006abbe9
+006abbc4 3db20c0000 CMP EAX,0xcb2 ; score > 3250?
+006abbe9 c644242800 MOV byte ptr [ESP + 0x28],0x0 ; rejected
+006abbee 8b5653 MOV EDX,dword ptr [ESI + 0x53] ; club's nation
+006abbf1 8b0d1cf39c00 MOV ECX,dword ptr [0x009cf31c]
+006abbf7 8b02 MOV EAX,dword ptr [EDX]
+006abbf9 3bc1 CMP EAX,ECX ; first nation?
+006abbfb 7408 JZ 0x006abc05
+006abbfd 3b0524f29c00 CMP EAX,dword ptr [0x009cf224] ; second nation?
+006abc03 7505 JNZ 0x006abc0a
+006abc05 c644242800 MOV byte ptr [ESP + 0x28],0x0 ; always rejected there <--
+
+The same logic in readable form.
+
+CODE: COPY TO CLIPBOARD
+
+// 0x6abbad
+let mut upheld = true;
+if score > 6250 { if random(3) == 0 { upheld = false; } }
+else if score > 3250 { if random(20) != 0 { upheld = false; } }
+else if random(50) != 0 { upheld = false; }
+if club.nation == NATION_9CF31C || club.nation == NATION_9CF224 { upheld = false; } // Greece, Australia
+
+Suggested fix. No fix suggested: this is a deliberate rule. Removing it means skipping the store at 0x6abc05; making it a per-competition setting needs new data.
+Top
+Rudi Assauer
+Reserve Team Player
+Posts: 197
+Joined: Thu Jan 14, 2021 11:55 am
+Has thanked: 152 times
+Been thanked: 105 times
+Contact:
+Contact Rudi Assauer
+Report
+Quote
+Thanks
+
+Post
+ by Rudi Assauer » Fri Nov 27, 2026 9:46 am
+
+CM 01/02 3.9.68: a recently joined player refuses every transfer without the reason being shown
+
+Summary. In 0x846920 (a player's response to a transfer), days at the club are computed as (year - join year) × 365 + day - join day. If that is less than (loyalty + 8) × 15 and the player has no grievances (contract +0x45 = 0), the routine returns 0.0 at once through its early exit 0x846c70. That exit does not set the reason bit 0x100000 ("has only recently joined") in the reason mask; only the later, softer factor at 0x8493bb sets it.
+
+Effect in the game. The refusal message names no reason, or only reasons gathered earlier, so the manager cannot see why the player refuses.
+
+Where. Unpatched cm0102.exe 3.9.68, image base 0x400000; file offset = address minus 0x400000.
+
+days at the club: address 0x848687 to 0x8486ae; file offset 0x448687
+early refusal: address 0x8486d8 to 0x8486eb; file offset 0x4486d8
+early exit, returns 0.0: address 0x846c70; file offset 0x446c70
+the only place that sets bit 0x100000: address 0x8493bb; file offset 0x4493bb
+Original machine code. ESI is the contract, EDI the person record (+0x59 loyalty), ECX the days at the club.
+
+CODE: COPY TO CLIPBOARD
+
+008486d8 8b4645 MOV EAX,dword ptr [ESI + 0x45] ; grievances
+008486db 85c0 TEST EAX,EAX
+008486dd 7512 JNZ 0x008486f1
+008486df 0fbe5759 MOVSX EDX,byte ptr [EDI + 0x59] ; loyalty
+008486e3 83c208 ADD EDX,0x8
+008486e6 6bd20f IMUL EDX,EDX,0xf ; (loyalty + 8) * 15
+008486e9 3bca CMP ECX,EDX
+008486eb 0f8c7fe5ffff JL 0x00846c70 ; refuse at once, reason bit not set <--
+00846c70 dd05a0899600 FLD double ptr [0x009689a0] ; return value
+00846c8a c21800 RET 0x18
+008493bb 810f00001000 OR dword ptr [EDI],0x100000 ; "has only recently joined" (later factor only)
+
+The same logic in readable form.
+
+CODE: COPY TO CLIPBOARD
+
+// 0x848687
+let days_at_club = (year - join_year) as i32 * 365 + day as i32 - join_day as i32; // join day: person +0x3e
+if contract.grievances == 0 && days_at_club < (person.loyalty as i32 + 8) * 15 {
+    return 0.0; // reason mask not updated
+}
+// ... later, 0x8493bb: *reasons |= 0x100000 only from the soft factor
+
+Suggested fix. On the early exit set bit 0x100000 in the reason mask before returning, so the refusal message says that the player has only recently joined.
+Top
+Rudi Assauer
+Reserve Team Player
+Posts: 197
+Joined: Thu Jan 14, 2021 11:55 am
+Has thanked: 152 times
+Been thanked: 105 times
+Contact:
+Contact Rudi Assauer
+Report
+Quote
+Thanks
+
+Post
+ by Rudi Assauer » Fri Nov 27, 2026 9:47 am
+
+CM 01/02 3.9.68: "install seats" enlarges the stadium instead of converting terraces
+
+Summary. In the board's yearly stadium review (0x59cfa0) the board can convert terraces to seats, announced as "The board have announced plans to install <n> seats within the stadium." (string 0x9c97ac, news kind 3). The code adds n both to the capacity (stadium + 0x3c) and to the number of seats (stadium + 0x40). The stadium therefore grows by n places and the number of terrace places (capacity − seats) stays the same, so the same conversion qualifies again the next year. The cost booked is 75 × n + 50,000 × (n / 1000 + 1).
+
+Effect in the game. Each "install seats" makes the stadium n places larger. Example: 80,000 places of which 60,000 seated became 100,000 of which 80,000 seated.
+
+Where. Unpatched cm0102.exe 3.9.68, image base 0x400000; file offset = address minus 0x400000.
+
+capacity += n: address 0x59d7f3 to 0x59d7fd; file offset 0x19d7f3
+seats += n: address 0x59d800 to 0x59d808; file offset 0x19d800
+cost: address 0x59d80b to 0x59d861; file offset 0x19d80b
+Original machine code. EBX is the stadium record, ECX = n, EDI the club.
+
+CODE: COPY TO CLIPBOARD
+
+0059d7f0 0fbfc8 MOVSX ECX,AX ; n
+0059d7f3 8b433c MOV EAX,dword ptr [EBX + 0x3c] ; capacity
+0059d7f6 6a03 PUSH 0x3 ; news kind 3: install seats
+0059d7f8 51 PUSH ECX
+0059d7f9 57 PUSH EDI
+0059d7fa 8d1401 LEA EDX,[ECX + EAX*0x1]
+0059d7fd 89533c MOV dword ptr [EBX + 0x3c],EDX ; capacity += n <--
+0059d800 8b4769 MOV EAX,dword ptr [EDI + 0x69]
+0059d803 8b5040 MOV EDX,dword ptr [EAX + 0x40] ; seats
+0059d806 03d1 ADD EDX,ECX
+0059d808 895040 MOV dword ptr [EAX + 0x40],EDX ; seats += n
+0059d80b b8d34d6210 MOV EAX,0x10624dd3 ; cost: n / 1000 ...
+
+The same logic in readable form.
+
+CODE: COPY TO CLIPBOARD
+
+// 0x59d7f0, conversion of terraces to seats
+stadium.capacity += n; // should stay the same
+stadium.seats += n;
+let cost = 75 * n + 50_000 * (n / 1000 + 1);
+club.finance.pay(cost);
+board_news(club, n, 3); // "install <n> seats within the stadium"
+
+Suggested fix. Do not add n to the capacity in this branch; only the seats (+0x40) should grow.
+
+Byte patch (not tested in the game). The store of the new capacity, MOV dword ptr [EBX + 0x3c],EDX, becomes three NOP; EDX is loaded again at 0x59d803.
+
+file offset 0x19d7fd (address 0x59d7fd): 89 53 3c -> 90 90 90
+Top
+Rudi Assauer
+Reserve Team Player
+Posts: 197
+Joined: Thu Jan 14, 2021 11:55 am
+Has thanked: 152 times
+Been thanked: 105 times
+Contact:
+Contact Rudi Assauer
+Report
+Quote
+Thanks
+
+Post
+ by Rudi Assauer » Fri Nov 27, 2026 9:48 am
+
+CM 01/02 3.9.68: the number of new stadium places wraps around for a large balance (16-bit truncation)
+
+Summary. In the board's yearly stadium review (0x59cfa0) the number of new places is derived from the balance: conversion to seats balance × 0.2 / 75 (0x59d79b), new terraces for a balance up to 20,000,000 balance × 0.2 / 50 (0x59d8ab). The quotient is then sign-extended from 16 bits (MOVSX ECX,DX) before being rounded down to a multiple of 500. Values above 32767 wrap: for the conversion from a balance of about 12.3 million (and periodically again for larger balances, since there is no upper limit there), for terraces between about 8.2 and 20 million. Above 20 million the terrace path uses a fixed 21,000 and is not affected; the seat path (balance × 0.1 / 125, at most 16,000) cannot exceed 32767.
+
+Effect in the game. A richer club gets no expansion, or a smaller one, than a poorer club. Example, terraces with a balance of 15 million: 60,000 becomes −5,536, below the 1000 minimum, so nothing is built.
+
+Where. Unpatched cm0102.exe 3.9.68, image base 0x400000; file offset = address minus 0x400000.
+
+conversion to seats: / 75, then 16-bit: address 0x59d7aa to 0x59d7c2; file offset 0x19d7aa
+new terraces: / 50, then 16-bit: address 0x59d8ba to 0x59d8cd; file offset 0x19d8ba
+Original machine code. Conversion to seats (ECX = balance × 0.2):
+
+CODE: COPY TO CLIPBOARD
+
+0059d79b db442418 FILD dword ptr [ESP + 0x18] ; balance
+0059d79f dc0d18899600 FMUL double ptr [0x00968918] ; * 0.2
+0059d7a5 e8967e3a00 CALL 0x00945640 ; __ftol
+0059d7aa 8bc8 MOV ECX,EAX
+0059d7ac b8b5814e1b MOV EAX,0x1b4e81b5 ; / 75
+0059d7b1 f7e9 IMUL ECX
+0059d7b3 c1fa03 SAR EDX,0x3
+0059d7b6 8bc2 MOV EAX,EDX
+0059d7b8 c1e81f SHR EAX,0x1f
+0059d7bb 03d0 ADD EDX,EAX
+0059d7bd b8d34d6210 MOV EAX,0x10624dd3
+0059d7c2 0fbfca MOVSX ECX,DX ; truncated to 16 bits <--
+0059d7c5 f7e9 IMUL ECX ; / 500 ...
+
+New terraces:
+
+CODE: COPY TO CLIPBOARD
+
+0059d8ab db442418 FILD dword ptr [ESP + 0x18] ; balance (at most 20,000,000 here)
+0059d8af dc0d18899600 FMUL double ptr [0x00968918] ; * 0.2
+0059d8b5 e8867d3a00 CALL 0x00945640 ; __ftol
+0059d8ba 8bc8 MOV ECX,EAX
+0059d8bc b81f85eb51 MOV EAX,0x51eb851f ; / 50
+0059d8c1 f7e9 IMUL ECX
+0059d8c3 c1fa04 SAR EDX,0x4
+0059d8c6 8bc2 MOV EAX,EDX
+0059d8c8 c1e81f SHR EAX,0x1f
+0059d8cb 03d0 ADD EDX,EAX
+0059d8cd 0fbfca MOVSX ECX,DX ; truncated to 16 bits <--
+
+The same logic in readable form.
+
+CODE: COPY TO CLIPBOARD
+
+// 0x59d7aa (conversion) / 0x59d8ba (terraces, balance <= 20M; above: 21_000)
+let raw = (balance as f64 * 0.2) as i32 / if conversion { 75 } else { 50 };
+let n = (raw as i16) as i32 / 500 * 500; // i16: wraps above 32767
+// later compared and clamped as 16-bit values (CMP AX, MOVSX ... AX)
+
+Suggested fix. Keep the quotient in 32 bits. Replacing the two MOVSX ECX,DX is not enough on its own: the later comparisons and clamps on these paths also work on 16-bit values (CMP AX,0x1f4 at 0x59d7e6, MOVSX EAX,CX at 0x59d922, CMP AX,0x3e8 at 0x59d92b), so those must be widened too, or the quotient clamped to 32767 first.
+Top
+Rudi Assauer
+Reserve Team Player
+Posts: 197
+Joined: Thu Jan 14, 2021 11:55 am
+Has thanked: 152 times
+Been thanked: 105 times
+Contact:
+Contact Rudi Assauer
+Report
+Quote
+Thanks
+
+Post
+ by Rudi Assauer » Fri Nov 27, 2026 9:49 am
+
+CM 01/02 3.9.68: a replacement referee inherits the last match rating of the sacked referee
+
+Summary. When an FA complaint about a referee is upheld, the referee is replaced by a newly generated one in the same record of the referee statistics table (17 bytes per referee). The routine that clears the statistics zeroes the average rating (+0x4), the words at +0x8, +0xa, +0xc and the byte at +0xf, but not the byte at +0x10, the rating of the referee's last match. The complaint test requires an average below 5.5 (read by 0x79d3e0) and a last-match rating below 7 (read by 0x79d3b0, which treats 0xff as 7). The new referee starts with average 0.0 and the bad last rating of his predecessor, so he already meets both conditions.
+
+Effect in the game. Rare. A second complaint about the same match by another club (the match must be that club's last match within eight weeks) goes straight to the 1-in-200 draw against a referee who has not refereed yet.
+
+Where. Unpatched cm0102.exe 3.9.68, image base 0x400000; file offset = address minus 0x400000.
+
+clearing the referee statistics: address 0x79d190; file offset 0x39d190
+reading the last-match rating: address 0x79d3b0; file offset 0x39d3b0
+reading the average rating: address 0x79d3e0; file offset 0x39d3e0
+the complaint test, in routine 0x6a9e60: address 0x6aa566; file offset 0x2aa566
+the call to the clearing routine: address 0x6aa693; file offset 0x2aa693
+Original machine code. The clearing routine (record = table + index * 17):
+
+CODE: COPY TO CLIPBOARD
+
+0079d1a7 885c160f MOV byte ptr [ESI + EDX*0x1 + 0xf],BL ; +0xf = 0
+0079d1b6 66895c1608 MOV word ptr [ESI + EDX*0x1 + 0x8],BX ; +0x8 = 0
+0079d1c6 66895c160a MOV word ptr [ESI + EDX*0x1 + 0xa],BX ; +0xa = 0 (sum of ratings)
+0079d1d6 66895c160c MOV word ptr [ESI + EDX*0x1 + 0xc],BX ; +0xc = 0 (number of matches)
+0079d1e7 895c0204 MOV dword ptr [EDX + EAX*0x1 + 0x4],EBX ; +0x4 = 0.0 (average)
+0079d1eb 5b POP EBX ; <-- +0x10 (last rating) is left as it was
+0079d1ec c20400 RET 0x4
+
+Reading the last-match rating:
+
+CODE: COPY TO CLIPBOARD
+
+0079d3c8 8a440210 MOV AL,byte ptr [EDX + EAX*0x1 + 0x10] ; last-match rating
+0079d3cc 3cff CMP AL,0xff
+0079d3ce 7502 JNZ 0x0079d3d2
+0079d3d0 b007 MOV AL,0x7 ; "no rating" counts as 7
+
+The complaint test in 0x6a9e60:
+
+CODE: COPY TO CLIPBOARD
+
+006aa566 e8752e0f00 CALL 0x0079d3e0 ; average rating
+006aa56b dc1d98d29600 FCOMP double ptr [0x0096d298] ; 5.5
+006aa576 0f84a9010000 JZ 0x006aa725 ; not below 5.5: no complaint
+006aa58c e81f2e0f00 CALL 0x0079d3b0 ; last-match rating
+006aa591 3c07 CMP AL,0x7
+006aa593 0f8d8c010000 JGE 0x006aa725 ; 7 or more: no complaint
+006aa599 68c8000000 PUSH 0xc8
+006aa59e e81d2a2600 CALL 0x0090cfc0 ; random(200); 0 = upheld
+
+The same logic in readable form.
+
+CODE: COPY TO CLIPBOARD
+
+// 0x79d190: clear the statistics of a referee who has been replaced
+fn clear_referee_stats(table: &mut RefereeStats, referee: &Referee) {
+    let r = &mut table[referee.index]; // 17-byte record
+    r.byte_0f = 0;
+    r.word_08 = 0;
+    r.rating_sum = 0; // +0xa
+    r.matches = 0; // +0xc
+    r.average = 0.0; // +0x4
+    // r.last_rating (+0x10) is not touched
+}
+
+Suggested fix. In the clearing routine 0x79d190, also set the byte at +0x10 of the record to 0xff ("no rating"), which 0x79d3b0 already reads as 7, so a fresh referee no longer meets the complaint condition. This needs one extra instruction, so it does not fit in place.
+Top
+Rudi Assauer
+Reserve Team Player
+Posts: 197
+Joined: Thu Jan 14, 2021 11:55 am
+Has thanked: 152 times
+Been thanked: 105 times
+Contact:
+Contact Rudi Assauer
+Report
+Quote
+Thanks
+
+Post
+ by Rudi Assauer » Fri Nov 27, 2026 9:51 am
+
+CM 01/02 3.9.68: typo in the "FA react to ref complaint" news for the other managers
+
+Summary. When an FA complaint about a referee is upheld, the other human managers in that country get a news item built from the format string at 0xa11fd8. It contains a stray "is": "They feel that he is not performing his duties properly and is he has been dismissed." The text shown to the manager who complained (a different string) has the correct "and he has been dismissed".
+
+Effect in the game. A garbled sentence in that news item; nothing else.
+
+Where. Unpatched cm0102.exe 3.9.68, image base 0x400000; file offset = address minus 0x400000.
+
+the format string (365 characters): address 0xa11fd8; file offset 0x611fd8
+"and is he has been dismissed" inside it: address 0xa120ce; file offset 0x6120ce
+the stray word "is": address 0xa120d2; file offset 0x6120d2
+the text routine that uses it, 0x6aadb0: address 0x6aae81; file offset 0x2aae81
+Original machine code. The text routine pushes the string for the other managers:
+
+CODE: COPY TO CLIPBOARD
+
+006aae81 68d81fa100 PUSH 0xa11fd8 ; <-- the format string with the typo
+006aae86 68641fde00 PUSH 0xde1f64 ; output buffer
+006aae8b e85046fcff CALL 0x0066f4e0 ; format the text
+
+The same logic in readable form.
+
+CODE: COPY TO CLIPBOARD
+
+// 0x6aae76: the text for another human manager in the same country
+format_into(&mut text, NEWS_REF_DISMISSED_OTHERS, &[nation, referee_surname, replacement_surname]);
+// NEWS_REF_DISMISSED_OTHERS contains "... properly and is he has been dismissed. ..."
+
+Suggested fix. Remove "is " at 0xa120d2 from the string and move the rest of the string (up to and including its closing zero) three bytes towards the start, so the sentence reads "... properly and he has been dismissed."
+Top
+Rudi Assauer
+Reserve Team Player
+Posts: 197
+Joined: Thu Jan 14, 2021 11:55 am
+Has thanked: 152 times
+Been thanked: 105 times
+Contact:
+Contact Rudi Assauer
+Report
+Quote
+Thanks
+
+Post
+ by Rudi Assauer » Fri Nov 27, 2026 9:52 am
+
+CM 01/02 3.9.68: one branch of the "quoted in media" reaction to press criticism can never fire
+
+Summary. When the manager criticises one of his own players in the press, the reaction routine 0x736c00 first lowers that player's morale by 5 with 0x544710 (morale is clamped to 1..20, so afterwards it is at most 15). In one branch (the player takes it well) the player may then respond in the media ("quoted in media") if random(40) + 15 is below his morale. random(40) + 15 is at least 15 and the morale at most 15, so this test can never succeed. The other branch (the player is upset) uses random(30) + 10, which can be below 15.
+
+Effect in the game. A player who takes the criticism well never gives the "quoted in media" response; it only comes from the upset branch.
+
+Where. Unpatched cm0102.exe 3.9.68, image base 0x400000; file offset = address minus 0x400000.
+
+morale lowered by 5, in routine 0x736c00: address 0x73724f; file offset 0x33724f
+the test that can never succeed: address 0x737833 to 0x737849; file offset 0x337833
+the same test in the other branch: address 0x737625 to 0x73763b; file offset 0x337625
+morale change routine: address 0x544710; file offset 0x144710
+Original machine code. The morale drop at the start of the subject's branch:
+
+CODE: COPY TO CLIPBOARD
+
+0073724f 6a01 PUSH 0x1
+00737251 6afb PUSH -0x5 ; morale change -5
+00737253 56 PUSH ESI ; the player
+00737254 e8b7d4e0ff CALL 0x00544710 ; change morale (result clamped to 1..20)
+
+The clamp at the end of 0x544710:
+
+CODE: COPY TO CLIPBOARD
+
+005447b8 3c01 CMP AL,0x1
+005447ba 7d07 JGE 0x005447c3
+005447c3 3c14 CMP AL,0x14 ; 20
+005447c5 c644241814 MOV byte ptr [ESP + 0x18],0x14
+005447ca 7f04 JG 0x005447d0
+005447cc 88442418 MOV byte ptr [ESP + 0x18],AL
+
+The branch where the player takes it well:
+
+CODE: COPY TO CLIPBOARD
+
+00737833 6a28 PUSH 0x28
+00737835 e886571d00 CALL 0x0090cfc0 ; random(40): 0..39
+0073783a 8b5661 MOV EDX,dword ptr [ESI + 0x61] ; player record
+0073783d 83c00f ADD EAX,0xf ; + 15
+00737843 0fbe4a45 MOVSX ECX,byte ptr [EDX + 0x45] ; morale, at most 15 here
+00737847 3bc8 CMP ECX,EAX
+00737849 0f8ecb0a0000 JLE 0x0073831a ; <-- always taken: no news item
+
+The same test in the other branch:
+
+CODE: COPY TO CLIPBOARD
+
+00737625 6a1e PUSH 0x1e
+00737627 e894591d00 CALL 0x0090cfc0 ; random(30): 0..29
+0073762c 8b4e61 MOV ECX,dword ptr [ESI + 0x61]
+0073762f 83c00a ADD EAX,0xa ; + 10
+00737635 0fbe5145 MOVSX EDX,byte ptr [ECX + 0x45] ; morale
+00737639 3bd0 CMP EDX,EAX
+0073763b 7e1f JLE 0x0073765c
+
+The same logic in readable form.
+
+CODE: COPY TO CLIPBOARD
+
+// 0x73724f: always first, for the criticised player
+change_morale(player, -5, true); // morale is now at most 15
+// ...
+// 0x737833: the player takes it well
+if player.morale() > random(40) + 15 { // 15..54: never below a morale of at most 15
+    news_quoted_in_media(player); // unreachable
+}
+// 0x737625: the player is upset
+if player.morale() > random(30) + 10 { /* possible */ }
+
+Suggested fix. Compare against the morale the player had before the drop of 5, or use the threshold of the other branch (random(30) + 10) in the test at 0x737833. Which of the two the programmers meant is not clear from the code.
+Top
+Rudi Assauer
+Reserve Team Player
+Posts: 197
+Joined: Thu Jan 14, 2021 11:55 am
+Has thanked: 152 times
+Been thanked: 105 times
+Contact:
+Contact Rudi Assauer
+Report
+Quote
+Thanks
+
+Post
+ by Rudi Assauer » Fri Nov 27, 2026 9:53 am
+
+CM 01/02 3.9.68: criticising a player in the press always counts as repeated criticism
+
+Summary. When the manager answers a media story, routine 0x742de0 stores the chosen answer in the table of earlier answers (records of 0x17 bytes, answer code at +0x10) at 0x7430e8, and only afterwards calls the player reaction (0x73e870 or 0x741020, which both call the reaction engine 0x736c00). The engine searches that table for a record of this player with answer code 2 ("Criticise Player"); if it finds one, it lowers the player's resilience term by a constant and may cancel the option of an apology (random(temperament) < random(6)). Because the current answer is already stored, the search always succeeds for answer 2, so the first criticism is treated as a repeat.
+
+Effect in the game. A player criticised for the first time reacts as if he had been criticised before.
+
+Where. Unpatched cm0102.exe 3.9.68, image base 0x400000; file offset = address minus 0x400000.
+
+the answer is stored, in routine 0x742de0: address 0x7430e8; file offset 0x3430e8
+the reaction is called afterwards (one of three calls): address 0x743275; file offset 0x343275
+the search for an earlier criticism, in routine 0x736c00: address 0x736d6b to 0x736dbb; file offset 0x336d6b
+Original machine code. Storing the answer in 0x742de0:
+
+CODE: COPY TO CLIPBOARD
+
+007430dc e883332000 CALL 0x00946464 ; bsearch for this story's record
+007430e4 85c0 TEST EAX,EAX
+007430e6 7403 JZ 0x007430eb
+007430e8 885810 MOV byte ptr [EAX + 0x10],BL ; <-- answer stored before the reaction runs
+
+Later in the same routine (the other two calls are at 0x743187 and 0x7431b3, to 0x73e870):
+
+CODE: COPY TO CLIPBOARD
+
+00743275 e8a6ddffff CALL 0x00741020 ; player reaction, calls 0x736c00
+
+The search in the reaction engine 0x736c00:
+
+CODE: COPY TO CLIPBOARD
+
+00736d6b 8b442414 MOV EAX,dword ptr [ESP + 0x14] ; answer table
+00736d71 8b5008 MOV EDX,dword ptr [EAX + 0x8] ; number of records
+00736d78 8b00 MOV EAX,dword ptr [EAX]
+00736d7a 8b3e MOV EDI,dword ptr [ESI] ; this player
+00736d7c 83c010 ADD EAX,0x10
+00736d7f 3978f8 CMP dword ptr [EAX + -0x8],EDI ; record for this player?
+00736d82 7505 JNZ 0x00736d89
+00736d84 803802 CMP byte ptr [EAX],0x2 ; answer 2: criticise player
+00736d87 740a JZ 0x00736d93 ; <-- finds the answer just stored
+00736d8a 83c017 ADD EAX,0x17
+00736d93 d9442444 FLD float ptr [ESP + 0x44]
+00736d97 d825708e9600 FSUB float ptr [0x00968e70] ; resilience term lowered
+00736d9d 0fbe4e5d MOVSX ECX,byte ptr [ESI + 0x5d] ; temperament
+00736da6 e815621d00 CALL 0x0090cfc0 ; random(temperament)
+00736dab 6a06 PUSH 0x6
+00736daf e80c621d00 CALL 0x0090cfc0 ; random(6)
+00736db7 3bf8 CMP EDI,EAX
+00736db9 7d05 JGE 0x00736dc0
+00736dbb c644241300 MOV byte ptr [ESP + 0x13],0x0 ; apology no longer possible
+
+The same logic in readable form.
+
+CODE: COPY TO CLIPBOARD
+
+// 0x7430e8, in the answer routine
+if let Some(rec) = answers.find(story) { rec.answer = answer; } // stored first
+// ... then the reaction (0x741020 / 0x73e870 -> 0x736c00):
+if answers.iter().any(|r| r.player == player.id && r.answer == 2) { // always true for answer 2
+    resilience -= K;
+    if random(player.temperament) < random(6) { apology_possible = false; }
+}
+
+Suggested fix. Store the answer at 0x7430e8 only after the reaction routine has run, or let the search in 0x736c00 skip the record of the current story. Whether the order is a mistake is not certain from the code.
+Top
+Rudi Assauer
+Reserve Team Player
+Posts: 197
+Joined: Thu Jan 14, 2021 11:55 am
+Has thanked: 152 times
+Been thanked: 105 times
+Contact:
+Contact Rudi Assauer
+Report
+Quote
+Thanks
+
+Post
+ by Rudi Assauer » Fri Nov 27, 2026 9:53 am
+
+CM 01/02 3.9.68: an African favourite that wins its qualifying group is judged "less than satisfied"
+
+Summary. At the end of a World Cup qualifying competition the FA judges the national manager by comparing two tournament statistics of the nation: stat 0x12 (expected place) and stat 0x13 (place reached). The routine for Asia, CONCACAF and Oceania (0x920260) returns 0 for a favourite (expected 1) that finished first, -1 for a favourite that did not, +1 for a non-favourite that finished first and 0 otherwise. The routine for Africa (0x911ba0) returns -1 for every favourite without looking at the place reached.
+
+Effect in the game. The manager of an African favourite that qualifies gets the "less than satisfied" verdict: FA confidence -750 and capped at 3500.
+
+Where. Unpatched cm0102.exe 3.9.68, image base 0x400000; file offset = address minus 0x400000.
+
+the verdict for Africa: address 0x911ba0; file offset 0x511ba0
+the test that ignores the place reached: address 0x911bcb; file offset 0x511bcb
+the verdict for Asia, CONCACAF and Oceania: address 0x920260; file offset 0x520260
+Original machine code. Africa (0x911ba0):
+
+CODE: COPY TO CLIPBOARD
+
+00911ba9 6a13 PUSH 0x13 ; stat 0x13: place reached
+00911baf e85c12b9ff CALL 0x004a2e10
+00911bb4 e8873a0300 CALL 0x00945640 ; __ftol
+00911bbc 6a12 PUSH 0x12 ; stat 0x12: expected place
+00911bbf 8ad8 MOV BL,AL ; BL = place reached
+00911bc1 e84a12b9ff CALL 0x004a2e10
+00911bc6 e8753a0300 CALL 0x00945640 ; AL = expected place
+00911bcb 3c01 CMP AL,0x1 ; favourite?
+00911bcd 740c JZ 0x00911bdb ; <-- yes: -1 without looking at BL
+00911bcf 80fb01 CMP BL,0x1
+00911bd5 0f94c0 SETZ AL ; not favourite: 1 if first, else 0
+00911bd8 c20400 RET 0x4
+00911bdd 0cff OR AL,0xff ; -1: "less than satisfied"
+00911be0 c20400 RET 0x4
+
+Asia, CONCACAF and Oceania (0x920260), same two statistics:
+
+CODE: COPY TO CLIPBOARD
+
+0092028b 3c01 CMP AL,0x1 ; favourite?
+0092028d 750e JNZ 0x0092029d
+0092028f 8ac3 MOV AL,BL ; place reached
+00920292 fec8 DEC AL
+00920295 f6d8 NEG AL
+00920297 1ac0 SBB AL,AL ; 0 if first, else -1
+0092029a c20400 RET 0x4
+0092029d 80fb01 CMP BL,0x1
+009202a3 0f94c0 SETZ AL ; 1 if first, else 0
+009202a6 c20400 RET 0x4
+
+The same logic in readable form.
+
+CODE: COPY TO CLIPBOARD
+
+// 0x911ba0 (Africa)
+fn verdict_africa(expected: i8, reached: i8) -> i8 {
+    if expected == 1 { return -1; } // the place reached is ignored
+    (reached == 1) as i8
+}
+// 0x920260 (Asia, CONCACAF, Oceania)
+fn verdict_other(expected: i8, reached: i8) -> i8 {
+    if expected == 1 { return if reached == 1 { 0 } else { -1 }; }
+    (reached == 1) as i8
+}
+
+Suggested fix. Make 0x911ba0 behave like 0x920260: for a favourite return 0 when the place reached is 1 and -1 otherwise; in both routines that is (reached == 1) - (expected == 1). The 24 bytes from 0x911bcb to the end of the routine are enough for a version that computes this with two SETZ instructions and a subtraction.
+These users thanked the author Rudi Assauer for the post:
+Here2Win79
+Top
+Rudi Assauer
+Reserve Team Player
+Posts: 197
+Joined: Thu Jan 14, 2021 11:55 am
+Has thanked: 152 times
+Been thanked: 105 times
+Contact:
+Contact Rudi Assauer
+Report
+Quote
+Thanks
+
+Post
+ by Rudi Assauer » Fri Nov 27, 2026 9:54 am
+
+CM 01/02 3.9.68: a "satisfied" FA sets the manager's FA confidence to exactly 3500, even when it was higher
+
+Summary. Routine 0x6a5610 applies the FA verdict on a national manager (records of 73 bytes; +0x6 is FA confidence, +0xe the FA expectation). For verdict 0 it subtracts 250 from the confidence. If the expectation is -3 (the nation was not expected to qualify), it then overwrites the confidence with 3500 and sends the "satisfied" message. A manager with less than a year in the job has at least 6500 (set at the start of the same routine), so a "satisfied" verdict can cut his confidence by more than half.
+
+Effect in the game. The news says the FA is satisfied while FA confidence drops sharply.
+
+Where. Unpatched cm0102.exe 3.9.68, image base 0x400000; file offset = address minus 0x400000.
+
+verdict 0, in routine 0x6a5610: address 0x6a57be; file offset 0x2a57be
+confidence set to 3500: address 0x6a57f0; file offset 0x2a57f0
+minimum of 6500 in the first year: address 0x6a566c; file offset 0x2a566c
+Original machine code. Minimum confidence in the first year (days in the job below 365):
+
+CODE: COPY TO CLIPBOARD
+
+006a566c 66817c02066419 CMP word ptr [EDX + EAX*0x1 + 0x6],0x1964 ; 6500
+006a5677 7d05 JGE 0x006a567e
+006a5679 66c7006419 MOV word ptr [EAX],0x1964
+
+Verdict 0:
+
+CODE: COPY TO CLIPBOARD
+
+006a57c8 668144020606ff ADD word ptr [EDX + EAX*0x1 + 0x6],0xff06 ; confidence -250
+006a57df 6683780efd CMP word ptr [EAX + 0xe],-0x3 ; expectation -3?
+006a57e4 0f8545020000 JNZ 0x006a5a2f
+006a57f0 66c74006ac0d MOV word ptr [EAX + 0x6],0xdac ; <-- confidence = 3500
+006a57f6 e865020000 CALL 0x006a5a60 ; the "satisfied" message
+
+The same logic in readable form.
+
+CODE: COPY TO CLIPBOARD
+
+// 0x6a57be: verdict 0
+manager.fa_confidence -= 250;
+if manager.fa_expectation == -3 {
+    manager.fa_confidence = 3500; // also when it was higher
+    send_fa_satisfied(manager);
+}
+
+Suggested fix. Not certain it is a mistake. If it is, either set the confidence to 3500 only when it is below 3500, or drop the assignment at 0x6a57f0 and keep only the -250.
+These users thanked the author Rudi Assauer for the post:
+Here2Win79
+Top
+Rudi Assauer
+Reserve Team Player
+Posts: 197
+Joined: Thu Jan 14, 2021 11:55 am
+Has thanked: 152 times
+Been thanked: 105 times
+Contact:
+Contact Rudi Assauer
+Report
+Quote
+Thanks
+
+Post
+ by Rudi Assauer » Fri Nov 27, 2026 9:55 am
+
+CM 01/02 3.9.68: temperature class 0 always gives exactly 1 degree
+
+Summary. 0x9232c0 computes a match day's temperature as x = day * class, then per class x % range + base (class 1: x % 6 - 5, class 0: x % 6 + 1, class 2: x % 7 + 7, class 3: x % 8 + 14, and so on). For class 0 x is always 0, so the temperature is always 1. For an evening match (fixture byte +0x3f == 2) a temperature below 10 is lowered by 2, so class 0 then always gives -1, which makes 0x923010 turn rain into sleet, hail or snow. In 0x923010 class 0 is the second band of the temperature roll (between class 1, -5 to 0, and class 2, 7 to 13).
+
+Effect in the game. Whenever the roll falls in that band, the temperature shown is 1 (or -1 for an evening match) every day, instead of varying between 1 and 6.
+
+Where. Unpatched cm0102.exe 3.9.68, image base 0x400000; file offset = address minus 0x400000.
+
+x = day * class: address 0x9232df; file offset 0x5232df
+class 0 case: address 0x9232fb to 0x923305; file offset 0x5232fb
+evening correction: address 0x92334c to 0x92335b; file offset 0x52334c
+roll band that selects class 0: address 0x9231e0 to 0x9231ec; file offset 0x5231e0
+Original machine code. In 0x9232c0:
+
+CODE: COPY TO CLIPBOARD
+
+009232c0 0fbe4c2404 MOVSX ECX,byte ptr [ESP + 0x4] ; temperature class
+009232d2 668b462a MOV AX,word ptr [ESI + 0x2a] ; day number of the fixture
+009232df 0fafc1 IMUL EAX,ECX ; <-- x = day * class: 0 for class 0
+009232e7 ff248d80339200 JMP dword ptr [ECX*0x4 + 0x923380]
+009232fb 99 CDQ ; class 0:
+009232fc b906000000 MOV ECX,0x6
+00923301 f7f9 IDIV ECX ; x % 6 = 0
+00923303 fec2 INC DL ; + 1 = always 1
+00923305 eb45 JMP 0x0092334c
+0092334c 8a463f MOV AL,byte ptr [ESI + 0x3f]
+00923350 3c02 CMP AL,0x2 ; evening match
+00923354 80fa0a CMP DL,0xa
+00923357 7d08 JGE 0x00923361
+0092335b 83e802 SUB EAX,0x2 ; below 10: minus 2, so -1
+
+In 0x923010, the band of the roll that gives class 0:
+
+CODE: COPY TO CLIPBOARD
+
+009231e0 3a482b CMP CL,byte ptr [EAX + 0x2b]
+009231e3 7d09 JGE 0x009231ee
+009231ea 6a00 PUSH 0x0 ; class 0
+
+The same logic in readable form.
+
+CODE: COPY TO CLIPBOARD
+
+// 0x9232c0
+let x = day as i32 * class as i32; // 0 when class == 0
+let mut t: i8 = match class {
+    0 => (x % 6 + 1) as i8, // always 1
+    1 => (x % 6 - 5) as i8,
+    2 => (x % 7 + 7) as i8,
+    3 => (x % 8 + 14) as i8,
+    // ...
+};
+if fixture.slot == EVENING {
+    t = if t < 10 { t - 2 } else { (t as f64 * 0.8) as i8 };
+}
+
+Suggested fix. Use a day-dependent value for class 0 that does not multiply by the class (for example day % 6 + 1). What exactly the programmers meant for class 0 cannot be read from the code.
+These users thanked the author Rudi Assauer for the post:
+Here2Win79
+Top
+Rudi Assauer
+Reserve Team Player
+Posts: 197
+Joined: Thu Jan 14, 2021 11:55 am
+Has thanked: 152 times
+Been thanked: 105 times
+Contact:
+Contact Rudi Assauer
+Report
+Quote
+Thanks
+
+Post
+ by Rudi Assauer » Fri Nov 27, 2026 9:56 am
+
+CM 01/02 3.9.68: the Norwegian transfer window is closed for only one day a year
+
+Summary. The constructor of the Norwegian transfer rules (0x7944f0) allocates two date records of six bytes: +3 day, +4 month counted from 0, +5 open (1) or closed (0). The first record opens the window on 1 September (month 8), the second closes it on 31 August (month 7). So the window closes on 31 August and opens again the next day.
+
+Effect in the game. Norway has no real closed transfer period; a human manager there gets the deadline news on 31 August and the opening news on 1 September.
+
+Where. Unpatched cm0102.exe 3.9.68, image base 0x400000; file offset = address minus 0x400000.
+
+constructor of the Norwegian rules: address 0x7944f0; file offset 0x3944f0
+record 1: 1 September, open: address 0x7945c4 to 0x7945d5; file offset 0x3945c4
+record 2: 31 August, closed: address 0x7945df to 0x7945f0; file offset 0x3945df
+Original machine code.
+
+CODE: COPY TO CLIPBOARD
+
+00794544 6a0c PUSH 0xc ; two records of 6 bytes
+00794557 e8ea081b00 CALL 0x00944e46 ; malloc
+007945c1 80c9ff OR CL,0xff
+007945c4 c60011 MOV byte ptr [EAX],0x11
+007945c7 885801 MOV byte ptr [EAX + 0x1],BL
+007945ca 884802 MOV byte ptr [EAX + 0x2],CL
+007945cd c6400301 MOV byte ptr [EAX + 0x3],0x1 ; day 1
+007945d1 c6400408 MOV byte ptr [EAX + 0x4],0x8 ; month 8 = September
+007945d5 c6400501 MOV byte ptr [EAX + 0x5],0x1 ; open
+007945d9 8b4604 MOV EAX,dword ptr [ESI + 0x4]
+007945dc 83c006 ADD EAX,0x6
+007945df c60011 MOV byte ptr [EAX],0x11
+007945e2 885801 MOV byte ptr [EAX + 0x1],BL
+007945e5 884802 MOV byte ptr [EAX + 0x2],CL
+007945e8 c640031f MOV byte ptr [EAX + 0x3],0x1f ; day 31
+007945ec c6400407 MOV byte ptr [EAX + 0x4],0x7 ; month 7 = August
+007945f0 885805 MOV byte ptr [EAX + 0x5],BL ; <-- closed, one day before it opens again
+
+The same logic in readable form.
+
+CODE: COPY TO CLIPBOARD
+
+// 0x7944f0: Norwegian transfer window dates (day, month from 0, open)
+rules.windows = vec![
+    Window { day: 1, month: 8, open: true }, // 1 September: open
+    Window { day: 31, month: 7, open: false }, // 31 August: closed
+];
+
+Suggested fix. None proposed from the code alone: the intended dates are not visible in it. One of the two records (most likely the month of the opening date at 0x7945d1) has to be changed to the real Norwegian window of the 2001 season.
+These users thanked the author Rudi Assauer for the post:
+Here2Win79
+Top
+Rudi Assauer
+Reserve Team Player
+Posts: 197
+Joined: Thu Jan 14, 2021 11:55 am
+Has thanked: 152 times
+Been thanked: 105 times
+Contact:
+Contact Rudi Assauer
+Report
+Quote
+Thanks
+
+Post
+ by Rudi Assauer » Fri Nov 27, 2026 9:57 am
+
+CM 01/02 3.9.68: the daily contract processing can freeze the game for minutes
+
+Summary. The daily contract manager (0x4c7ac0) calls 0x842c00 for every player with certain transfer statuses. 0x842c00 walks all clubs ([0xae235c] of them, in the order of the table [0xae2d1c]) and stops only when the interest count reaches 5; for each club it calls 0x842e10, which rates every entry of that club's scouting or shortlist through 0x84b6f0 (player value 0x8d0780, age 0x53ab90, and more). With few interested clubs the whole club list is walked for each such player. None of this pumps window messages.
+
+Effect in the game. In a large database (many extra lower divisions) the game stopped for minutes on one day (30 December 2001 in the observed game) and then carried on; more than a hundred million calls of the age routine were counted in that one step. The result of the game is not wrong; Windows shows it as not responding.
+
+Where. Unpatched cm0102.exe 3.9.68, image base 0x400000; file offset = address minus 0x400000.
+
+daily contract manager: address 0x4c7ac0; file offset 0xc7ac0
+search for interested clubs: address 0x842c00; file offset 0x442c00
+the loop over all clubs: address 0x842d84 to 0x842df5; file offset 0x442d84
+rating one club's list: address 0x842e10; file offset 0x442e10
+Original machine code. The loop over all clubs in 0x842c00:
+
+CODE: COPY TO CLIPBOARD
+
+00842d3c 8a44110b MOV AL,byte ptr [ECX + EDX*0x1 + 0xb]
+00842d40 240f AND AL,0xf ; interest count so far
+00842d42 88442428 MOV byte ptr [ESP + 0x28],AL
+00842d84 a15c23ae00 MOV EAX,[0x00ae235c] ; number of clubs
+00842d89 8b2d1c2dae00 MOV EBP,dword ptr [0x00ae2d1c] ; club order
+00842daa 8a442428 MOV AL,byte ptr [ESP + 0x28]
+00842dae 3c05 CMP AL,0x5
+00842db3 7d42 JGE 0x00842df7 ; stop at five interested clubs
+00842dd4 e837000000 CALL 0x00842e10 ; rate this club's whole list
+00842dd9 85c0 TEST EAX,EAX
+00842ddb 7404 JZ 0x00842de1
+00842ddd fe442428 INC byte ptr [ESP + 0x28]
+00842de5 8b0d5c23ae00 MOV ECX,dword ptr [0x00ae235c]
+00842deb 40 INC EAX
+00842dec 83c504 ADD EBP,0x4
+00842def 3bc1 CMP EAX,ECX
+00842df5 7ca0 JL 0x00842d97 ; <-- otherwise every club
+
+The same logic in readable form.
+
+CODE: COPY TO CLIPBOARD
+
+// 0x842c00: look for clubs interested in this player
+let mut interested = status.interest_count(); // low four bits
+for club in club_order.iter().take(club_count) {
+    if interested >= 5 { break; }
+    if eligible(club, player) && rate_club_list(club, player, flags) { // 0x842e10: whole list
+        interested += 1;
+    }
+}
+
+Suggested fix. No fault in the outcome. Keeping the window responsive needs message pumping during long day processing; limiting or caching the search would also shorten it, but changes which clubs show interest and the random draws, so the course of the game would differ.
+Top
+Rudi Assauer
+Reserve Team Player
+Posts: 197
+Joined: Thu Jan 14, 2021 11:55 am
+Has thanked: 152 times
+Been thanked: 105 times
+Contact:
+Contact Rudi Assauer
+Report
+Quote
+Thanks
+
+Post
+ by Rudi Assauer » Fri Nov 27, 2026 10:00 am
+
+CM 01/02 3.9.68: fast typing loses characters
+
+Summary. The window procedure 0x68d630 stores the character of each WM_CHAR message in a single byte at 0xb67a24, overwriting any character not yet read. Text fields read and clear that byte once per frame (for example 0x58ff80). The screen rebuild routine 0x55f300 (called by the screen manager 0x7fc7e0 and by 0x564080) also clears it. A field that changes the screen contents, like the Find box whose list of matches is refreshed after each key, triggers a rebuild in the next frame, and a character that arrives in that frame is cleared before the field reads it.
+
+Effect in the game. Letters go missing when typing quickly, especially in search boxes ("Australia" becomes "Autralia" on Find Nation). Two keys within one frame always lose the first.
+
+Where. Unpatched cm0102.exe 3.9.68, image base 0x400000; file offset = address minus 0x400000.
+
+WM_CHAR case of the window procedure 0x68d630: address 0x68d72f; file offset 0x28d72f
+the one-character buffer (a variable): address 0xb67a24; file offset -
+cleared by the screen rebuild 0x55f300: address 0x55f332; file offset 0x15f332
+read by a text field, in 0x58ff80: address 0x590240; file offset 0x190240
+Original machine code. The window procedure stores the character:
+
+CODE: COPY TO CLIPBOARD
+
+0068d72f 8a8424ec010000 MOV AL,byte ptr [ESP + 0x1ec] ; wParam: the character
+0068d737 a2247ab600 MOV [0x00b67a24],AL ; <-- one byte, overwrites an unread key
+
+The screen rebuild clears it:
+
+CODE: COPY TO CLIPBOARD
+
+0055f32a a1da6bdd00 MOV EAX,[0x00dd6bda]
+0055f332 c605247ab60000 MOV byte ptr [0x00b67a24],0x0 ; <-- key lost if not yet read
+
+A text field reads and clears it:
+
+CODE: COPY TO CLIPBOARD
+
+00590240 0fbe05247ab600 MOVSX EAX,byte ptr [0x00b67a24]
+00590262 c605247ab60000 MOV byte ptr [0x00b67a24],0x0
+
+The same logic in readable form.
+
+CODE: COPY TO CLIPBOARD
+
+// 0x68d72f: WM_CHAR
+PENDING_KEY.store(wparam as u8); // a single slot
+// 0x55f332: every screen rebuild
+PENDING_KEY.store(0); // drops a key that has not been read yet
+// text fields, once per frame
+let key = PENDING_KEY.take();
+
+Suggested fix. Queue the characters from WM_CHAR instead of keeping one byte, let the fields take one character per frame from the queue, and do not clear the queue in the screen rebuild.
+Top
+Rudi Assauer
+Reserve Team Player
+Posts: 197
+Joined: Thu Jan 14, 2021 11:55 am
+Has thanked: 152 times
+Been thanked: 105 times
+Contact:
+Contact Rudi Assauer
+Report
+Quote
+Thanks
+
+Post
+ by Rudi Assauer » Fri Nov 27, 2026 10:06 am
+
+CM 01/02 3.9.68: a contract dispute is half finished for a player who already has a second contract
+
+Summary. When a contract dispute ends in termination, routine 0x569ed0 calls the transfer manager's termination routine 0x8c16b0. If the player has a second contract (an agreed move to another club; 0x4cf6d0 returns it), 0x8c16b0 only shows the developer error box (0x5e8290, "Error" with source file and line) and returns without queuing the termination. 0x569ed0 does not check this and carries on: it removes the player from the club's relations lists (favourite staff and the like), sends the news and deletes the dispute, while the contract stays.
+
+Effect in the game. A player whose contract was "terminated" in a dispute keeps his contract; the error box may appear.
+
+Where. Unpatched cm0102.exe 3.9.68, image base 0x400000; file offset = address minus 0x400000.
+
+the call, in routine 0x569ed0: address 0x569f87; file offset 0x169f87
+the second-contract test, in 0x8c16b0: address 0x8c16c8; file offset 0x4c16c8
+the error box: address 0x8c1722; file offset 0x4c1722
+the normal case: termination queued: address 0x8c173f; file offset 0x4c173f
+Original machine code. In 0x569ed0:
+
+CODE: COPY TO CLIPBOARD
+
+00569f86 56 PUSH ESI ; the player
+00569f87 e824773500 CALL 0x008c16b0 ; terminate the contract
+00569f8c 8b87cf000000 MOV EAX,dword ptr [EDI + 0xcf] ; <-- goes on without checking
+00569f98 e873d8fdff CALL 0x00547810
+00569fac e85fdcfdff CALL 0x00547c10 ; relations lists updated
+00569fe2 e859d9fdff CALL 0x00547940
+00569ff4 e8b7030000 CALL 0x0056a3b0 ; news
+0056a006 e8e5311200 CALL 0x0068d1f0 ; dispute removed
+
+In 0x8c16b0:
+
+CODE: COPY TO CLIPBOARD
+
+008c16c7 57 PUSH EDI
+008c16c8 e803e0c0ff CALL 0x004cf6d0 ; second contract?
+008c16cd 85c0 TEST EAX,EAX
+008c16cf 746e JZ 0x008c173f
+008c1722 e8696bd2ff CALL 0x005e8290 ; yes: developer error box only
+008c173c c20c00 RET 0xc
+008c1757 6a09 PUSH 0x9
+008c175a 8d8e2c090000 LEA ECX,[ESI + 0x92c]
+008c1768 e863b9dcff CALL 0x0068d0d0 ; no: termination queued
+
+The same logic in readable form.
+
+CODE: COPY TO CLIPBOARD
+
+// 0x569f87, dispute ends in termination
+transfer_manager.terminate_contract(player, 0, -1); // does nothing if there is a second contract
+update_relations_lists(player, club);
+send_dispute_news(player);
+disputes.remove(dispute);
+// 0x8c16b0
+fn terminate_contract(&mut self, player: &Staff, ..) {
+    if second_contract(player).is_some() { dev_error_box(); return; }
+    self.queue.push(Termination { .. });
+}
+
+Suggested fix. Let 0x8c16b0 report whether the termination was queued and stop the dispute ending in 0x569ed0 when it was not, or handle the agreed transfer first.
+Top
+Rudi Assauer
+Reserve Team Player
+Posts: 197
+Joined: Thu Jan 14, 2021 11:55 am
+Has thanked: 152 times
+Been thanked: 105 times
+Contact:
+Contact Rudi Assauer
+Report
+Quote
+Thanks
+
+Post
+ by Rudi Assauer » Fri Nov 27, 2026 10:07 am
+
+CM 01/02 3.9.68: occasional "Langlib.cpp 479" error box at start-up
+
+
+[output truncated at 49861 of 65544 characters. Pass a larger max_chars (default 50000) to see more, or use read_page with a ref_id to focus on a smaller section.]

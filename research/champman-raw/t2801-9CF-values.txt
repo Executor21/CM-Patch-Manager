@@ -1,0 +1,1456 @@
+Title: [DOCUMENTATION] The [9CF***] Thread - champman0102
+URL: https://champman0102.co.uk/viewtopic.php?t=2801
+Source element: <div>
+---
+[DOCUMENTATION] The [9CF***] Thread
+Post Reply
+
+Search
+Advanced search
+10 posts • Page 1 of 1
+Xeno
+Patch Team
+Posts: 2514
+Joined: Wed Nov 25, 2020 7:01 am
+Has thanked: 256 times
+Been thanked: 885 times
+Contact:
+Contact Xeno
+[DOCUMENTATION] The [9CF***] Thread
+Report
+Quote
+Thanks
+
+Post
+ by Xeno » Wed Mar 31, 2021 4:29 pm
+
+Thread for the 9CF*** values... This documentation post is open for coders/patchers to edit when new info is added. (Last updated on 15.01.2022)
+Thanks to great work done by John Locke and all contributors . Transfered from old web site >>> https://champman0102.co.uk/showthread.p ... post155958
+
+9CF for competitions
+
+CODE: COPY TO CLIPBOARD
+
+[9CF548] FRENCH_LOWER_DIVISION
+[9CF54C] GERMAN_FIRST_DIVISION
+[9CF550] GERMAN_SECOND_DIVISION
+[9CF554] GERMAN_REGIONAL_DIVISION_WEST_SOUTHWEST
+[9CF558] GERMAN_REGIONAL_DIVISION_EAST
+[9CF55C] GERMAN_REGIONAL_DIVISION_NORTH
+[9CF560] GERMAN_REGIONAL_DIVISION_SOUTH
+[9CF564] GERMAN_REGIONAL
+[9CF568] DUTCH_KPN_TELECOMPETITION
+[9CF56C] DUTCH_TOTO_DIVISION
+[9CF570] ITALIAN_SERIE_A
+[9CF574] ITALIAN_SERIE_B
+[9CF578] ITALIAN_SERIE_C1_A
+[9CF57C] ITALIAN_SERIE_C1_B
+[9CF580] ITALIAN_SERIE_C2_A
+[9CF584] ITALIAN_SERIE_C2_B
+[9CF588] ITALIAN_SERIE_C2_C
+[9CF58C] ITALIAN_SERIE_D
+[9CF590] AMERICAN_MAJOR_LEAGUE
+[9CF594] AMERICAN_A_LEAGUE
+[9CF598] AMERICAN_USISL
+[9CF59C] BELGIAN_FIRST_DIVISION
+[9CF5A0] BELGIAN_SECOND_DIVISION
+[9CF5A4] BELGIAN_THIRD_DIVISION_A
+[9CF5A8] BELGIAN_THIRD_DIVISION_B
+[9CF5AC] DANISH_PREMIER_DIVISION
+[9CF5B0] DANISH_FIRST_DIVISION
+[9CF5B4] DANISH_SECOND_DIVISION
+[9CF5B8] DANISH_KVALIFIKATIONSRAKKEN
+[9CF5BC] ENGLISH_PREMIER_DIVISION
+[9CF5C0] ENGLISH_FIRST_DIVISION
+[9CF5C4] ENGLISH_SECOND_DIVISION
+[9CF5C8] ENGLISH_THIRD_DIVISION
+[9CF5CC] FRENCH_FIRST_DIVISION
+[9CF5D0] FRENCH_SECOND_DIVISION
+[9CF5D4] FRENCH_NATIONAL
+[9CF5D8] FRENCH_CFA
+[9CF5DC] SCOTTISH_PREMIER_DIVISION
+[9CF5E0] SCOTTISH_FIRST_DIVISION
+[9CF5E4] SCOTTISH_SECOND_DIVISION
+[9CF5E8] SCOTTISH_THIRD_DIVISION
+[9CF5EC] SWEDISH_PREMIER_DIVISION
+[9CF5F0] SWEDISH_FIRST_DIVISION
+[9CF5F4] SWEDISH_SECOND_DIVISION_SOUTH_GOTALAND
+[9CF5F8] SWEDISH_SECOND_DIVISION_NORTH
+[9CF5FC] SWEDISH_SECOND_DIVISION_EAST_SVEALAND
+[9CF600] SWEDISH_SECOND_DIVISION_EAST_GOTALAND
+[9CF604] SWEDISH_SECOND_DIVISION_WEST_SVEALAND
+[9CF608] SWEDISH_SECOND_DIVISION_WEST_GOTALAND
+[9CF60C] PORTUGUESE_PREMIER_DIVISION
+[9CF610] PORTUGUESE_SECOND_DIVISION
+[9CF614] PORTUGUESE_SECOND_DIVISION_B_NORTH
+[9CF618] PORTUGUESE_SECOND_DIVISION_B_CENTRAL
+[9CF61C] PORTUGUESE_SECOND_DIVISION_B_SOUTH
+[9CF620] PORTUGUESE_THIRD_DIVISION
+[9CF624] SPANISH_FIRST_DIVISION
+[9CF628] SPANISH_SECOND_DIVISION
+[9CF62C] SPANISH_SECOND_DIVISION_B1
+[9CF630] SPANISH_SECOND_DIVISION_B2
+[9CF634] SPANISH_SECOND_DIVISION_B3
+[9CF638] SPANISH_SECOND_DIVISION_B4
+[9CF63C] SOUTH_AMERICAN_COPA_LIBERTADORES
+[9CF640] SOUTH_AMERICAN_SUPER_CUP
+[9CF644] SOUTH_AMERICAN_CONMEBOL_CUP
+[9CF648] SOUTH_AMERICAN_RECOPA
+[9CF64C] ASIAN_CHAMPIONS_CUP
+[9CF650] ASIAN_CUP_WINNERS_CUP
+[9CF654] ARGENTINE_PREMIER_DIVISION
+[9CF658] ARGENTINE_SECOND_DIVISION
+[9CF65C] JAPANESE_J_LEAGUE_1
+[9CF660] JAPANESE_EMPEROR_S_CUP
+[9CF664] JAPANESE_YAMAZAKI_NABISCO_CUP
+[9CF668] FRIENDLY
+[9CF66C] JAPANESE_XEROX_SUPER_CUP
+[9CF670] JAPANESE_FOOTBALL_LEAGUE
+[9CF674] JAPANESE_UNIVERSITY_LEAGUE
+[9CF678] JAPANESE_ADMINISTRATIVE_DIVISION
+[9CF67C] ARGENTINE_METROPOLITAN_ZONE
+[9CF680] ARGENTINE_INTERIOR_ZONE
+[9CF684] RESERVE
+[9CF688] ARGENTINE_THIRD_DIVISION
+[9CF68C] CONCACAF_MERCONORTE_CUP
+[9CF690] AMERICAN_MLS_ALL_STARS
+[9CF694] GERMAN_LEAGUE_CUP
+[9CF698] SOUTH_AMERICAN_COPA_MERCOSUR
+[9CF69C] ENGLISH_CONFERENCE
+[9CF6A0] ENGLISH_FA_TROPHY
+[9CF6A4] ENGLISH_CONFERENCE_CUP
+[9CF6A8] FRENCH_CHAMPIONS_TROPHY
+[9CF6AC] SWEDISH_LOWER_DIVISION
+[9CF6B0] SPANISH_LOWER_DIVISION
+[9CF6B4] PORTUGUESE_SUPER_CUP
+[9CF6B8] A_PREMIER_DIVISION
+[9CF6BC] NORWEGIAN_PREMIER_DIVISION
+[9CF6C0] NORWEGIAN_FIRST_DIVISION
+[9CF6C4] NORWEGIAN_SECOND_DIVISION_GROUP_1
+[9CF6C8] NORWEGIAN_SECOND_DIVISION_GROUP_2
+[9CF6CC] NORWEGIAN_SECOND_DIVISION_GROUP_3
+[9CF6D0] NORWEGIAN_SECOND_DIVISION_GROUP_4
+[9CF6D4] NORWEGIAN_SECOND_DIVISION_GROUP_5
+[9CF6D8] NORWEGIAN_SECOND_DIVISION_GROUP_6
+[9CF6DC] NORWEGIAN_SECOND_DIVISION_GROUP_7
+[9CF6E0] NORWEGIAN_SECOND_DIVISION_GROUP_8
+[9CF6E4] WORLD_CLUB_CUP
+[9CF6E8] EUROPEAN_CHAMPIONS_CUP
+[9CF6EC] EUROPEAN_CUP_WINNERS_CUP
+[9CF6F0] UEFA_CUP
+[9CF6F4] EUROPEAN_SUPER_CUP
+[9CF6F8] INTER_TOTO_CUP
+[9CF6FC] BELGIAN_SUPER_CUP
+[9CF700] BELGIAN_CUP
+[9CF704] BELGIAN_LEAGUE_CUP
+[9CF708] DANISH_CUP
+[9CF70C] FRENCH_CUP
+[9CF710] FRENCH_LEAGUE_CUP
+[9CF714] GERMAN_CUP
+[9CF718] DUTCH_AMSTEL_CUP
+[9CF71C] ITALIAN_CUP
+[9CF720] ITALIAN_SERIE_C_CUP
+[9CF724] ITALIAN_SUPER_CUP
+[9CF728] US_OPEN_CUP
+[9CF72C] CONCACAF_CHAMPIONS_CUP
+[9CF730] CONCACAF_CUP_WINNERS_CUP
+[9CF734] NORWEGIAN_CUP
+[9CF738] NORWEGIAN_THIRD_DIVISION
+[9CF73C] PORTUGUESE_CUP
+[9CF740] SPANISH_CUP
+[9CF744] SPANISH_SUPER_CUP
+[9CF748] SWEDISH_CUP
+[9CF74C] ENGLISH_FA_CUP
+[9CF750] ENGLISH_LEAGUE_CUP
+[9CF754] ENGLISH_CHARITY_SHIELD
+[9CF758] ENGLISH_AUTOGLASS_TROPHY
+[9CF75C] SCOTTISH_CUP
+[9CF760] SCOTTISH_LEAGUE_CUP
+[9CF764] A_LOWER_DIVISION
+[9CF768] JAPANESE_J_LEAGUE_2
+[9CF76C] WORLD_CUP_OCEANIA_QUALIFYING_SECTION
+[9CF770] WORLD_CUP_CONCACAF_QUALIFYING_SECTION
+[9CF774] WORLD_CUP_ASIAN_QUALIFYING_SECTION
+[9CF778] WORLD_CUP_SOUTH_AMERICAN_QUALIFYING_SECTION
+[9CF77C] WORLD_CUP_AFRICAN_QUALIFYING_SECTION
+[9CF780] WORLD_CUP_EUROPEAN_QUALIFYING_SECTION
+[9CF784] EUROPEAN_CHAMPIONSHIP_QUALIFYING
+[9CF788] ASIAN_CUP_QUALIFYING
+[9CF78C] FOOTBALL_TOURNAMENT_OF_THE_ASIAN_GAMES
+[9CF790] ASIAN_CUP
+[9CF794] _B__INTERNATIONAL
+[9CF798] UNDER_21_INTERNATIONAL
+[9CF79C] FIFA_WORLD_CUP
+[9CF7A0] FOOTBALL_TOURNAMENT_OF_THE_OLYMPIC_GAMES
+[9CF7A4] EUROPEAN_FOOTBALL_CHAMPIONSHIP
+[9CF7A8] COPA_AMERICA
+[9CF7AC] AFRICAN_CUP_OF_NATIONS
+[9CF7B0] DUTCH_SUPER_CUP
+[9CF7B4] SCOTTISH_LEAGUE_CHALLENGE_CUP
+[9CF7B8] SPANISH_SECOND_DIVISION_B
+[9CF7BC] FIFA_CLUB_WORLD_CHAMPIONSHIP
+[9CF7C0] PORTUGUESE_SECOND_DIVISION_B
+[9CF7C4] BELGIAN_THIRD_DIVISION
+[9CF7C8] SWEDISH_SECOND_DIVISION
+[9CF7CC] OCEANIA_CLUB_CHAMPIONSHIP
+[9CF7D0] ASIAN_SUPER_CUP
+[9CF7D4] BELGIAN_FOURTH_DIVISION_A
+[9CF7D8] BELGIAN_FOURTH_DIVISION_B
+[9CF7DC] BELGIAN_FOURTH_DIVISION_C
+[9CF7E0] BELGIAN_FOURTH_DIVISION_D
+[9CF7E4] FINNISH_CUP
+[9CF7E8] FINNISH_PREMIER_DIVISION
+[9CF7EC] FINNISH_FIRST_DIVISION_NORTH
+[9CF7F0] FINNISH_FIRST_DIVISION_SOUTH
+[9CF7F4] FINNISH_LOWER_DIVISION
+[9CF7F8] FINNISH_FIRST_DIVISION
+[9CF7FC] FINNISH_SECOND_DIVISION_NORTH
+[9CF800] FINNISH_SECOND_DIVISION_WEST
+[9CF804] FINNISH_SECOND_DIVISION_SOUTH
+[9CF808] FINNISH_SECOND_DIVISION_EAST
+[9CF80C] IRISH_PREMIER_DIVISION
+[9CF810] IRISH_FIRST_DIVISION
+[9CF814] IRISH_GROUP_A
+[9CF818] IRISH_GROUP_B
+[9CF81C] IRISH_GROUP_C
+[9CF820] IRISH_GROUP_D
+[9CF824] IRISH_GROUP_E
+[9CF82C] NORTHERN_IRISH_GROUP_A
+[9CF830] NORTHERN_IRISH_GROUP_B
+[9CF834] NORTHERN_IRISH_GROUP_C
+[9CF838] NORTHERN_IRISH_GROUP_D
+[9CF83C] IRISH_LEAGUE_CUP
+[9CF840] IRISH_SENIOR_CHALLENGE_CUP
+[9CF844] IRISH_SUPER_CUP
+[9CF848] IRISH_CONNACHT_SENIOR_LEAGUE
+[9CF84C] IRISH_ULSTER_SENIOR_LEAGUE
+[9CF850] IRISH_MUNSTER_SENIOR_LEAGUE
+[9CF854] IRISH_LEINSTER_SENIOR_LEAGUE
+[9CF858] POLISH_FIRST_DIVISION
+[9CF85C] POLISH_SECOND_DIVISION
+[9CF860] POLISH_LEAGUE_CUP
+[9CF864] POLISH_FA_CUP
+[9CF868] POLISH_LOWER_DIVISION
+[9CF86C] GREEK_PREMIER_DIVISION
+[9CF870] GREEK_SECOND_DIVISION
+[9CF874] GREEK_LOWER_DIVISION
+[9CF878] GREEK_CUP
+[9CF87C] CROATIAN_FIRST_DIVISION
+[9CF880] CROATIAN_SECOND_DIVISION
+[9CF884] CROATIAN_THIRD_DIVISION_CENTRAL
+[9CF888] CROATIAN_THIRD_DIVISION_NORTH
+[9CF88C] CROATIAN_THIRD_DIVISION_SOUTH
+[9CF890] CROATIAN_THIRD_DIVISION_EAST
+[9CF894] CROATIAN_THIRD_DIVISION_WEST
+[9CF898] CROATIAN_CUP
+[9CF89C] AUSTRALIAN_NATIONAL_SOCCER_LEAGUE
+[9CF8A0] OCEANIA_NATIONS_CUP
+[9CF8A4] CROATIAN_A1_DIVISION
+[9CF8A8] CROATIAN_A2_A_DIVISION
+[9CF8AC] CROATIAN_A2_B_DIVISION
+[9CF8B0] NORTHERN_IRELAND_PREMIER_DIVISION
+[9CF8B4] NORTHERN_IRELAND_FIRST_DIVISION
+[9CF8B8] NORTHERN_IRELAND_LOWER_DIVISION
+[9CF8BC] NORTHERN_IRISH_CHARITY_SHIELD
+[9CF8C0] NORTHERN_IRISH_CUP
+[9CF8C4] NORTHERN_IRISH_GOLD_CUP
+[9CF8C8] NORTHERN_IRISH_LEAGUE_CUP
+[9CF8CC] TURKISH_LOWER_DIVISION
+[9CF8D8] TURKISH_PREMIER_DIVISION
+[9CF8DC] TURKISH_2__DIVISION_CATEGORY_A
+[9CF8E0] TURKISH_2__DIVISION_CATEGORY_B
+[9CF8E4] TURKISH_2__DIVISION_CATEGORY_B_G1
+[9CF8E8] TURKISH_2__DIVISION_CATEGORY_B_G2
+[9CF8EC] TURKISH_2__DIVISION_CATEGORY_B_G3
+[9CF8F0] TURKISH_2__DIVISION_CATEGORY_B_G4
+[9CF8F4] TURKISH_2__DIVISION_CATEGORY_B_G5
+[9CF8F8] TURKISH_CUP
+[9CF8FC] TURKISH_FOOTBALL_WRITERS'_ASSOCIATION_CUP
+[9CF900] TURKISH_SECOND_DIVISION_GROUP_1
+[9CF904] TURKISH_SECOND_DIVISION_GROUP_2
+[9CF908] TURKISH_SECOND_DIVISION_GROUP_3
+[9CF90C] TURKISH_SECOND_DIVISION_GROUP_4
+[9CF910] TURKISH_SECOND_DIVISION_GROUP_5
+[9CF914] RUSSIAN_SECOND_DIVISION_WEST
+[9CF918] RUSSIAN_SECOND_DIVISION_CENTRAL
+[9CF91C] RUSSIAN_SECOND_DIVISION_SOUTH
+[9CF920] RUSSIAN_SECOND_DIVISION_VOLGA
+[9CF924] RUSSIAN_SECOND_DIVISION_URAL
+[9CF928] RUSSIAN_SECOND_DIVISION_EAST
+[9CF92C] RUSSIAN_FIRST_DIVISION
+[9CF930] RUSSIAN_PREMIER_DIVISION
+[9CF934] RUSSIAN_CUP
+[9CF938] ITALIAN_C1_SUPER_CUP
+[9CF93C] GREEK_SUPER_CUP
+[9CF940] CROATIAN_SUPER_CUP
+[9CF944] POLISH_SUPER_CUP
+[9CF948] IRISH_PRESIDENTS_CUP
+[9CF94C] WELSH_PREMIER_DIVISION
+[9CF950] WELSH_LEAGUE_CUP
+[9CF954] WELSH_CUP
+[9CF958] WELSH_PREMIER_CUP
+[9CF95C] INTER-AMERICAN_CUP
+[9CF960] WELSH_LOWER_DIVISION
+[9CF964] CONFEDERATIONS_CUP
+[9CF968] BRAZILIAN_BAHIA_LOWER_DIVISION
+[9CF96C] BRAZILIAN_CENTRAL_LOWER_DIVISION
+[9CF970] BRAZILIAN_SANTA_CATARINA_LOWER_DIVISION
+[9CF974] BRAZILIAN_PERNAMBUCO_LOWER_DIVISION
+[9CF978] BRAZILIAN_NORTH_LOWER_DIVISION
+[9CF97C] BRAZILIAN_RIO_DE_JANEIRO_LOWER_DIVISION
+[9CF980] BRAZILIAN_NORTHEAST_LOWER_DIVISION
+[9CF984] BRAZILIAN_GOIAS_LOWER_DIVISION
+[9CF988] BRAZILIAN_MINAS_GERAIS_LOWER_DIVISION
+[9CF98C] BRAZILIAN_PARANA_LOWER_DIVISION
+[9CF990] BRAZILIAN_GAUCHO_LOWER_DIVISION
+[9CF994] BRAZILIAN_NORTH_STATE_CHAMPIONSHIP
+[9CF998] BRAZILIAN_CENTRAL_STATE_CHAMPIONSHIP
+[9CF99C] BRAZILIAN_SAO_PAULO_LOWER_DIVISION
+[9CF9A0] BRAZILIAN_CENTRAL_REGIONAL_CUP
+[9CF9A4] BRAZILIAN_NORTHEAST_STATE_CHAMPIONSHIP
+[9CF9A8] BRAZILIAN_NORTH_REGIONAL_CUP
+[9CF9AC] BRAZILIAN_NATIONAL_THIRD_DIVISION
+[9CF9B0] BRAZILIAN_SANTA_CATARINA_STATE_CHAMPIONSHIP
+[9CF9B4] BRAZILIAN_GOIAS_STATE_CHAMPIONSHIP
+[9CF9B8] BRAZILIAN_CHAMPIONS_CUP
+[9CF9BC] BRAZILIAN_PERNAMBUCO_STATE_CHAMPIONSHIP
+[9CF9C0] BRAZILIAN_BAHIA_STATE_CHAMPIONSHIP
+[9CF9C4] BRAZILIAN_NORTHEAST_REGIONAL_CUP
+[9CF9C8] BRAZILIAN_GAUCHO_STATE_CHAMPIONSHIP
+[9CF9CC] BRAZILIAN_SOUTH-MINAS_REGIONAL_CUP
+[9CF9D0] BRAZILIAN_PARANA_STATE_CHAMPIONSHIP
+[9CF9D4] BRAZILIAN_MINAS_GERAIS_STATE_CHAMPIONSHIP
+[9CF9D8] BRAZILIAN_RIO-SAO_PAULO_TOURNEMENT
+[9CF9DC] BRAZILIAN_RIO_DE_JANEIRO_STATE_CHAMPIONSHIP
+[9CF9E0] BRAZILIAN_NATIONAL_SECOND_DIVISION
+[9CF9E4] BRAZILIAN_SAO_PAULO_STATE_CHAMPIONSHIP
+[9CF9E8] BRAZILIAN_CUP
+[9CF9EC] BRAZILIAN_NATIONAL_FIRST_DIVISION
+[9CF9F0] IRISH_MUNSTER_SENIOR_CUP
+[9CF9F4] IRISH_LEINSTER_SENIOR_CUP
+[9CF9F8] KOREAN_SUPER_CUP
+[9CF9FC] KOREAN_LEAGUE_CUP
+[9CFA00] KOREAN_LEAGUE
+[9CFA04] KOREAN_FA_CUP
+
+Competition ID's in DECIMAL format (HEX format of these ID 's were used instead of 9CF sometimes in exe)
+
+CODE: COPY TO CLIPBOARD
+
+ID# Competition Name Hex#
+0 Belgian First Division 0
+1 Belgian Second Division 1
+2 Belgian Third Division A 2
+3 Belgian Third Division B 3
+4 Danish Premier Division 4
+5 Danish First Division 5
+6 Danish Second Division 6
+7 English Premier Division 7
+8 English First Division 8
+9 English Second Division 9
+10 English Third Division 0A
+11 French First Division 0B
+12 French Second Division 0C
+13 French National 0D
+14 French CFA 0E
+15 French Lower Division 0F
+16 German First Division 10
+17 German Second Division 11
+18 German Regional Division West/Southwest 12
+19 German Regional Division East 13
+20 German Regional Division North 14
+21 German Regional Division South 15
+22 Dutch Premier Division 16
+23 Dutch First Division 17
+24 Italian Serie A 18
+25 Italian Serie B 19
+26 Italian Serie C1/A 1A
+27 Italian Serie C1/B 1B
+28 Italian Serie C2/A 1C
+29 Italian Serie C2/B 1D
+30 Italian Serie C2/C 1E
+31 American Major League 1F
+32 American A-League 20
+33 American D3-Pro League 21
+34 Scottish Premier Division 22
+35 Scottish First Division 23
+36 Scottish Second Division 24
+37 Scottish Third Division 25
+38 Swedish Premier Division 26
+39 Swedish First Division 27
+40 Swedish Second Division South Gotaland 28
+41 Swedish Second Division North 29
+42 Swedish Second Division East Svealand 2A
+43 Swedish Second Division East Gotaland 2B
+44 Swedish Second Division West Svealand 2C
+45 Swedish Second Division West Gotaland 2D
+46 Portuguese Premier League 2E
+47 Portuguese Second League 2F
+48 Portuguese Second Division B North 30
+49 Portuguese Second Division B Central 31
+50 Portuguese Second Division B South 32
+51 Portuguese Third Division 33
+52 Spanish First Division 34
+53 Spanish Second Division 35
+54 Spanish Second Division B1 36
+55 Spanish Second Division B2 37
+56 Spanish Second Division B3 38
+57 Spanish Second Division B4 39
+58 South American Copa Libertadores 3A
+59 South American Super Cup 3B
+60 South American CONMEBOL Cup 3C
+61 South American Recopa 3D
+62 Asian Cup Winners' Cup 3E
+63 Argentine Premier Division 3F
+64 Argentine Second Division 40
+65 Brazilian National First Division 41
+66 Brazilian Rio de Janeiro State Championship 42
+67 Brazilian São Paulo State Championship 43
+68 Brazilian Cup 44
+69 Japanese J-League 1 45
+70 Japanese Emperor's Cup 46
+71 Japanese Cup 47
+72 Friendly 48
+73 Brazilian North State Championship 49
+74 Brazilian Central State Championship 4A
+75 Brazilian North Lower Division 4B
+76 Brazilian Central Lower Division 4C
+77 Brazilian São Paulo Lower Division 4D
+78 Brazilian Rio de Janeiro Lower Division 4E
+79 Brazilian National Second Division 4F
+80 Brazilian National Third Division 50
+81 Japanese Super Cup 51
+82 Japanese Football League 52
+83 Japanese University League 53
+84 Japanese Administrative Division 54
+85 Argentine Metropolitan Zone 55
+86 Argentine Interior Zone 56
+87 Reserve 57
+88 Argentine Third Division 58
+89 Merconorte Cup 59
+90 American MLS All-Stars 5A
+91 German League Cup 5B
+92 South American Copa Mercosur 5C
+93 English Conference 5D
+94 English FA Trophy 5E
+95 English Conference Cup 5F
+96 French Champions Trophy 60
+97 Swedish Lower Division 61
+98 Spanish Lower Division 62
+99 Portuguese Super Cup 63
+100 Japanese J-League 2 64
+101 Scottish League Challenge Cup 65
+102 Dutch Super Cup 66
+103 Spanish Second Division B 67
+104 FIFA Club World Championship 68
+105 German Regional 69
+106 Portuguese Second Division B 6A
+107 Belgian Third Division 6B
+108 Swedish Second Division 6C
+109 Oceania Champions Cup 6D
+110 Asian Club Championship 6E
+111 Asian Super Cup 6F
+112 African Champions League 70
+113 Finnish Cup 71
+114 Finnish Premier Division 72
+115 Finnish First Division North 73
+116 Finnish First Division South 74
+117 Finnish Lower Division 75
+118 Finnish First Division 76
+119 Irish Premier Division 77
+120 Irish First Division 78
+121 Irish League Cup 79
+122 Irish Senior Challenge Cup 7A
+123 Irish Super Cup 7B
+124 Irish Leinster Senior League Premier 7C
+125 Irish Connacht Senior League 7D
+126 Irish Ulster Senior League 7E
+127 Irish Munster Senior League 7F
+128 Irish Group A 80
+129 Irish Group B 81
+130 Irish Group C 82
+131 Irish Group D 83
+132 Irish Group E 84
+133 Polish First Division 85
+134 Polish Second Division 86
+135 Polish Lower Division 87
+136 Polish League Cup 88
+137 Polish FA Cup 89
+138 Croatian First Division 8A
+139 Croatian Second Division 8B
+140 Croatian Lower Division 8C
+141 Croatian Cup 8D
+142 Greek Cup 8E
+143 Greek National A Division 8F
+144 Greek National B Division 90
+145 Greek Lower Division 91
+146 Croatian Third Division North 92
+147 Croatian Third Division South 93
+148 Croatian Third Division East 94
+149 Croatian Third Division West 95
+150 Croatian Third Division Central 96
+151 Australian National Soccer League 97
+152 Croatian Second Division North 98
+153 Croatian Second Division South 99
+154 Northern Irish League Premier Division 9A
+155 Northern Irish League First Division 9B
+156 Northern Irish League Lower Division 9C
+157 Northern Irish Cup 9D
+158 Northern Irish League Cup 9E
+159 Northern Irish County Antrim Shield 9F
+160 Northern Irish Gold Cup 0A0
+161 Northern Irish Charity Shield 0A1
+162 New South Wales Super League 0A2
+163 Queensland Premier League 0A3
+164 South Australian Premier League 0A4
+165 Victorian Premier League 0A5
+166 Western Australian Premier League 0A6
+167 Turkish Lower Division 0A7
+168 Turkish 2. Division Group 1 0A8
+169 Turkish 2. Division Group 2 0A9
+170 Turkish 2. Division Group 3 0AA
+171 Turkish 2. Division Group 4 0AB
+172 Turkish 2. Division Group 5 0AC
+173 Turkish FA Cup 0AD
+174 Turkish Premier Division 0AE
+175 CIS Champions Cup 0AF
+176 Russian Premier Division 0B0
+177 Russian First Division 0B1
+178 Russian Second Division - West 0B2
+179 Russian Second Division - Central 0B3
+180 Russian Second Division - South 0B4
+181 Russian Second Division - East 0B5
+182 Russian Second Division - Volga 0B6
+183 Russian Second Division - Ural 0B7
+184 Russian Lower Division 0B8
+185 Welsh Premier Cup 0B9
+186 Welsh Premier Division 0BA
+187 Welsh Lower Division 0BB
+188 Welsh Cup 0BC
+189 Welsh League Cup 0BD
+190 Russian Cup 0BE
+191 Irish Presidents Cup 0BF
+192 Italian C1 Super Cup 0C0
+193 Greek Super Cup 0C1
+194 Chinese First Division A 0C2
+195 Chinese Second Division 0C3
+196 Chinese Lower Division 0C4
+197 Croatian Super Cup 0C5
+198 Polish Super Cup 0C6
+199 Inter-American Cup 0C7
+200 Chinese First Division B 0C8
+201 South African Premier Division 0C9
+202 South African First Division 0CA
+203 African CAF Cup 0CB
+204 African Cup Winners' Cup 0CC
+205 African Super Cup 0CD
+206 Czech First Division 0CE
+207 Czech Second Division 0CF
+208 Yugoslav First Division 0D0
+209 Yugoslav Second Division 0D1
+210 Yugoslav Lower Division 0D2
+211 Danish Kvalifikationsrækken 0D3
+212 Chinese FA Cup 0D4
+213 Chinese FA Super Cup 0D5
+214 Mexican First Division 0D6
+215 Mexican First Division A 0D7
+216 Mexican Second Division 0D8
+217 Mexican Lower Division 0D9
+218 PrepreLibertadores Cup 0DA
+219 PreLibertadores 0DB
+220 Czech FA Cup 0DC
+221 Czech Third Division CFL 0DD
+222 Czech Third Division MSFL 0DE
+223 Czech Fourth Division A 0DF
+224 Czech Fourth Division B 0E0
+225 Czech Fourth Division C 0E1
+226 Czech Fourth Division D 0E2
+227 Czech Fourth Division E 0E3
+228 Czech Lower Division 0E4
+229 Korean League 0E5
+230 Korean FA Cup 0E6
+231 Korean League Cup 0E7
+232 Korean Super Cup 0E8
+233 Korean All-Star Cup 0E9
+234 Korean University League 0EA
+235 Korean Amateur League 0EB
+236 Korean High School League 0EC
+237 Yugoslav Cup 0ED
+238 South African First Division Inland 0EE
+239 South African First Division Coastal 0EF
+240 South African Charity Cup 0F0
+241 South African Top 8 Cup 0F1
+242 South African League Cup 0F2
+243 South African Superbowl 0F3
+244 South African Lower Divisions 0F4
+245 Austrian Premier Division 0F5
+246 Austrian First Division 0F6
+247 Austrian Super Cup 0F7
+248 Austrian Lower Division 0F8
+249 Austrian FA Cup 0F9
+250 Swiss National Division A 0FA
+251 Swiss National Division B 0FB
+252 Swiss Lower Division 0FC
+253 Swiss Cup 0FD
+254 Brazilian Gaúcho State Championship 0FE
+255 Brazilian Gaúcho Lower Division 0FF
+256 Brazilian Northeast State Championship 100
+257 Brazilian Northeast Lower Division 101
+258 Brazilian Bahia State Championship 102
+259 Brazilian Bahia Lower Division 103
+260 Brazilian Goiás State Championship 104
+261 Brazilian Goiás Lower Division 105
+262 Brazilian Minas Gerais State Championship 106
+263 Brazilian Minas Gerais Lower Division 107
+264 Brazilian Pernambuco State Championship 108
+265 Brazilian Pernambuco Lower Division 109
+266 Brazilian Paraná State Championship 10A
+267 Brazilian Paraná Lower Division 10B
+268 Brazilian Santa Catarina State Championship 10C
+269 Brazilian Santa Catarina Lower Division 10D
+270 Brazilian Champions Cup 10E
+271 Brazilian North Regional Cup 10F
+272 Brazilian Northeast Regional Cup 110
+273 Brazilian Central Regional Cup 111
+274 Brazilian South-Minas Regional Cup 112
+275 Brazilian Rio-São Paulo Tournement 113
+276 Brazilian Taça Brazil 114
+277 Northern Irish Group A 115
+278 Northern Irish Group B 116
+279 Northern Irish Group C 117
+280 Northern Irish Group D 118
+281 Victorian State League 119
+282 Western Australian State League 11A
+283 South Australian State League 11B
+284 New South Wales State League 11C
+285 Turkish 2. Division Category A 11D
+286 Turkish 2. Division Category B 11E
+287 Turkish 2. Divison Category B Group 1 11F
+288 Turkish 2. Division 120
+289 Turkish 2. Division Category B G1 121
+290 Turkish 2. Division Category B G2 122
+291 Turkish 2. Division Category B G3 123
+292 Turkish 2. Division Category B G4 124
+293 Turkish 2. Division Category B G5 125
+294 Finnish Second Division North 126
+295 Finnish Second Division South 127
+296 Finnish Second Division East 128
+297 Finnish Second Division West 129
+298 Irish Leinster Senior League Division One 12A
+299 Irish Munster Senior Cup 12B
+300 Irish Leinster Senior Cup 12C
+301 Irish First Division Shield 12D
+302 Irish Shield 12E
+303 Irish Top Four Cup 12F
+304 Irish Dublin City Cup 130
+305 Irish P.J. Casey Cup 131
+306 Irish Dublin and Belfast Inter-City Cup 132
+307 Irish North-South Cup 133
+308 Irish Blaxnit Cup 134
+309 Irish Texaco Cup 135
+310 Irish Tyler Cup 136
+311 Swedish Fourth Division 137
+312 Japanese U-18 Championship 138
+313 Italian Serie D 139
+314 A Premier Division 13A
+315 Norwegian Premier Division 13B
+316 Norwegian First Division 13C
+317 Norwegian Second Division Group 1 13D
+318 Norwegian Second Division Group 2 13E
+319 Norwegian Second Division Group 3 13F
+320 Norwegian Second Division Group 4 140
+321 Norwegian Second Division Group 5 141
+322 Norwegian Second Division Group 6 142
+323 Norwegian Second Division Group 7 143
+324 Norwegian Second Division Group 8 144
+325 Intercontinental Cup 145
+326 European Champions Cup 146
+327 European Cup Winners Cup 147
+328 UEFA Cup 148
+329 European Super Cup 149
+330 Inter-Toto Cup 14A
+331 Belgian Super Cup 14B
+332 Belgian Cup 14C
+333 Belgian League Cup 14D
+334 Danish Cup 14E
+335 French Cup 14F
+336 French League Cup 150
+337 German Cup 151
+338 Dutch Cup 152
+339 Italian Cup 153
+340 Italian Serie C Cup 154
+341 Italian Super Cup 155
+342 US Open Cup 156
+343 CONCACAF Champions Cup 157
+344 CONCACAF Cup Winners Cup 158
+345 Norwegian Cup 159
+346 Norwegian Third Division 15A
+347 Portuguese Cup 15B
+348 Spanish Cup 15C
+349 Spanish Super Cup 15D
+350 Swedish Cup 15E
+351 English FA Cup 15F
+352 English League Cup 160
+353 English Charity Shield 161
+354 English Vans Trophy 162
+355 Scottish Cup 163
+356 Scottish League Cup 164
+357 A Lower Division 165
+358 English Isthmian League Premier Division 166
+359 English Southern League Premier Division 167
+360 English Northern Premier League Premier Division 168
+361 Luxembourg National Division 169
+362 Luxembourg Cup 16A
+363 Luxembourg Second Dvision 16B
+364 Indonesian Premier Division 16C
+365 Indonesian Second Division 16D
+366 Indonesian Premier Division East 16E
+367 Indonesian Premier Division West 16F
+368 Singaporean League 170
+369 Singapore Cup 171
+370 Singaporean Lower Division 172
+371 Singaporean Prime League 173
+372 Singaporean President's Cup 174
+373 Afro-Asian Champions Cup 175
+374 Gulf Club Champions Cup 176
+375 Arab Club Champions Cup 177
+376 Arab Cup Winners' Cup 178
+377 Arab Super Cup 179
+378 Far East Club Championship 17A
+379 Hong Kong First Division 17B
+380 Hong Kong Second Division 17C
+381 Hong Kong FA Cup 17D
+382 Hong Kong League Cup 17E
+383 Hong Kong Viceroy Cup 17F
+384 Hong Kong Senior Challenge Shield 180
+385 Hong Kong Junior Challenge Shield 181
+386 Indian National Football League 182
+387 Indian Calcutta Super Division 183
+388 Indian Dehli Senior Division 184
+389 Indian Federation Cup 185
+390 Indian Super Cup 186
+391 Indian Bangalore Super Division 187
+392 Indian Goan Professional League 188
+393 Malaysian League Premier One 189
+394 Malaysian League Premier Two 18A
+395 Indian Punjab State Soccer League 18B
+396 Hong Kong Third Division A 18C
+397 Hong Kong Third Division B 18D
+398 Indian Kerala Super League 18E
+399 Indian Mumbai League 18F
+400 Indian Guwahati Super Division 190
+401 Thai Premier League 191
+402 Indian Calcutta Lower Division 192
+403 Indian Bangalore Lower Division 193
+404 Indian Goan Lower Division 194
+405 Indian Mumbai Lower Division 195
+406 Indian Guwahati Lower Division 196
+407 Malaysia Cup 197
+408 Malaysian Charity Shield 198
+409 Malaysian FA Cup 199
+410 Indian Chennai League 19A
+411 Indian Haryana State Championship 19B
+412 Korean President Cup 19C
+413 Yugoslav Second Division North 19D
+414 Yugoslav Second Division East 19E
+415 Yugoslav Second Division West 19F
+416 Yugoslav Second Division South 1A0
+417 Swedish Third Division Middle Gotaland 1A1
+418 Swedish Third Division Middle Norrland 1A2
+419 Swedish Third Division North Norrland 1A3
+420 Swedish Third Division North Svealand 1A4
+421 Swedish Third Division Northwest Gotaland 1A5
+422 Swedish Third Division Northeast Gotaland 1A6
+423 Swedish Third Division South Gotaland 1A7
+424 Swedish Third Division South Norrland 1A8
+425 Swedish Third Division Southwest Gotaland 1A9
+426 Swedish Third Division Southeast Gotaland 1AA
+427 Swedish Third Division West Svealand 1AB
+428 Swedish Third Division East Svealand 1AC
+429 Belgian Fourth Division A 1AD
+430 Belgian Fourth Division B 1AE
+431 Belgian Fourth Division C 1AF
+432 Belgian Fourth Division D 1B0
+
+9CF for awards
+
+CODE: COPY TO CLIPBOARD
+
+[9CFA20] FIFA World Player of the Year
+[9CFA24] World Footballer of the Year
+[9CFA28] European Footballer of the Year
+[9CFA2C] South American Footballer of the Year
+[9CFA30] African Footballer of the Year
+[9CFA34] English Players Player of the Year
+[9CFA38] English Players Young Player of the Year
+[9CFA3C] English Players Premier Division Select
+[9CFA40] English Players First Division Select
+[9CFA44] English Players Second Division Select
+[9CFA48] English Players Third Division Select
+[9CFA4C] English Premier Division Player of the Month
+[9CFA50] English First Division Player of the Month
+[9CFA54] English Second Division Player of the Month
+[9CFA58] English Third Division Player of the Month
+[9CFA5C] English Premier Division Young Player of the Month
+[9CFA60] English First Division Young Player of the Month
+[9CFA64] English Second Division Young Player of the Month
+[9CFA68] English Third Division Young Player of the Month
+[9CFA6C] English Premier Division Team of the Week
+[9CFA70] English First Division Team of the Week
+[9CFA74] English Second Division Team of the Week
+[9CFA78] English Third Division Team of the Week
+[9CFA7C] Scottish Player of the Year
+[9CFA80] Scottish Young Player of the Year
+[9CFA84] Scottish Premier Division Player of the Month
+[9CFA88] Scottish First Division Player of the Month
+[9CFA8C] Scottish Second Division Player of the Month
+[9CFA90] Scottish Third Division Player of the Month
+[9CFA94] Scottish Premier Division Team of the Week
+[9CFA98] Scottish First Division Team of the Week
+[9CFA9C] Scottish Second Division Team of the Week
+[9CFAA0] Scottish Third Division Team of the Week
+[9CFAA4] Belgian Golden Boot
+[9CFAA8] Belgian First Division Player of the Year
+[9CFAAC] Belgian First Division Goalkeeper of the Year
+[9CFAB0] Belgian Second Division Player of the Year
+[9CFAB4] Danish Player of the Year
+[9CFAB8] Danish Premier Division Player of the Year
+[9CFABC] Danish Premier Division Young Player of the Year
+[9CFAC0] Danish First Division Player of the Year
+[9CFAC4] Danish First Division Young Player of the Year
+[9CFAC8] Danish Kvalifikationsrækken Player of the Year
+[9CFACC] Danish Second Division Player of the Year
+[9CFAD0] Danish Kvalifikationsrækken Young Player of Year
+[9CFAD4] Danish Second Division Young Player of Year
+[9CFAD8] French Player of the Year
+[9CFADC] French Foreign Player of the Year
+[9CFAE0] French Under-23 Player of the Year
+[9CFAE4] French Most Popular Player of the Year
+[9CFAE8] French Most Unpopular Player of the Year
+[9CFAEC] French Players First Division Player of the Year
+[9CFAF0] French First Division Player of the Year
+[9CFAF4] French First Division Goalkeeper of the Year
+[9CFAF8] French Players Second Division Player of the Year
+[9CFAFC] French Second Division Player of the Year
+[9CFB00] French Second Division Goalkeeper of the Year
+[9CFB04] German Player of the Year
+[9CFB08] German First Division Player of the Month
+[9CFB0C] German Second Division Player of the Month
+[9CFB10] Dutch Goalkeeper of the Year
+[9CFB14] Dutch Young Player of the Year
+[9CFB18] Dutch Premier Division Player of the Year
+[9CFB1C] Dutch Premier Division Top Goalscorer
+[9CFB20] Dutch Premier Division Golden Boot
+[9CFB24] Dutch First Division Player of the Year
+[9CFB28] Dutch First Division Top Goalscorer
+[9CFB2C] Dutch First Division Golden Boot
+[9CFB30] Italian Serie A Young Player of the Year
+[9CFB34] Italian Serie A Player of the Year
+[9CFB38] Italian Serie A Italian Player of the Year
+[9CFB3C] Italian Serie A Foreign Player of the Year
+[9CFB40] Italian Serie A Defender of the Year
+[9CFB44] Italian Serie A Goalkeeper of the Year
+[9CFB48] Italian Serie B Player of the Year
+[9CFB4C] Italian Serie C1/A Player of the Year
+[9CFB50] Italian Serie C1/B Player of the Year
+[9CFB54] Norwegian Player of the Year
+[9CFB58] Norwegian Goalkeeper of the Year
+[9CFB5C] Norwegian Defender of the Year
+[9CFB60] Norwegian Midfielder of the Year
+[9CFB64] Norwegian Attacker of the Year
+[9CFB68] Norwegian Premier Division Team of the Week
+[9CFB6C] Norwegian First Division Team of the Week
+[9CFB70] Portuguese Premier Division Most Man of the
+[9CFB74] Portuguese Premier Division Top
+[9CFB78] Portuguese Second Division Player of the
+[9CFB7C] Spanish First Division Goalkeeper of the Year
+[9CFB80] Spanish Player of the Year
+[9CFB84] Spanish First Division Top Goalscorer
+[9CFB88] Swedish Player of the Year
+[9CFB8C] Swedish Premier Division Top Goalscorer
+[9CFB90] Swedish Fans Player of the Year
+[9CFB94] MLS Goalkeeper of the Year
+[9CFB98] MLS Defender of the Year
+[9CFB9C] MLS Rookie of the Year
+[9CFBA0] MLS Scoring Champion
+[9CFBA4] MLS All-Pro Team
+[9CFBA8] MLS Player of the Month
+[9CFBAC] Scottish Premier Division Team of the Year
+[9CFBB0] Scottish First Division Team of the Year
+[9CFBB4] Scottish Second Division Team of the Year
+[9CFBB8] Scottish Third Division Team of the Year
+[9CFBBC] Scottish Top Goalscorer
+[9CFBC0] Scottish Premier Division Young Player of Month
+[9CFBC4] Scottish First Division Young Player of Month
+[9CFBC8] Scottish Second Division Young Player of Month
+[9CFBCC] Scottish Third Division Young Player of Month
+[9CFBD0] Belgian Manager of the Year
+[9CFBD4] English Premier Division Manager of the Year
+[9CFBD8] English Premier Division Manager of the Month
+[9CFBDC] English First Division Manager of the Year
+[9CFBE0] English First Division Manager of the Month
+[9CFBE4] English Second Division Manager of the Year
+[9CFBE8] English Second Division Manager of the Month
+[9CFBEC] English Third Division Manager of the Year
+[9CFBF0] English Third Division Manager of the Month
+[9CFBF4] French Manager of the Year
+[9CFBF8] German First Division Manager of the Year
+[9CFBFC] German Second Division Manager of the Year
+[9CFC00] Dutch Manager of the Year
+[9CFC04] Italian Serie A Manager of the Year
+[9CFC08] Italian Serie B Manager of the Year
+[9CFC0C] Italian Serie C1/A Manager of the Year
+[9CFC10] Italian Serie C1/B Manager of the Year
+[9CFC14] Scottish Premier Division Manager of the Year
+[9CFC18] Scottish Premier Division Manager of the Month
+[9CFC1C] Scottish First Division Manager of the Year
+[9CFC20] Scottish First Division Manager of the Month
+[9CFC24] Scottish Second Division Manager of the Year
+[9CFC28] Scottish Second Division Manager of the Month
+[9CFC2C] Scottish Third Division Manager of the Year
+[9CFC30] Scottish Third Division Manager of the Month
+[9CFC34] Spanish Manager of the Year
+[9CFC38] Swedish Manager of the Year
+[9CFC3C] MLS Manager of the Year
+[9CFC40] Belgian Young Player of the Year
+[9CFC44] Argentinian Premier Division Team of the Week
+[9CFC48] Argentinian Second Division Team of the Week
+[9CFC4C] Japanese Player of the Year
+[9CFC50] Japanese Top Goalscorer
+[9CFC54] Japanese Young Player of the Year
+[9CFC58] Japanese Manager of the Year
+[9CFC5C] Japanese J-League 1 Team of the Year
+[9CFC60] World Cup Golden Boot
+[9CFC64] World Cup Dream Team
+[9CFC68] German Goalkeeper of the Year
+[9CFC6C] German Sweeper of the Year
+[9CFC70] German Defender of the Year
+[9CFC74] German Midfielder of the Year
+[9CFC78] German Striker of the Year
+[9CFC7C] German First Division Top Goalscorer
+[9CFC80] English Footballer of the Year
+[9CFC84] English Conference Manager of the Month
+[9CFC88] English Players Conference Select
+[9CFC8C] English Conference Manager of the Year
+[9CFC90] English Conference Player of the Month
+[9CFC94] English Conference Team of the Week
+[9CFC98] English Conference Young Player of the Month
+[9CFC9C] Portuguese Premier Division Team of the Year
+[9CFCA0] Portuguese Second Division Team of the Year
+[9CFCA4] Portuguese Premier Division Team of the Week
+[9CFCA8] Portuguese Second Division Team of the Week
+[9CFCAC] Japanese J-League 1 Team of the Week
+[9CFCB0] Japanese J-League 2 Team of the Week
+[9CFCB4] Swedish Premier Division Team of the Week
+[9CFCB8] Swedish First Division Team of the Week
+[9CFCBC] Spanish First Division Team of the Week
+[9CFCC0] Spanish Second Division Team of the Week
+[9CFCC4] Italian Serie A Team of the Week
+[9CFCC8] Italian Serie B Team of the Week
+[9CFCCC] Italian Serie C1/A Team of the Week
+[9CFCD0] Italian Serie C1/B Team of the Week
+[9CFCD4] Dutch Premier Division Team of the Week
+[9CFCD8] Dutch First Division Team of the Week
+[9CFCDC] German First Division Team of the Week
+[9CFCE0] German Second Division Team of the Week
+[9CFCE4] French First Division Team of the Week
+[9CFCE8] French Second Division Team of the Week
+[9CFCEC] Danish Premier Division Team of the Week
+[9CFCF0] Danish First Division Team of the Week
+[9CFCF4] Danish Second Division Team of the Week
+[9CFCF8] Belgian First Division Team of the Week
+[9CFCFC] Belgian Second Division Team of the Week
+[9CFD00] Portuguese Premier Division Player of the Year
+[9CFD04] Portuguese Second Division Most Man of the Match
+[9CFD08] Portuguese Second Division Top Goalscorer
+[9CFD0C] German Second Division Top Goalscorer
+[9CFD10] Swedish Goalkeeper of the Year
+[9CFD14] Swedish Defender of the Year
+[9CFD18] Swedish Forward of the Year
+[9CFD1C] Swedish Rookie of the Year
+[9CFD20] Swedish Midfielder of the Year
+[9CFD24] Italian Serie C2/A Manager of the Year
+[9CFD28] Italian Serie C2/A Player of the Year
+[9CFD2C] Italian Serie C2/A Team of the Week
+[9CFD30] Italian Serie C2/B Manager of the Year
+[9CFD34] Italian Serie C2/B Player of the Year
+[9CFD38] Japanese J-League 2 Team of the Year
+[9CFD3C] Spanish Second Division Goalkeeper of the Year
+[9CFD40] Spanish Second Division Top Goalscorer
+[9CFD44] Italian Serie C2/B Team of the Week
+[9CFD48] Italian Serie C2/C Manager of the Year
+[9CFD4C] Italian Serie C2/C Player of the Year
+[9CFD50] Italian Serie C2/C Team of the Week
+[9CFD54] Belgian First Division Top Goalscorer
+[9CFD58] Belgian First Division Young Player of the Year
+[9CFD5C] Belgian Second Division Top Goalscorer
+[9CFD60] Belgian Third Division Team of the Week
+[9CFD64] Belgian Third Division Player of the Year
+[9CFD68] Belgian Third Division Top Goalscorer
+[9CFD6C] European Goalkeeper of the Year
+[9CFD70] European Defender of the Year
+[9CFD74] European Midfielder of the Year
+[9CFD78] European Striker of the Year
+[9CFD7C] Italian Serie A Team of the Year
+[9CFD80] Italian Serie B Team of the Year
+[9CFD84] Italian Serie C1/A Team of the Year
+[9CFD88] Italian Serie C1/B Team of the Year
+[9CFD8C] Italian Serie C2/A Team of the Year
+[9CFD90] Italian Serie C2/B Team of the Year
+[9CFD94] Italian Serie C2/C Team of the Year
+[9CFD98] Italian Serie A Top Goalscorer
+[9CFD9C] Italian Serie B Top Goalscorer
+[9CFDA0] Italian Serie C1/A Top Goalscorer
+[9CFDA4] Italian Serie C1/B Top Goalscorer
+[9CFDA8] Italian Serie C2/A Top Goalscorer
+[9CFDAC] Italian Serie C2/B Top Goalscorer
+[9CFDB0] Italian Serie C2/C Top Goalscorer
+[9CFDB4] Norwegian Premier Division Manager of the Month
+[9CFDB8] Norwegian Premier Division Player of the Month
+[9CFDBC] Norwegian First Division Manager of the Month
+[9CFDC0] Norwegian First Division Player of the Month
+[9CFDC4] Portuguese Premier League Manager of the Year
+[9CFDC8] Portuguese Second League Manager of the Year
+[9CFDCC] Finnish Player of the Year
+[9CFDD0] Finnish Young Player of the Year
+[9CFDD4] Finnish Goalkeeper of the Year
+[9CFDD8] Finnish Manager of the Year
+[9CFDDC] Finnish Premier Division Top Goalscorer
+[9CFDE0] Finnish Premier Division Player of the Month
+[9CFDE4] Finnish Premier Division Team of the Year
+[9CFDE8] Finnish Premier Division Team of the Week
+[9CFDEC] Finnish First Division Top Goalscorer
+[9CFDF0] Finnish First Division Team of the Year
+[9CFDF4] Finnish First Division Team of the Week
+[9CFDF8] Irish Player Of The Year
+[9CFDFC] Irish Young Player Of The Year
+[9CFE00] Irish Premier Division Team Of The Week
+[9CFE04] Irish Premier Division Player Of The Year
+[9CFE08] Irish Premier Division Young Player Of The Year
+[9CFE0C] Irish Premier Division Team Of The Year
+[9CFE10] Irish First Division Team Of The Week
+[9CFE14] Irish First Division Player Of The Year
+[9CFE18] Irish First Division Young Player Of The Year
+[9CFE1C] Irish First Division Team Of The Year
+[9CFE20] Irish Premier Division Manager of the Year
+[9CFE24] Irish Premier Division Manager of the Month
+[9CFE28] Irish First Division Manager of the Year
+[9CFE2C] Irish First Division Manager of the Month
+[9CFE30] Polish First Division team of the week
+[9CFE34] Polish First Division player of the year
+[9CFE38] Polish First Division young player of the YEAR
+[9CFE3C] Polish First Division manager of the year
+[9CFE40] Polish First Division manager of the month
+[9CFE44] Polish Second Division team of the week
+[9CFE48] Polish Second Division player of the year
+[9CFE4C] Polish Second Division young player of the year
+[9CFE50] Polish Second Division manager of the year
+[9CFE54] Polish Second Division manager of the month
+[9CFE58] Croatian first division player of the year
+[9CFE5C] Croatian first division team of the week
+[9CFE60] Croatian first division top goalscorer
+[9CFE64] Croatian second division a player of the year
+[9CFE68] Croatian second division a team of the week
+[9CFE6C] Croatian second division a top goalscorer
+[9CFE70] Croatian second division b player of the year
+[9CFE74] Croatian second division b team of the week
+[9CFE78] Croatian second division b top goalscorer
+[9CFE7C] Australian nsl team of the week
+[9CFE80] Australian manager of the month
+[9CFE84] Australian player of the month
+[9CFE88] Australian nsl young player of the month
+[9CFE8C] Australian player of the year
+[9CFE90] Australian nsl u21 player of the year
+[9CFE94] Australian goalkeeper of the year
+[9CFE98] Australian top goalscorer
+[9CFE9C] Australian manager of the year
+[9CFEA0] Greek player of the year
+[9CFEA4] Greek foreign player of the year
+[9CFEA8] Greek premier division team of the week
+[9CFEAC] Greek premier division player of the year
+[9CFEB0] Greek premier division manager of the year
+[9CFEB4] Greek premier division top goalscorer
+[9CFEB8] Greek second division team of the week
+[9CFEBC] Greek second division player of the year
+[9CFEC0] Greek second division manager of the year
+[9CFEC4] Greek second division top goalscorer
+[9CFEC8] Turkish player of the year
+[9CFECC] Turkish manager of the year
+[9CFED0] Turkish premier division team of the week
+[9CFED4] Turkish premier division team of the year
+[9CFED8] Turkish first division team of the week
+[9CFEDC] Turkish first division team of the year
+[9CFEE0] Russian player of the year
+[9CFEE4] Russian premier division team of the week
+[9CFEE8] Russian premier division team of the year
+[9CFEEC] Russian premier division player of the month
+[9CFEF0] Russian first division team of the week
+[9CFEF4] Russian first division team of the year
+[9CFEF8] Russian first division player of the month
+[9CFEFC] Irish Personality of the Year
+[9CFF00] N.Irish player of the year
+[9CFF04] N.Irish premier division team of the week
+[9CFF08] N.Irish premier division player of the year
+[9CFF0C] N.Irish premier division young player of the year
+[9CFF10] N.Irish premier division top goalscorer
+[9CFF14] N.Irish premier division manager of the year
+[9CFF18] N.Irish premier division manager of the month
+[9CFF1C] N.Irish first division team of the week
+[9CFF20] N.Irish first division player of the year
+[9CFF24] N.Irish first division young player of the year
+[9CFF28] N.Irish first division top goalscorer
+[9CFF2C] N.Irish first division manager of the year
+[9CFF30] N.Irish first division manager of the month
+[9CFF34] Irish league golden boot
+[9CFF38] Irish league bronze boot
+[9CFF3C] Belgian second division revelation of the year
+[9CFF40] Welsh team of the week
+[9CFF44] Welsh player of the year
+[9CFF48] Welsh young player of the year
+[9CFF4C] Welsh top goalscorer
+[9CFF50] Welsh manager of the year
+[9CFF54] Welsh manager of the month
+[9CFF58] French first division team of the year
+[9CFF5C] French second division team of the year
+[9CFF60] French national player of the year
+[9CFF64] French national goalkeeper of the year
+[9CFF68] French national team of the week
+[9CFF6C] French national team of the year
+[9CFF70] Irish player of the month
+[9CFF74] French players national player of the year
+[9CFF78] Oceania player of the year
+[9CFF7C] Finnish first division player of the month
+[9CFF80] Finnish premier division manager of the month
+[9CFF84] Finnish first division manager of the month
+[9CFF88] Brazilian 1st Division Player of the Year
+[9CFF8C] Brazilian 1st Division Team of the Week
+[9CFF90] Brazilian 1st Division Team of the Year
+[9CFF94] Brazilian 1st Division Top Goalscorer
+[9CFF98] Brazilian 1st Division Young Player of the Year
+[9CFF9C] Brazilian 2nd Division Player of the Year
+[9CFFA0] Brazilian 2nd Division Team of the Week
+[9CFFA4] Brazilian 2nd Division Team of the Year
+[9CFFA8] Brazilian 2nd Division Top Goalscorer
+[9CFFAC] Brazilian 2nd Division Young Player of the Year
+[9CFFB0] Brazilian 3rd Division Player of the Year
+[9CFFB4] Brazilian 3rd Division Team of the Week
+[9CFFB8] Brazilian 3rd Division Team of the Year
+[9CFFBC] Brazilian 3rd Division Top Goalscorer
+[9CFFC0] Brazilian 3rd Division Young Player of the Year
+[9CFFC4] Brazilian Bahia Best Goalkeeper
+[9CFFC8] Brazilian Bahia Best Player
+[9CFFCC] Brazilian Bahia Team of the Week
+[9CFFD0] Brazilian Bahia Top Goalscorer
+[9CFFD4] Brazilian Central Best Goalkeeper
+[9CFFD8] Brazilian Central Best Player
+[9CFFDC] Brazilian Central Team of the Week
+[9CFFE0] Brazilian Central Top Goalscorer
+[9CFFE4] Brazilian Gaúcho Best Goalkeeper
+[9CFFE8] Brazilian Gaúcho Best Player
+[9CFFEC] Brazilian Gaúcho Team of the Week
+[9CFFF0] Brazilian Gaúcho Top Goalscorer
+[9CFFF4] Brazilian Goiás Best Goalkeeper
+[9CFFF8] Brazilian Goiás Best Player
+[9CFFFC] Brazilian Goiás Team of the Week
+[9D0000] Brazilian Goiás Top Goalscorer
+[9D0004] Brazilian Minas Gerais Best Goalkeeper
+[9D0008] Brazilian Minas Gerais Best Player
+[9D000C] Brazilian Minas Gerais Team of the Week
+[9D0010] Brazilian Minas Gerais Top Goalscorer
+[9D0014] Brazilian North Best Goalkeeper
+[9D0018] Brazilian North Best Player
+[9D001C] Brazilian North Team of the Week
+[9D0020] Brazilian North Top Goalscorer
+[9D0024] Brazilian Northeast Best Goalkeeper
+[9D0028] Brazilian Northeast Best Player
+[9D002C] Brazilian Northeast Team of the Week
+[9D0030] Brazilian Northeast Top Goalscorer
+[9D0034] Brazilian Paraná Best Goalkeeper
+[9D0038] Brazilian Paraná Best Player
+[9D003C] Brazilian Paraná Team of the Week
+[9D0040] Brazilian Paraná Top Goalscorer
+[9D0044] Brazilian Pernambuco Best Goalkeeper
+[9D0048] Brazilian Pernambuco Best Player
+[9D004C] Brazilian Pernambuco Team of the Week
+[9D0050] Brazilian Pernambuco Top Goalscorer
+[9D0054] Brazilian Rio de Janeiro Best Goalkeeper
+[9D0058] Brazilian Rio de Janeiro Best Player
+[9D005C] Brazilian Rio de Janeiro Team of the Week
+[9D0060] Brazilian Rio de Janeiro Top Goalscorer
+[9D0064] Brazilian Santa Catarina Best Goalkeeper
+[9D0068] Brazilian Santa Catarina Best Player
+[9D006C] Brazilian Santa Catarina Team of the Week
+[9D0070] Brazilian Santa Catarina Top Goalscorer
+[9D0074] Brazilian São Paulo Best Goalkeeper
+[9D0078] Brazilian São Paulo Best Player
+[9D007C] Brazilian São Paulo Team of the Week
+[9D0080] Brazilian São Paulo Top Goalscorer
+[9D0084] South Korean Best 11 Of The Year
+[9D0088] South Korean Goalkeeper Of The Month
+[9D008C] South Korean Manager Of The Year
+[9D0090] South Korean Most Assisted Player Of The Year
+[9D0094] South Korean Player Of The Month
+[9D0098] South Korean Player Of The Year
+[9D009C] South Korean Top Goal Scorer Of The Year
+[9D00A0] South Korean Young Player Of The Year
+
+9CF for nations
+
+CODE: COPY TO CLIPBOARD
+
+[9CF200] Afghanistan
+[9CF204] Albania
+[9CF208] Algeria
+[9CF20c] Andorra
+[9CF210] Angola
+[9CF214] Antigua & Barbuda
+[9CF218] Argentina
+[9CF21c] Armenia
+[9CF220] Aruba
+[9CF224] Australia
+[9CF228] Austria
+[9CF22c] Azerbaijan
+[9CF230] The Bahamas
+[9CF234] Bahrain
+[9CF238] Bangladesh
+[9CF23c] Barbados
+[9CF240] Belarus
+[9CF244] Belgium
+[9CF248] Belize
+[9CF24c] Benin
+[9CF250] Bermuda
+[9CF254] Bolivia
+[9CF258] Bosnia Herzegovina
+[9CF25c] Botswana
+[9CF260] Brazil
+[9CF264] Brunei Darussalam
+[9CF268] Bulgaria
+[9CF26c] Burkina Faso
+[9CF270] Unused, it was (I think) Burma in an earlier version.
+[9CF274] Burundi
+[9CF278] Commonwealth of Soviet States
+[9CF27c] Cameroon
+[9CF280] Canada
+[9CF284] Cape Verde Islands
+[9CF288] Cayman Islands
+[9CF28c] Central African Republic
+[9CF290] Chad
+[9CF294] Chile
+[9CF298] China
+[9CF29c] Colombia
+[9CF2a0] The Congo
+[9CF2a4] Cook Islands
+[9CF2a8] Costa Rica
+[9CF2ac] Croatia
+[9CF2b0] Cuba
+[9CF2b4] Cyprus
+[9CF2b8] Czech Republic
+[9CF2bc] Czechoslovakia
+[9CF2c0] Denmark
+[9CF2c4] Djibouti
+[9CF2c8] Dominica
+[9CF2cc] Dominican Republic
+[9CF2d0] East Germany
+[9CF2d4] Ecuador
+[9CF2d8] Egypt
+[9CF2dc] Republic of Ireland
+[9CF2e0] El Salvador
+[9CF2e4] England
+[9CF2e8] Equatorial Guinea
+[9CF2ec] Estonia
+[9CF2f0] Ethiopia
+[9CF2f4] Faroe Islands
+[9CF2f8] Fiji
+[9CF2fc] Finland
+[9CF300] France
+[9CF304] Macedonia
+[9CF308] Gabon
+[9CF30c] Gambia
+[9CF310] Georgia
+[9CF314] Germany
+[9CF318] Ghana
+[9CF31c] Greece
+[9CF320] Grenada
+[9CF324] Guatemala
+[9CF328] Guinea
+[9CF32c] Guinea Bissau
+[9CF330] Guyana
+[9CF334] Haiti
+[9CF338] Holland
+[9CF33c] Honduras
+[9CF340] Hong Kong
+[9CF344] Hungary
+[9CF348] Iceland
+[9CF34c] India
+[9CF350] Indonesia
+[9CF354] Iran
+[9CF358] Iraq
+[9CF35c] Israel
+[9CF360] Italy
+[9CF364] Ivory Coast
+[9CF368] Jamaica
+[9CF36c] Japan
+[9CF370] Jordan
+[9CF374] Kampuchea
+[9CF378] Kazakhstan
+[9CF37c] Kenya
+[9CF380] Kuwait
+[9CF384] Kyrgyzstan
+[9CF388] Laos
+[9CF38c] Latvia
+[9CF390] Lebanon
+[9CF394] Lesotho
+[9CF398] Liberia
+[9CF39c] Libya
+[9CF3a0] Liechtenstein
+[9CF3a4] Lithuania
+[9CF3a8] Luxembourg
+[9CF3ac] Macau
+[9CF3b0] Madagascar
+[9CF3b4] Malawi
+[9CF3b8] Malaysia
+[9CF3bc] Maldives
+[9CF3c0] Mali
+[9CF3c4] Malta
+[9CF3c8] Mauritania
+[9CF3cc] Mauritius
+[9CF3d0] Mexico
+[9CF3d4] Moldova
+[9CF3d8] Morocco
+[9CF3dc] Mozambique
+[9CF3e0] Myanmar
+[9CF3e4] Northern Ireland
+[9CF3e8] Namibia
+[9CF3ec] Nepal
+[9CF3f0] Netherlands Antilles
+[9CF3f4] New Zealand
+[9CF3f8] Nicaragua
+[9CF3fc] Niger
+[9CF400] Nigeria
+[9CF404] North Korea
+[9CF408] Norway
+[9CF40c] Oman
+[9CF410] Pakistan
+[9CF414] Palestine
+[9CF418] Panama
+[9CF41c] Papua New Guinea
+[9CF420] Paraguay
+[9CF424] Pays Basque
+[9CF428] Peru
+[9CF42c] Philippines
+[9CF430] Poland
+[9CF434] Portugal
+[9CF438] Puerto Rico
+[9CF43c] Qatar
+[9CF440] Democratic Republic of Congo
+[9CF444] Romania
+[9CF448] Russia
+[9CF44c] Rwanda
+[9CF450] San Marino
+[9CF454] Sao Tome & Principe
+[9CF458] Saudi Arabia
+[9CF45c] Scotland
+[9CF460] Senegal
+[9CF464] Seychelles
+[9CF468] Sierra Leone
+[9CF46c] Singapore
+[9CF470] Slovakia
+[9CF474] Slovenia
+[9CF478] Solomon Islands
+[9CF47c] Somalia
+[9CF480] South Africa
+[9CF484] South Korea
+[9CF488] Spain
+[9CF48c] Sri Lanka
+[9CF490] St. Kitts & Nevis
+[9CF494] St. Lucia
+[9CF498] St. Vincent & The Grenadines
+[9CF49c] Sudan
+[9CF4a0] Surinam
+[9CF4a4] Swaziland
+[9CF4a8] Sweden
+[9CF4ac] Switzerland
+[9CF4b0] Syria
+[9CF4b4] Tahiti
+[9CF4b8] Taiwan
+[9CF4bc] Tajikistan
+[9CF4c0] Tanzania
+[9CF4c4] Thailand
+[9CF4c8] Timor
+[9CF4cc] Togo
+[9CF4d0] Tonga
+[9CF4d4] Trinidad & Tobago
+[9CF4d8] Tunisia
+[9CF4dc] Turkey
+[9CF4e0] Turkmenistan
+[9CF4e4] United Arab Emirates
+[9CF4e8] Soviet Union
+[9CF4ec] Uganda
+[9CF4f0] Ukraine
+[9CF4f4] Uruguay
+[9CF4f8] USA
+[9CF4fc] Uzbekistan
+[9CF500] Vanuatu
+[9CF504] Venezuela
+[9CF508] Vietnam
+[9CF50c] West Germany
+[9CF510] Wales
+[9CF514] Westerm Samoa
+[9CF518] Yemen
+[9CF51c] Yugoslavia
+[9CF520] Zaire
+[9CF524] Zambia
+[9CF528] Zimbabwe
+[9CF52c] American Samoa
+[9CF530] New Caledonia
+[9CF534] British Virgin Islands
+[9CF538] Turks & Caicos Islands
+[9CF53c] US Virgin Islands
+[9CF540] Anguilla
+[9CF544] Montserrat
+
+9CF for continents
+
+CODE: COPY TO CLIPBOARD
+
+[9CFA08] Africa
+[9CFA0C] Asia
+[9CFA10] Europe
+[9CFA14] North America
+[9CFA18] Oceania
+[9CFA1C] South America
+
+9CF ( 9D0 or B63 ) for clubs hard-coded in exe
+
+CODE: COPY TO CLIPBOARD
+
+[9d00a4] = MLS All Stars East
+[9d00a8] = MLS All Stars West
+[9d00ac] = River Plate
+[9d00b0] = Vélez Sarsfield
+[9d00b4] = Independiente
+[9d00b8] = Independiente Rivadavia de Mendoza
+[9d00bc] = Racing de Córdoba
+[9d00c0] = Villa Mitre de Bahía Blanca
+[9d00c4] = Argentino de Rosario
+[9d00c8] = Temperley
+[9d00cc] = Lanús
+[9d00d0] = Boca Juniors
+[9d00d4] = Gimnasia y Esgrima de La Plata
+[9d00d8] = San Lorenzo de Almagro
+[9d00dc] = Argentinos Juniors
+[9d00e0] = Rosario Central
+[9d00e4] = Newell's Old Boys
+[9d00e8] = Racing Club
+[9d00ec] = Colón
+[9d00f0] = Platense
+[9d00f4] = Ferro Carril Oeste
+[9d00f8] = Estudiantes de La Plata
+[9d00fc] = Gimnasia y Esgrima de Jujuy
+[9d0100] = Unión de Santa Fé
+[9d0104] = Huracán
+[9d0108] = Talleres de Córdoba
+[9d010c] = Belgrano de Córdoba
+[9d0110] = Arsenal
+
+[output truncated at 49975 of 65656 characters. Pass a larger max_chars (default 50000) to see more, or use read_page with a ref_id to focus on a smaller section.]

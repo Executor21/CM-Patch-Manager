@@ -1,0 +1,1295 @@
+Title: [RESOURCES] Offsets - Page 4 - champman0102
+URL: https://champman0102.co.uk/viewtopic.php?t=1540&start=75
+Source element: <div>
+---
+[RESOURCES] Offsets
+Post Reply
+
+Search
+Advanced search
+First unread post • 793 posts
+Page 4 of 32
+
+Previous
+ 1 2 3 4 5 6 … 32
+Next
+Xeno
+Patch Team
+Posts: 2514
+Joined: Wed Nov 25, 2020 7:01 am
+Has thanked: 256 times
+Been thanked: 885 times
+Contact:
+Contact Xeno
+Offsets
+Report
+Quote
+Thanks
+
+Post
+ by Xeno » Sun Feb 21, 2021 1:18 pm
+
+Hi,
+Because of game importance of nations is reversed by numbers in latest data updates (such as March 2018 Data Update, November 2020 Data Update) from the original 3.9.68 data, you can not arrange tour to major countries for pre-season.
+If you do below change, you can arrange tour now to most of the countries. Applicable to save game and all patches.
+
+00471E65 JL SHORT 00471E88
+
+Note: If you see all countries even greyed out, there is no problem and no need to make offset change. This means that your database is probably based on 3.9.6x original database, not an updated one by database team. . If you promote to upper leagues and your finance is ok, you can go tour to all greyed countries without abobe offset change like original game.
+
+Edit: offset change is updated for better solution
+These users thanked the author Xeno for the post (total 2):
+MadScientist, hodgy
+* [TUTORIAL] How to install and run the game CM0102?> viewtopic.php?f=85&t=3571
+Please use search bar for solution before posting your issue
+Top
+Footballer
+Reserve Team Player
+Posts: 206
+Joined: Sun Nov 29, 2020 11:55 am
+Has thanked: 71 times
+Been thanked: 59 times
+Contact:
+Contact Footballer
+Report
+Quote
+Thanks
+
+Post
+ by Footballer » Sun Feb 21, 2021 4:38 pm
+
+Xeno,
+
+Just on this. I have a saved game where I manage in Ireland. It's end of season (November) and I can only arrange tours to England, Scotland, Wales and Northern Ireland - there's about 100 countries greyed out. In Olly (for my database) the offset you have noted to change has 2 at the end. I changed this to 13 as you suggested and now in my save game I can only arrange tours to England and Scotland and there are only about 14 other countries listed (greyed out), so not sure this works or it might just be my save game.
+Top
+Xeno
+Patch Team
+Posts: 2514
+Joined: Wed Nov 25, 2020 7:01 am
+Has thanked: 256 times
+Been thanked: 885 times
+Contact:
+Contact Xeno
+Report
+Quote
+Thanks
+
+Post
+ by Xeno » Sun Feb 21, 2021 4:57 pm
+
+@Footballer,
+As I wrote below note, youR database is probably based on 3.9.6x original database.
+I mean that if you see all countries even greyed out, there is no problem and no need to make offset change.
+xeno wrote:
+Sun Feb 21, 2021 1:18 pm
+Because of game importance of nations is reversed by numbers in latest data updates (such as March 2018 Data Update, November 2020 Data Update) from the original 3.9.68 data, you can not arrange tour to major countries for pre-season.
+For your below issue, you dont need to make my offset change as yours is related with your team reputation and finance. If you promote to upper leagues and your finance is ok, you can go tour to all greyed countries without my offset change.
+Footballer wrote:
+Sun Feb 21, 2021 4:38 pm
+Just on this. I have a saved game where I manage in Ireland. It's end of season (November) and I can only arrange tours to England, Scotland, Wales and Northern Ireland - there's about 100 countries greyed out.
+* [TUTORIAL] How to install and run the game CM0102?> viewtopic.php?f=85&t=3571
+Please use search bar for solution before posting your issue
+Top
+Footballer
+Reserve Team Player
+Posts: 206
+Joined: Sun Nov 29, 2020 11:55 am
+Has thanked: 71 times
+Been thanked: 59 times
+Contact:
+Contact Footballer
+Report
+Quote
+Thanks
+
+Post
+ by Footballer » Sun Feb 21, 2021 6:08 pm
+
+Sorry, should have spotted that you'd mentioned it was original database - I'm on the March 2020 Saturn database.
+
+Thanks for the explanation.
+Top
+Xeno
+Patch Team
+Posts: 2514
+Joined: Wed Nov 25, 2020 7:01 am
+Has thanked: 256 times
+Been thanked: 885 times
+Contact:
+Contact Xeno
+Report
+Quote
+Thanks
+
+Post
+ by Xeno » Sun Feb 21, 2021 7:35 pm
+
+Footballer wrote:
+Sun Feb 21, 2021 6:08 pm
+Sorry, should have spotted that you'd mentioned it was original database - I'm on the March 2020 Saturn database.
+
+Thanks for the explanation.
+@Footballer , offset change is updated in original post for better solution
+* [TUTORIAL] How to install and run the game CM0102?> viewtopic.php?f=85&t=3571
+Please use search bar for solution before posting your issue
+Top
+Footballer
+Reserve Team Player
+Posts: 206
+Joined: Sun Nov 29, 2020 11:55 am
+Has thanked: 71 times
+Been thanked: 59 times
+Contact:
+Contact Footballer
+Report
+Quote
+Thanks
+
+Post
+ by Footballer » Fri Feb 26, 2021 6:08 pm
+
+Bit of a long shot possibly, but does anyone have a list of the offsets for clubs in Olly - most of these are listed 9D0?? I tried using the club.dat file in Data but this does not correspond to the 9D0's that are listed in Olly - trying to replace the 4 English-based Welsh sides in the Welsh Premier Cup with 4 others (Cardiff, Swansea, Wrexham, Merthyr).
+Top
+Xeno
+Patch Team
+Posts: 2514
+Joined: Wed Nov 25, 2020 7:01 am
+Has thanked: 256 times
+Been thanked: 885 times
+Contact:
+Contact Xeno
+Report
+Quote
+Thanks
+
+Post
+ by Xeno » Fri Feb 26, 2021 6:17 pm
+
+[DOCUMENTATION] The [9CF***] Thread >>> viewtopic.php?f=35&t=2801
+will be updated if any more findings about 9CF / 9DO
+These users thanked the author Xeno for the post:
+Footballer
+* [TUTORIAL] How to install and run the game CM0102?> viewtopic.php?f=85&t=3571
+Please use search bar for solution before posting your issue
+Top
+Xeno
+Patch Team
+Posts: 2514
+Joined: Wed Nov 25, 2020 7:01 am
+Has thanked: 256 times
+Been thanked: 885 times
+Contact:
+Contact Xeno
+Report
+Quote
+Thanks
+
+Post
+ by Xeno » Fri Feb 26, 2021 6:18 pm
+
+[DOCUMENTATION] Offset Index : Decoding OllyDbg >>> viewtopic.php?f=35&t=2802
+will be updated if any more findings
+* [TUTORIAL] How to install and run the game CM0102?> viewtopic.php?f=85&t=3571
+Please use search bar for solution before posting your issue
+Top
+Deleted User 1932
+Report
+Quote
+
+Post
+ by Deleted User 1932 » Fri Feb 26, 2021 6:19 pm
+
+Welsh Premier Cup invites (untested):
+00928A3D MOV EAX,DWORD PTR DS:[9D0434] (Cardiff City)
+00928A62 MOV EAX,DWORD PTR DS:[9D0430] (Swansea City)
+00928AA6 MOV EAX,DWORD PTR DS:[9D0438] (Merthyr Tydfil)
+00928A85 MOV EAX,DWORD PTR DS:[9D043C] (Wrexham)
+and
+
+CODE: COPY TO CLIPBOARD
+
+006146CC MOV DWORD PTR DS:[9D00A4],EDI "MLS All Stars East" 009E1F08
+006146E9 MOV DWORD PTR DS:[9D00A8],EDI "MLS All Stars West" 009E1EF4
+00614706 MOV DWORD PTR DS:[9D00AC],EDI "River Plate" 009E1EE8
+00614723 MOV DWORD PTR DS:[9D00B0],EDI "Vélez Sarsfield" 009E1ED8
+00614740 MOV DWORD PTR DS:[9D00B4],EDI "Independiente" 009E1EC8
+0061475D MOV DWORD PTR DS:[9D00B8],EDI "Independiente Rivadavia de Mendoza" 009E1EA4
+0061477A MOV DWORD PTR DS:[9D00BC],EDI "Racing de Córdoba" 009E1E90
+00614797 MOV DWORD PTR DS:[9D00C0],EDI "Villa Mitre de Bahía Blanca" 009E1E74
+006147B4 MOV DWORD PTR DS:[9D00C4],EDI "Argentino de Rosario" 009E1E5C
+006147D1 MOV DWORD PTR DS:[9D00C8],EDI "Temperley" 009E1E50
+006147EE MOV DWORD PTR DS:[9D00CC],EDI "Lanús" 009E1E48
+0061480B MOV DWORD PTR DS:[9D00D0],EDI "Boca Juniors" 009E1E38
+00614828 MOV DWORD PTR DS:[9D00D4],EDI "Gimnasia y Esgrima de La Plata" 009E1E18
+00614845 MOV DWORD PTR DS:[9D00D8],EDI "San Lorenzo de Almagro" 009E1E00
+00614862 MOV DWORD PTR DS:[9D00DC],EDI "Argentinos Juniors" 009E1DEC
+0061487F MOV DWORD PTR DS:[9D00E0],EDI "Rosario Central" 009E1DDC
+0061489C MOV DWORD PTR DS:[9D00E4],EDI "Newell's Old Boys" 009E1DC8
+006148B9 MOV DWORD PTR DS:[9D00E8],EDI "Racing Club" 009E1DBC
+006148D6 MOV DWORD PTR DS:[9D00EC],EDI "Colón" 009E1DA8
+006148F3 MOV DWORD PTR DS:[9D00F0],EDI "Platense" 009E1D9C
+00614910 MOV DWORD PTR DS:[9D00F4],EDI "Ferro Carril Oeste" 009E1D88
+0061492D MOV DWORD PTR DS:[9D00F8],EDI "Estudiantes de La Plata" 009E1D70
+0061494A MOV DWORD PTR DS:[9D00FC],EDI "Gimnasia y Esgrima de Jujuy" 009E1D54
+00614967 MOV DWORD PTR DS:[9D0100],EDI "Unión de Santa Fé" 009E1D40
+00614984 MOV DWORD PTR DS:[9D0104],EDI "Huracán" 009E1D38
+006149A1 MOV DWORD PTR DS:[9D0108],EDI "Talleres de Córdoba" 009E1D24
+006149BE MOV DWORD PTR DS:[9D010C],EDI "Belgrano de Córdoba" 009E1D10
+006149DB MOV DWORD PTR DS:[9D0110],EDI "Arsenal" 009E1D08
+006149F8 MOV DWORD PTR DS:[9D0114],EDI "Crystal Palace" 009E1CF8
+00614A15 MOV DWORD PTR DS:[9D0118],EDI "Glasgow Celtic" 009E1CE8
+00614A32 MOV DWORD PTR DS:[9D011C],EDI "Glasgow Rangers" 009E1CD8
+00614A4F MOV DWORD PTR DS:[9D0120],EDI "Athletic Club de Bilbao" 0098E568
+00614A6C MOV DWORD PTR DS:[9D0124],EDI "C.D. Alavés" 0098E58C
+00614A89 MOV DWORD PTR DS:[9D0128],EDI "Real Sociedad C.F." 0098E3C8
+00614AA6 MOV DWORD PTR DS:[9D012C],EDI "Atlético de Madrid" 0098E2C4
+00614AC3 MOV DWORD PTR DS:[9D0130],EDI "Atlético de Madrid B" 009E1CC0
+00614AE0 MOV DWORD PTR DS:[9D0134],EDI "Athletic Club de Bilbao B" 009E1CA4
+00614AFD MOV DWORD PTR DS:[9D0138],EDI "F.C. Barcelona" 0098E540
+00614B1A MOV DWORD PTR DS:[9D013C],EDI "F.C. Barcelona B" 009E1C90
+00614B37 MOV DWORD PTR DS:[9D0140],EDI "Real Valladolid" 0098E34C
+00614B54 MOV DWORD PTR DS:[9D0144],EDI "Real Valladolid B" 009E1C7C
+00614B71 MOV DWORD PTR DS:[9D0148],EDI "Málaga C.F." 0098E47C
+00614B8E MOV DWORD PTR DS:[9D014C],EDI "Málaga C.F. B" 009E1C6C
+00614BAB MOV DWORD PTR DS:[9D0150],EDI "Real Betis Balompié" 0098E520
+00614BC8 MOV DWORD PTR DS:[9D0154],EDI "Real Betis Balompié B" 009E1C54
+00614BE5 MOV DWORD PTR DS:[9D0158],EDI "Real Club Celta de Vigo" 0098E4FC
+00614C02 MOV DWORD PTR DS:[9D015C],EDI "Real Club Celta de Vigo B" 009E1C38
+00614C1F MOV DWORD PTR DS:[9D0160],EDI "Deportivo de La Coruña" 0098E4D8
+00614C3C MOV DWORD PTR DS:[9D0164],EDI "Deportivo de La Coruña B" 009E1C1C
+00614C59 MOV DWORD PTR DS:[9D0168],EDI "R.C.D. Espanyol" 0098E4B8
+00614C76 MOV DWORD PTR DS:[9D016C],EDI "R.C.D. Espanyol B" 009E1C08
+00614C93 MOV DWORD PTR DS:[9D0170],EDI "C.D. Logroñés" 009E1BF8
+00614CB0 MOV DWORD PTR DS:[9D0174],EDI "C.D. Logroñés B" 009E1BE8
+00614CCD MOV DWORD PTR DS:[9D0178],EDI "R.C.D. Mallorca" 0098E460
+00614CEA MOV DWORD PTR DS:[9D017C],EDI "R.C.D. Mallorca B" 009E1BD4
+00614D07 MOV DWORD PTR DS:[9D0180],EDI "Club Atlético Osasuna" 0098E438
+00614D24 MOV DWORD PTR DS:[9D0184],EDI "Club Atlético Osasuna B" 009E1BBC
+00614D41 MOV DWORD PTR DS:[9D0188],EDI "Real Oviedo C.F." 0098E0FC
+00614D5E MOV DWORD PTR DS:[9D018C],EDI "Real Oviedo C.F. B" 009E1BA8
+00614D7B MOV DWORD PTR DS:[9D0190],EDI "Real Madrid C.F." 0098E3EC
+00614D98 MOV DWORD PTR DS:[9D0194],EDI "Real Madrid C.F. B" 009E1B94
+00614DB5 MOV DWORD PTR DS:[9D0198],EDI "Sevilla C.F." 0098E3A8
+00614DD2 MOV DWORD PTR DS:[9D019C],EDI "Sevilla C.F. B" 009E1B84
+00614DEF MOV DWORD PTR DS:[9D01A0],EDI "Real Sociedad C.F. B" 009E1B6C
+00614E0C MOV DWORD PTR DS:[9D01A4],EDI "Instituto de Córdoba" 009E1B54
+00614E29 MOV DWORD PTR DS:[9D01A8],EDI "San Martín de San Juan" 009E1B3C
+00614E46 MOV DWORD PTR DS:[9D01AC],EDI "Gimnasia y Tiro de Salta" 009E1B20
+00614E63 MOV DWORD PTR DS:[9D01B0],EDI "Atlético Rafaela" 009E1B0C
+00614E80 MOV DWORD PTR DS:[9D01B4],EDI "San Martín de Tucumán" 009E1AF4
+00614E9D MOV DWORD PTR DS:[9D01B8],EDI "Almirante Brown de Arrecifes" 009E1AD4
+00614EBA MOV DWORD PTR DS:[9D01BC],EDI "Atlético Tucumán" 009E1AC0
+00614ED7 MOV DWORD PTR DS:[9D01C0],EDI "Olimpo de Bahía Blanca" 009E1AA8
+00614EF4 MOV DWORD PTR DS:[9D01C4],EDI "Huracán de Corrientes" 009E1A90
+00614F11 MOV DWORD PTR DS:[9D01C8],EDI "Aldosivi" 009E1A84
+00614F2E MOV DWORD PTR DS:[9D01CC],EDI "Cipolletti de Río Negro" 009E1A6C
+00614F4B MOV DWORD PTR DS:[9D01D0],EDI "San Martín de Mendoza" 009E1A54
+00614F68 MOV DWORD PTR DS:[9D01D4],EDI "Douglas Haig" 009E1A44
+00614F85 MOV DWORD PTR DS:[9D01D8],EDI "Gimnasia y Esgrima de Concepción del Uruguay" 009E1A14
+00614FA2 MOV DWORD PTR DS:[9D01DC],EDI "Juventud Antoniana de Salta" 009E19F8
+ 006152B1 MOV DWORD PTR DS:[9D01E0],EDI "Godoy Cruz de Mendoza" 009E19E0
+* also: "Godoy Cruz Antonio Tomba" 009E19C4
+00614FEB MOV DWORD PTR DS:[9D01E4],EDI "Banfield" 009E19B8
+00615008 MOV DWORD PTR DS:[9D01E8],EDI "Los Andes" 009E19AC
+00615025 MOV DWORD PTR DS:[9D01EC],EDI "Quilmes" 009E19A4
+00615042 MOV DWORD PTR DS:[9D01F0],EDI "Central Córdoba de Rosario" 009E1988
+0061505F MOV DWORD PTR DS:[9D01F4],EDI "Chacarita Juniors" 009E1974
+0061507C MOV DWORD PTR DS:[9D01F8],EDI "All Boys" 009E1968
+00615099 MOV DWORD PTR DS:[9D01FC],EDI "San Miguel" 009E195C
+006150B6 MOV DWORD PTR DS:[9D0200],EDI "Nueva Chicago" 009E194C
+006150D3 MOV DWORD PTR DS:[9D0204],EDI "Defensa y Justicia" 009E1938
+006150F0 MOV DWORD PTR DS:[9D0208],EDI "Arsenal de Sarandí" 009E1924
+0061510D MOV DWORD PTR DS:[9D020C],EDI "Huracán de Tres Arroyos" 009E190C
+0061512A MOV DWORD PTR DS:[9D0210],EDI "Defensores de Belgrano" 009E18F4
+00615147 MOV DWORD PTR DS:[9D0214],EDI "Deportivo Morón" 009E18E4
+00615164 MOV DWORD PTR DS:[9D0218],EDI "Estudiantes de Buenos Aires" 009E18C8
+00615181 MOV DWORD PTR DS:[9D021C],EDI "Almagro" 009E18C0
+0061519E MOV DWORD PTR DS:[9D0220],EDI "Atlanta" 009E18B8
+006151BB MOV DWORD PTR DS:[9D0224],EDI "Deportivo Español" 009E18A4
+006151D8 MOV DWORD PTR DS:[9D0228],EDI "El Porvenir" 009E1898
+006151F5 MOV DWORD PTR DS:[9D022C],EDI "Tigre" 009E1890
+00615212 MOV DWORD PTR DS:[9D0230],EDI "Middlesbrough" 009E1880
+006152A9 MOV DWORD PTR DS:[9D0234],EDI "Newcastle United" 009E186C
+*also "Newcastle" 009E1860
+00615253 MOV DWORD PTR DS:[9D0238],EDI "Sunderland" 009E1854
+0061526D MOV DWORD PTR DS:[9D023C],EDI "Aston Villa" 009E1848
+00615287 MOV DWORD PTR DS:[9D0240],EDI "Manchester United" 009E1834
+006152A1 MOV DWORD PTR DS:[9D0244],EDI "Liverpool" 009E1828
+006152C9 MOV DWORD PTR DS:[9D0248],EDI "Everton" 009E1820
+006152E6 MOV DWORD PTR DS:[9D024C],EDI "Tottenham Hotspur" 009E180C
+00615303 MOV DWORD PTR DS:[9D0250],EDI "Chelsea" 009E1804
+00615320 MOV DWORD PTR DS:[9D0254],EDI "Valencia C.F." 0098E36C
+0061533D MOV DWORD PTR DS:[9D0258],EDI ASCII "Valencia C.F. B" 009E17F4
+0061535A MOV DWORD PTR DS:[9D0260],EDI ASCII "Southampton" 009E17E8
+00615377 MOV DWORD PTR DS:[9D025C],EDI "Brighton and Hove Albion" 009E17CC
+00615394 MOV DWORD PTR DS:[9D0264],EDI "AS Monaco" 009E17C0
+006153B1 MOV DWORD PTR DS:[9D0268],EDI "FC Metz" 009E17B8
+006153CE MOV DWORD PTR DS:[9D026C],EDI "Cruzeiro Esporte Clube" 009E17A0
+006153EB MOV DWORD PTR DS:[9D0270],EDI "São Paulo Futebol Clube" 0098A46C
+00615408 MOV DWORD PTR DS:[9D0274],EDI "Sociedade Esportiva Palmeiras" 0098A4F0
+00615425 MOV DWORD PTR DS:[9D0278],EDI "Sport Club Corinthians Paulista" 0098A2A8
+006157BA MOV DWORD PTR DS:[9D027C],EDI "Gremio Foot Ball Porto Alegre" 009E1780
+*also "Grêmio Foot Ball Porto-Alegrense" 009E175C
+*also "Grêmio Foot-Ball Porto-Alegrense" 0098A304
+00615484 MOV DWORD PTR DS:[9D0354],EDI "Clube de Regatas Vasco da Gama" 009E173C
+006154A1 MOV DWORD PTR DS:[9D0280],EDI "Club Social y Deportivo Colo Colo" 009E1718
+006157B2 MOV DWORD PTR DS:[9D0284],EDI "Univ.de Chile" 009E1708
+*also "Univ. de Chile" 009E16F8
+*also "Corporación de Fútbol de la Universidad de Chile" 009E16C4
+*also "Club de Fútbol de la Universidad de Chile" 009E1698
+006157AA MOV DWORD PTR DS:[9D0288],EDI "Univ.Catolica" 009E1688
+*also "Universidad Catolica" 009E1670
+*also "Club Deportivo Universidad Católica" 009E164C
+006157A2 MOV DWORD PTR DS:[9D028C],EDI "Club Nacional de Fútbol" 009E1634
+*also "Nacional Montevideo" 009E1620
+0061579A MOV DWORD PTR DS:[9D0290],EDI "Olimpia" 009E1618
+*also "Club Olimpia" 009E1608
+00615792 MOV DWORD PTR DS:[9D0294],EDI "Cerro Porteño" 009E15F8
+*also "Club Cerro Porteño" 009E15E4
+0061578A MOV DWORD PTR DS:[9D0358],EDI "Clube de Regatas Flamengo" 009E15C8
+*also "Clube de Regatas do Flamengo" 0098A2E4
+00615782 MOV DWORD PTR DS:[9D0298],EDI "Club Atlético Peñarol" 009E15B0
+*also "Penarol" 009E15A8
+00615634 MOV DWORD PTR DS:[9D029C],EDI "Elgin City" 009E159C
+00615651 MOV DWORD PTR DS:[9D02A0],EDI "Peterhead" 009E1590
+0061566E MOV DWORD PTR DS:[0B63CDC],EDI "1.FC Kaiserslautern" 009E157C
+0061577A MOV DWORD PTR DS:[0B63C9C],EDI "1.FC Kaiserslautern Amateure" 009E155C
+*also "1.FC Kaiserslautern (A)" 009E1544
+006156B7 MOV DWORD PTR DS:[0B63CBC],EDI "Bayer 04 Leverkusen" 009E1530
+00615772 MOV DWORD PTR DS:[0B63CA0],EDI "Bayer Leverkusen Amateure" 009E1514
+*also "Bayer Leverkusen (A)" 009E14FC
+"Bayer 04 Leverkusen U21" 009E14E4
+0061576A MOV DWORD PTR DS:[0B63CE8],EDI "Borussia Dortmund" 009E14D0
+*also "BV Borussia Dortmund" 009E14B8
+00615762 MOV DWORD PTR DS:[0B63CAC],EDI "Borussia Dortmund Amateure" 009E149C
+*also "Borussia Dortmund (A)" 009E1484
+0061575A MOV DWORD PTR DS:[0B63CD8],EDI "FC Bayern München" 009E1470
+0061683D MOV DWORD PTR DS:[0B63CD0],EDI "Bayern München Amateure" 009E1458
+*also "FC Bayern München Amateure" 009E143C
+006157FE MOV DWORD PTR DS:[0B63CB4],EDI "FC St. Pauli" 009E142C
+00616835 MOV DWORD PTR DS:[0B63CB0],EDI "FC St. Pauli Amateure" 009E1414
+*also "FC St. Pauli (A)" 009E1400
+00615847 MOV DWORD PTR DS:[0B63CD4],EDI "Hamburger SV" 009E13F0
+0061682D MOV DWORD PTR DS:[0B63CA8],EDI "Hamburger SV Amateure" 009E13D8
+*also "Hamburger SV (A)" 009E13C4
+00615890 MOV DWORD PTR DS:[0B63CE4],EDI "Hertha BSC Berlin" 009E13B0
+00616825 MOV DWORD PTR DS:[0B63CEC],EDI "Hertha BSC Amateure" 009E139C
+*also "Hertha BSC (A)" 009E138C
+006158D9 MOV DWORD PTR DS:[0B63CF0],EDI "Karlsruher SC" 009E137C
+0061681D MOV DWORD PTR DS:[0B63CF8],EDI "Karlsruher SC Amateure" 009E1364
+*also ASCII "Karlsruher SC (A)" 009E1350
+*also "Karlsruher SC II" 009E133C
+00615938 MOV DWORD PTR DS:[0B63CC0],EDI "SV Werder Bremen" 009E1328
+00616815 MOV DWORD PTR DS:[0B63D00],EDI "SV Werder Bremen Amateure" 009E130C
+*also "SV Werder Bremen (A)" 009E12F4
+0061680D MOV DWORD PTR DS:[0B63CC8],EDI "TSV München 1860" 009E12E0
+*also "TSV 1860 München" 009E12CC
+00616805 MOV DWORD PTR DS:[0B63CCC],EDI "TSV München 1860 Amateure" 009E12B0
+*also "TSV 1860 München Amateure" 009E1294
+006159D9 MOV DWORD PTR DS:[0B63CE0],EDI "Tennis Borussia Berlin" 009E127C
+006167FD MOV DWORD PTR DS:[0B63CB8],EDI "Tennis Borussia Amateure" 009E1260
+*also "Tennis Borussia (A)" 009E124C
+*also "Tennis Borussia Berlin II" 009E1230
+00615A38 MOV DWORD PTR DS:[0B63CC4],EDI "VfB Stuttgart" 009E1220
+006167F5 MOV DWORD PTR DS:[0B63CF4],EDI "VfB Stuttgart Amateure" 009E1208
+*also "VfB Stuttgart (A)" 009E11F4
+00615A81 MOV DWORD PTR DS:[0B63CFC],EDI "VfL Bochum" 009E11E8
+006167ED MOV DWORD PTR DS:[0B63CA4],EDI "VfL Bochum Amateure" 009E11D4
+*also "VfL Bochum (A)" 009E11C4
+00615ACA MOV DWORD PTR DS:[9D02A4],EDI "Eintracht Frankfurt" 009E11B0
+006167E5 MOV DWORD PTR DS:[9D02A8],EDI "Eintracht Frankfurt Amateure" 009E1190
+*also "Eintracht Frankfurt (A)" 009E1178
+00615B13 MOV DWORD PTR DS:[9D02AC],EDI "FC Hansa Rostock" 009E1164
+006167DD MOV DWORD PTR DS:[9D02B0],EDI "FC Hansa Rostock Amateure" 009E1148
+*also "FC Hansa Rostock (A)" 009E1130
+00615B5C MOV DWORD PTR DS:[9D02B4],EDI "FC Schalke 04" 009E1120
+006167D5 MOV DWORD PTR DS:[9D02B8],EDI "FC Schalke 04 Amateure" 009E1108
+*also "FC Schalke 04 Amateure" 009E1108
+00615BA5 MOV DWORD PTR DS:[9D02BC],EDI "SG Wattenscheid 09" 009E10E0
+006167CD MOV DWORD PTR DS:[9D02C0],EDI "SG Wattenscheid 09 Amateure" 009E10C4
+*also "SG Wattenscheid 09 (A)" 009E10AC
+*also "SG Wattenscheid 09 II" 009E1094
+00615C04 MOV DWORD PTR DS:[9D02C4],EDI "Sport Lisboa e Benfica" 009E107C
+00615C21 MOV DWORD PTR DS:[9D02C8],EDI "Sport Lisboa e Benfica B" 009E1060
+00615C3E MOV DWORD PTR DS:[9D02CC],EDI "Sporting Clube de Braga" 009E1048
+00615C5B MOV DWORD PTR DS:[9D02D0],EDI "Sporting Clube de Braga B" 009E102C
+00615C78 MOV DWORD PTR DS:[9D02D4],EDI "Clube Sport Marítimo" 009E1014
+00615C95 MOV DWORD PTR DS:[9D02D8],EDI "Clube Sport Marítimo B" 009E0FFC
+00615CB2 MOV DWORD PTR DS:[9D02DC],EDI "Futebol Clube do Porto" 009E0FE4
+00615CCF MOV DWORD PTR DS:[9D02E0],EDI "Futebol Clube do Porto B" 009E0FC8
+00615CEC MOV DWORD PTR DS:[9D02E4],EDI "S.D. Éibar" 0098E250
+00615D09 MOV DWORD PTR DS:[9D02E8],EDI "Amurrio C.F." 009E0FB8
+00615D26 MOV DWORD PTR DS:[9D02EC],EDI "C.D. Aurrerá Vitoria" 009E0FA0
+00615D43 MOV DWORD PTR DS:[9D02F0],EDI "Barakaldo C.F." 009E0F90
+00615D60 MOV DWORD PTR DS:[9D02F4],EDI "S.D. Beasaín" 009E0F80
+00615D7D MOV DWORD PTR DS:[9D02F8],EDI "Bermeo Club" 009E0F74
+00615D9A MOV DWORD PTR DS:[9D02FC],EDI "Gernika Club" 009E0F64
+00615DB7 MOV DWORD PTR DS:[9D0304],EDI "S.D. Lemona" 009E0F58
+00615DD4 MOV DWORD PTR DS:[9D0308],EDI "Elgoibar C.D." 009E0F48
+006167C5 MOV DWORD PTR DS:[9D030C],EDI "Hernani C.D." 009E0F38
+*also "C.D. Hernani" 009E0F28
+00615E1D MOV DWORD PTR DS:[9D0310],EDI "Zalla U.C." 009E0F1C
+00615E3A MOV DWORD PTR DS:[9D0314],EDI "Cultural Durango" 009E0F08
+00615E57 MOV DWORD PTR DS:[9D0318],EDI "S.D. Amorebieta" 009E0EF8
+00615E74 MOV DWORD PTR DS:[9D031C],EDI "Arenas Getxo Bilbao" 009E0EE4
+00615E91 MOV DWORD PTR DS:[9D0320],EDI "Aurrerá Ondarroa C.D." 009E0ECC
+00615EAE MOV DWORD PTR DS:[9D0324],EDI "Baskonia C.D." 009E0EBC
+00615ECB MOV DWORD PTR DS:[9D0328],EDI "S.D. Éibar B" 009E0EAC
+006167BD MOV DWORD PTR DS:[9D032C],EDI "U.D. San Pedro" 009E0E9C
+*also "San Pedro U.D." 009E0E8C
+00615F14 MOV DWORD PTR DS:[9D0330],EDI "Santurtzi C.D." 009E0E7C
+00615F31 MOV DWORD PTR DS:[9D0334],EDI "Sestao River Club" 009E0E68
+00615F4E MOV DWORD PTR DS:[9D0338],EDI "Tolosa C.F." 009E0E5C
+00615F6B MOV DWORD PTR DS:[9D033C],EDI "Coritiba Football Club" 0098A664
+00615F88 MOV DWORD PTR DS:[9D0340],EDI "Santos Futebol Clube" 0098A4BC
+00615FA5 MOV DWORD PTR DS:[9D0344],EDI "Sport Club do Recife" 0098A4A4
+006167B2 MOV DWORD PTR DS:[9D0348],EDI "Associação Portugesa de Desportos" 009E0E38
+*also Associação Portuguesa de Desportos 009E0E14
+00615FEE MOV DWORD PTR DS:[9D0350],EDI "Clube Atlético Mineiro" 0098A70C
+0061600B MOV DWORD PTR DS:[9D0354],EDI "Clube de Regatas Vasco da Gama" 009E173C
+00616028 MOV DWORD PTR DS:[9D0358],EDI "Clube de Regatas Flamengo" 009E15C8
+00616045 MOV DWORD PTR DS:[9D035C],EDI "Sport Club Internacional" 0098A7C0
+00616062 MOV DWORD PTR DS:[9D0360],EDI "Esporte Clube Vitória" 0098A800
+006167A7 MOV DWORD PTR DS:[9D0364],EDI "Botafogo Futebol Clube" 009E0DFC
+*also "Botafogo de Futebol e Regatas" 0098A58C
+006160AB MOV DWORD PTR DS:[9D0368],EDI "Clube Atlético Paranaense" 0098A2C8
+006160C8 MOV DWORD PTR DS:[9D036C],EDI "Associação Atlética Ponte Preta" 0098A484
+006160E5 MOV DWORD PTR DS:[9D0370],EDI "Esporte Clube Juventude" 0098A7A8
+00616102 MOV DWORD PTR DS:[9D0374],EDI "Guarani Futebol Clube" 009E0DE4
+0061611F MOV DWORD PTR DS:[9D0378],EDI "Paraná Clube" 0098A6A4
+0061613C MOV DWORD PTR DS:[9D037C],EDI "Chicago Fire" 009E0DD4
+00616159 MOV DWORD PTR DS:[9D0380],EDI "Miami Fusion FC" 009E0DC4
+00616176 MOV DWORD PTR DS:[9D0384],EDI "Washington DC United" 009E0DAC
+00616193 MOV DWORD PTR DS:[9D0388],EDI "Tampa Bay Mutiny" 009E0D98
+0061679C MOV DWORD PTR DS:[9D038C],EDI "San Jose Earthquakes" 009E0D80
+*also "San Jose Clash" 009E0D70
+006161DC MOV DWORD PTR DS:[9D0390],EDI "New England Revolution" 009E0D58
+00616791 MOV DWORD PTR DS:[9D0394],EDI "NY/NJ Metrostars" 009E0D44
+*also "NY-NJ Metrostars" 009E0D30
+*also "NYNJ Metrostars" 009E0D20
+0061623B MOV DWORD PTR DS:[9D0398],EDI "Los Angeles Galaxy" 009E0D0C
+00616258 MOV DWORD PTR DS:[9D039C],EDI "Kansas City Wizards" 009E0CF8
+00616275 MOV DWORD PTR DS:[9D03A0],EDI "Dallas Burn" 009E0CEC
+00616292 MOV DWORD PTR DS:[9D03A4],EDI "Columbus Crew" 009E0CDC
+006162AF MOV DWORD PTR DS:[9D03A8],EDI "Colorado Rapids" 009E0CCC
+006162CC MOV DWORD PTR DS:[9D03AC],EDI "Albacete Balompié" 0098E2E8
+006162E9 MOV DWORD PTR DS:[9D03B0],EDI "Albacete Balompié B" 009E0CB8
+00616306 MOV DWORD PTR DS:[9D03B4],EDI "C.D. Badajoz" 0098E29C
+00616323 MOV DWORD PTR DS:[9D03B8],EDI "C.D. Badajoz B" 009E0CA8
+00616340 MOV DWORD PTR DS:[9D03BC],EDI "C.D. Leganés" 0098E19C
+0061635D MOV DWORD PTR DS:[9D03C0],EDI "C.D. Leganés B" 009E0C98
+0061637A MOV DWORD PTR DS:[9D03C4],EDI "C.D. Tenerife" 0098E38C
+00616397 MOV DWORD PTR DS:[9D03C8],EDI "C.D. Tenerife B" 009E0C88
+006163B4 MOV DWORD PTR DS:[9D03CC],EDI "C.P. Mérida" 009E0C7C
+00616786 MOV DWORD PTR DS:[9D03D0],EDI "C.P. Mérida B" 009E0C6C
+*also "C.P. Mérida Promesas" 009E0C54
+006163FD MOV DWORD PTR DS:[9D03D4],EDI "Deportivo Alavés B" 009E0C40
+0061641A MOV DWORD PTR DS:[9D03D8],EDI "Extremadura C.F." 0098E1F8
+00616437 MOV DWORD PTR DS:[9D03DC],EDI "Extremadura C.F. B" 009E0C2C
+00616454 MOV DWORD PTR DS:[9D03E0],EDI "Racing Club de Santander" 0098E0D4
+00616471 MOV DWORD PTR DS:[9D03E4],EDI "Racing Club de Santander B" 009E0C10
+0061648E MOV DWORD PTR DS:[9D03E8],EDI "Rayo Vallecano de Madrid" 0098E410
+006164AB MOV DWORD PTR DS:[9D03EC],EDI "Rayo Vallecano de Madrid B" 009E0BF4
+006164C8 MOV DWORD PTR DS:[9D03F0],EDI "Real Murcia C.F." 0098E160
+006164E5 MOV DWORD PTR DS:[9D03F4],EDI "Real Murcia C.F. B" 009E0BE0
+00616502 MOV DWORD PTR DS:[9D03F8],EDI "Real Sporting de Gijón" 0098E064
+0061651F MOV DWORD PTR DS:[9D03FC],EDI "Real Sporting de Gijón B" 009E0BC4
+0061653C MOV DWORD PTR DS:[9D0400],EDI "Real Zaragoza" 0098E30C
+00616559 MOV DWORD PTR DS:[9D0404],EDI "Real Zaragoza B" 009E0BB4
+00616576 MOV DWORD PTR DS:[9D0408],EDI "S.D. Compostela" 009E0BA4
+00616593 MOV DWORD PTR DS:[9D040C],EDI "S.D. Compostela B" 009E0B90
+006165B0 MOV DWORD PTR DS:[9D0410],EDI "U.D. Las Palmas" 0098E498
+006165CD MOV DWORD PTR DS:[9D0414],EDI "U.D. Las Palmas B" 009E0B7C
+006165EA MOV DWORD PTR DS:[9D0418],EDI "U.D. Salamanca" 0098E08C
+00616607 MOV DWORD PTR DS:[9D041C],EDI "U.D. Salamanca B" 009E0B68
+0061677B MOV DWORD PTR DS:[9D0420],EDI "Galatasaray" 009E0B5C
+*also "Galatasaray SK" 009E0B4C
+00616770 MOV DWORD PTR DS:[9D0424],EDI "BJK Besiktas" 009E0B3C
+*also "Besiktas JK" 009E0B30
+00616765 MOV DWORD PTR DS:[9D0428],EDI "Fenerbaçhe" 009E0B24
+*also "Fenerbaçhe SK" 009E0B14
+006166A8 MOV DWORD PTR DS:[9D042C],EDI "General Paz Juniors de Córdoba" 009E0AF4
+006166C5 MOV DWORD PTR DS:[9D0430],EDI "Swansea City" 009E0AE4
+006166E2 MOV DWORD PTR DS:[9D0434],EDI "Cardiff City" 009E0AD4
+006166FF MOV DWORD PTR DS:[9D0438],EDI "Merthyr Tydfil" 009E0AC4
+0061671C MOV DWORD PTR DS:[9D043C],EDI "Wrexham" 009E0ABC
+00616739 MOV DWORD PTR DS:[9D0440],EDI "Sporting Clube De Portugal" 009E0AA0
+0061675A MOV DWORD PTR DS:[9D0444],EDI "Sporting Clube De Portugal B" 009E0A80
+00616855 MOV DWORD PTR DS:[9D0448],EDI "Arminia Bielefeld" 009E0A6C
+00616F0C MOV DWORD PTR DS:[9D044C],EDI "Arminia Bielefeld Amateure" 009E0A50
+*also "Arminia Bielefeld II" 009E0A38
+0061689C MOV DWORD PTR DS:[9D0450],EDI "FC Energie Cottbus" 009E0A24
+00616F03 MOV DWORD PTR DS:[9D0454],EDI "FC Energie Cottbus Amateure" 009E0A08
+*also "FC Energie Cottbus II" 009E09F0
+006168E3 MOV DWORD PTR DS:[9D0458],EDI "MSV Duisburg" 009E09E0
+006168FE MOV DWORD PTR DS:[9D045C],EDI "MSV Duisburg Amateure" 009E09C8
+00616919 MOV DWORD PTR DS:[9D0460],EDI "Hannover 96" 009E09BC
+00616934 MOV DWORD PTR DS:[9D0464],EDI "Hannover 96 Amateure" 009E09A4
+0061694F MOV DWORD PTR DS:[9D0468],EDI "1.FC Köln" 009E0998
+00616EFA MOV DWORD PTR DS:[9D046C],EDI "1.FC Köln Amateure" 009E0984
+*also "1.FC Köln U23" 009E0974
+00616EF1 MOV DWORD PTR DS:[9D0470],EDI "Borussia M'gladbach" 009E0960
+*also "Borussia Mgladbach" 009E094C
+006169C2 MOV DWORD PTR DS:[9D0474],EDI "Bor. M'gladbach Amateure" 009E0930
+006169DD MOV DWORD PTR DS:[9D0478],EDI "1.FC Nürnberg" 009E0920
+006169F8 MOV DWORD PTR DS:[9D047C],EDI "1.FC Nürnberg Amateure" 009E0908
+00616EE8 MOV DWORD PTR DS:[9D0480],EDI "Rot-Weiss Oberhausen" 009E08F0
+*also "Rot-Weiß Oberhausen" 009E08DC
+00616A3F MOV DWORD PTR DS:[9D0484],EDI "RW Oberhausen Amateure" 009E08C4
+00616A5A MOV DWORD PTR DS:[9D0488],EDI "SC Freiburg" 009E08B8
+00616A75 MOV DWORD PTR DS:[9D048C],EDI "SC Freiburg Amateure" 009E08A0
+00616A90 MOV DWORD PTR DS:[9D0490],EDI "1.FC Saarbrücken" 009E088C
+00616EDF MOV DWORD PTR DS:[9D0494],EDI "1.FC Saarbrücken Amaeteure" 009E0870
+*also "1.FC Saarbrücken II" 009E085C
+00616AD7 MOV DWORD PTR DS:[9D0498],EDI "SSV Ulm 1846" 009E084C
+00616ED6 MOV DWORD PTR DS:[9D049C],EDI "SSV Ulm 1846 Amateure" 009E0834
+*also "SSV Ulm 1846 II" 009E0824
+00616B1E MOV DWORD PTR DS:[9D04A0],EDI "SpVgg Unterhaching" 009E0810
+00616ECD MOV DWORD PTR DS:[9D04A4],EDI "SpVgg Unterhaching Amateure" 009E07F4
+*also "SpVgg Unterhaching II" 009E07DC
+00616B65 MOV DWORD PTR DS:[9D04A8],EDI "VfB Leipzig" 009E07D0
+00616EC4 MOV DWORD PTR DS:[9D04AC],EDI "VfB Leipzig Amateure" 009E07B8
+*also "VfB Leipzig II" 009E07A8
+00616BAC MOV DWORD PTR DS:[9D04B0],EDI "VfL Wolfsburg" 009E0798
+00616BC7 MOV DWORD PTR DS:[9D04B4],EDI "VfL Wolfsburg Amateure" 009E0780
+00616BE2 MOV DWORD PTR DS:[9D04B8],EDI "C.D. Castellón" 009E0770
+00616BFD MOV DWORD PTR DS:[9D04BC],EDI "C.D. Castellón B" 009E075C
+00616C18 MOV DWORD PTR DS:[9D04C0],EDI "C.D. Badajoz" 0098E29C
+00616C33 MOV DWORD PTR DS:[9D04C4],EDI "C.D. Badajoz B" 009E0CA8
+00616C4E MOV DWORD PTR DS:[9D04C8],EDI "C.D. Logroñés" 009E1BF8 *********duplicate
+00616C69 MOV DWORD PTR DS:[9D04CC],EDI "C.D. Logroñés B" 009E1BE8 *********duplicate
+00616C84 MOV DWORD PTR DS:[9D04D0],EDI "C.D. Ourense" 009E074C
+00616C9F MOV DWORD PTR DS:[9D04D4],EDI "C.D. Ourense B" 009E073C
+00616CBA MOV DWORD PTR DS:[9D04D8],EDI "Córdoba C.F." 0098E268
+00616CD5 MOV DWORD PTR DS:[9D04DC],EDI "Córdoba C.F. B" 009E072C
+00616CF0 MOV DWORD PTR DS:[9D04E0],EDI "Cultural Leonesa" 009E0718
+00616D0B MOV DWORD PTR DS:[9D04E4],EDI "Cultural Leonesa B" 009E0704
+00616D26 MOV DWORD PTR DS:[9D04E8],EDI "Elche C.F." 0098E218
+00616D41 MOV DWORD PTR DS:[9D04EC],EDI "Elche C.F. B" 009E06F4
+00616D5C MOV DWORD PTR DS:[9D04F0],EDI "Levante U.D." 0098E180
+00616D77 MOV DWORD PTR DS:[9D04F4],EDI "Levante U.D. B" 009E06E4
+00616D92 MOV DWORD PTR DS:[9D04F8],EDI "Real Uniòn de Irún" 009E06D0
+00616DAD MOV DWORD PTR DS:[9D04FC],EDI "Real Uniòn de Irún B" 009E06B8
+00616DC8 MOV DWORD PTR DS:[9D0500],EDI "Recreativo de Huelva" 0098E0AC
+00616DE3 MOV DWORD PTR DS:[9D0504],EDI "Recreativo de Huelva B" 009E06A0
+00616DFE MOV DWORD PTR DS:[9D0508],EDI "Fortuna Düsseldorf" 009E068C
+00616E19 MOV DWORD PTR DS:[9D050C],EDI "Fortuna Düsseldorf ii" 009E0674
+00616E34 MOV DWORD PTR DS:[9D0510],EDI "sg hoechst" 009E0668
+00616E4F MOV DWORD PTR DS:[9D0514],EDI "sg hoechst ii" 009E0658
+00616E6A MOV DWORD PTR DS:[9D0518],EDI "fsv mainz 05" 009E0648
+00616E85 MOV DWORD PTR DS:[9D051C],EDI "fsv mainz 05 ii" 009E0638
+00616EA0 MOV DWORD PTR DS:[9D0520],EDI "stuttgarter kickers" 009E0624
+00616EBB MOV DWORD PTR DS:[9D0524],EDI "stuttgarter kickers ii" 009E060C
+Top
+Footballer
+Reserve Team Player
+Posts: 206
+Joined: Sun Nov 29, 2020 11:55 am
+Has thanked: 71 times
+Been thanked: 59 times
+Contact:
+Contact Footballer
+Report
+Quote
+Thanks
+
+Post
+ by Footballer » Fri Feb 26, 2021 6:28 pm
+
+Thanks Alan and Xeno. I did manage to find the 9D0 list of clubs.
+
+Interestingly in club.dat I surmised that the code to use for Cardiff was 8B7 so replaced in Olly (in Welsh Prem Cup) their code of 9D0434 with 8B7 - low and behold Falkirk appeared in the game. (Interestingly Falkirk are not listed with a 9D0 value, or not one that has been recorded onto a list by anyone yet).
+
+The 9D0 values can clearly be replaced with a hex value as is done for competition swaps - it just trying to work out what the hex value for each club is....
+Top
+Deleted User 1932
+Report
+Quote
+
+Post
+ by Deleted User 1932 » Fri Feb 26, 2021 6:37 pm
+
+The Falkirk code has been recorded, in a round-about way. See about 2/3 of the way down this post: https://champman0102.co.uk/showthread.p ... post336359
+Top
+Footballer
+Reserve Team Player
+Posts: 206
+Joined: Sun Nov 29, 2020 11:55 am
+Has thanked: 71 times
+Been thanked: 59 times
+Contact:
+Contact Footballer
+Report
+Quote
+Thanks
+
+Post
+ by Footballer » Fri Feb 26, 2021 6:52 pm
+
+Okay. Thanks for that. Still, trying to locate the right code to use for other clubs is difficult. For what it's worth replacing Cardiff's 9D0 value with "8" brings up Kitzbuhel in the game, so that's one found at least.
+
+I've basically tried to turn the Welsh Prem Cup into a Canadian Cup with the 8 Canadian Premier League teams and then the 4 American-based Canadian teams replacing those 4 Welsh teams. So trying to find code for Toronto, Toronto II, Vancouver and Montreal....
+Top
+John Locke
+Patch Team
+Posts: 321
+Joined: Wed Nov 25, 2020 2:26 am
+Has thanked: 185 times
+Been thanked: 176 times
+Report
+Quote
+Thanks
+
+Post
+ by John Locke » Fri Feb 26, 2021 7:30 pm
+
+Footballer wrote:
+Fri Feb 26, 2021 6:28 pm
+Thanks Alan and Xeno. I did manage to find the 9D0 list of clubs.
+
+Interestingly in club.dat I surmised that the code to use for Cardiff was 8B7 so replaced in Olly (in Welsh Prem Cup) their code of 9D0434 with 8B7 - low and behold Falkirk appeared in the game. (Interestingly Falkirk are not listed with a 9D0 value, or not one that has been recorded onto a list by anyone yet).
+
+The 9D0 values can clearly be replaced with a hex value as is done for competition swaps - it just trying to work out what the hex value for each club is....
+Cardiff's club id may well be 2231 (0x8b7) in your data, but that will vary from data to data, and will change in game depending on how many teams are loaded - so there won't be a fixed id number (which is why the game has to look teams up by name).
+Top
+Footballer
+Reserve Team Player
+Posts: 206
+Joined: Sun Nov 29, 2020 11:55 am
+Has thanked: 71 times
+Been thanked: 59 times
+Contact:
+Contact Footballer
+Report
+Quote
+Thanks
+
+Post
+ by Footballer » Fri Feb 26, 2021 7:36 pm
+
+Thanks John. Crap, sounds like I'm heading into a dead end with this one then.
+Top
+Deleted User 1932
+Report
+Quote
+
+Post
+ by Deleted User 1932 » Fri Feb 26, 2021 7:37 pm
+
+Footballer wrote:
+Fri Feb 26, 2021 6:52 pm
+Okay. Thanks for that. Still, trying to locate the right code to use for other clubs is difficult. For what it's worth replacing Cardiff's 9D0 value with "8" brings up Kitzbuhel in the game, so that's one found at least.
+Don't be so sure - there is no reference to 8D0434 at all in the exe, and no club from Kitzbuhel in the original game data. Guessing you are using the patched data with the active Austrian league, it is perhaps possible that the Kitzbuhel club in that database has the lowest club ID?
+Top
+Xeno
+Patch Team
+Posts: 2514
+Joined: Wed Nov 25, 2020 7:01 am
+Has thanked: 256 times
+Been thanked: 885 times
+Contact:
+Contact Xeno
+Report
+Quote
+Thanks
+
+Post
+ by Xeno » Fri Feb 26, 2021 8:41 pm
+
+C header
+
+CODE: COPY TO CLIPBOARD
+
+//----------------------------------------------------------------------------
+// Project: Championship Manager 3 Program (and subsequent updates)
+// Sports Interactive
+// Copyright © 1997. All Rights Reserved.
+//
+// SUBSYSTEM: Fix Application
+// FILE: database.h
+// AUTHOR: Marc Vaughan
+//
+// OVERVIEW
+// ~~~~~~~~
+// Header file for the database access functions.
+//
+//----------------------------------------------------------------------------
+
+// Ifdef wrapping to prevent multiple inclusions
+#ifndef DATABASE_H
+#define DATABASE_H
+
+//Added by Graeme Kelly
+typedef struct
+{
+short day; // days from Jan 1st.
+short year;
+long LeapYear; // =1 if year is a leapyear, 0 otherwise.
+} CM_DATE;
+
+// -------------------- //
+// Custom Include Files //
+// -------------------- //
+#include "date.h"
+#include "utils.h"
+#include "zipdir.h"
+#include "club.h"
+#include "langlib.h"
+
+// Define for initialising club rep table
+#define INITIALISE_TABLE TRUE
+
+// Invalid date def
+#define INVALID_DATE CM_DATE( 31, 1900 )
+
+// Languages
+#define DB_ALBANIAN 1
+#define DB_ARABIC 2
+#define DB_BULGARIAN 3
+#define DB_CHINESE 4
+#define DB_CROATIAN 5
+#define DB_CZECH 6
+#define DB_DUTCH 7
+#define DB_ENGLISH 8
+#define DB_FINNISH 9
+#define DB_FRENCH 10
+#define DB_GERMAN 11
+#define DB_GREEK 12
+#define DB_HEBREW 13
+#define DB_HUNGARIAN 14
+#define DB_ITALIAN 15
+#define DB_JAPANESE 16
+#define DB_KOREAN 17
+#define DB_POLISH 18
+#define DB_PORTUGUESE 19
+#define DB_ROMANIAN 20
+#define DB_RUSSIAN 21
+#define DB_NORWEGIAN 22
+#define DB_SERBIAN 23
+#define DB_SPANISH 24
+#define DB_TURKISH 25
+#define DB_BURMESE 26
+#define DB_MALAY 27
+#define DB_PERSIAN 28
+#define DB_SLOVAK 29
+#define DB_SWEDISH 30
+#define DB_ICELANDIC 31
+#define DB_DANISH 32
+#define DB_AFRIKAANS 33
+#define _DB_ALBANIAN 34
+#define DB_AMHARIC 35
+#define DB_ARMENIAN 36
+#define DB_AZERI 37
+#define DB_BANGLA 38
+#define DB_ESTONIAN 39
+#define DB_GEORGIAN 40
+#define DB_HINDI 41
+#define DB_JAVANESE 42
+#define DB_KHMER 43
+#define DB_KYRGYZ 44
+#define DB_LAO 45
+#define DB_LATVIAN 46
+#define DB_LETBURGESCH 47
+#define DB_LITHUANIAN 48
+#define DB_MACEDONIAN 49
+#define DB_MALAGASY 50
+#define DB_MALTESE 51
+#define DB_SINHALESE 52
+#define DB_SLOVENIAN 53
+#define DB_SOMALI 54
+#define DB_SWAHILI 55
+#define DB_TAJIK 56
+#define DB_TAMIL 57
+#define DB_THAI 58
+#define DB_UZBEK 59
+#define VIETNAMESE 60
+
+#define DB_NUMBER_OF_CM3_LANGUAGES 60
+
+// Formation definitions
+#define FORMATION_NOT_SET 0
+#define FORMATION_532SW 1
+#define FORMATION_532 2
+#define FORMATION_442 3
+#define FORMATION_433 4
+#define FORMATION_424 5
+#define FORMATION_352 6
+#define FORMATION_41212 7
+#define FORMATION_451 8
+#define FORMATION_343 9
+
+#define DB_NUMBER_OF_FORMATION_SHAPES 10
+
+// NationGroupDefines
+#define EEC_COUNTRY 2
+#define NON_EEC_COUNTRY 1
+
+// Selected leagues defs (+11c)
+#define NOT_SELECTED 0x0000
+#define SELECTED_BACKGROUND 0x0001
+#define SELECTED_FOREGROUND 0x0002
+#define ALL_DIVISIONS_ACTIVE 0x0004
+
+// Compatability defs //
+#define cm3_second_name_list cm3_second_names_list
+#define CM3_PLAYER CM3_PLAYERS
+#define CM3_NON_PLAYER CM3_NON_PLAYERS
+#define CM3_CLUB_COMP CM3_CLUB_COMPS
+#define cm3_club_tbl cm3_clubs_tbl
+#define cm3_club_tbl_sz cm3_clubs_tbl_sz
+#define cm3_player_tbl cm3_players_tbl
+#define CM3_NAME CM3_NAMES
+#define CENTER CENTRE
+#define CM3_YOUTH_PLAYER CM3_YOUTH_PLAYERS
+
+// ------------------//
+// Constants //
+// ----------------- //
+
+#define INDEX_FILENAME "index.dat"
+
+#define DB_CONTINENTS_VERSION 0x01
+#define DB_NATIONS_VERSION 0x02
+#define DB_CITIES_CORRUPT_ON_MAC 0x01
+#define DB_CITIES_VERSION 0x02
+#define DB_STADIUMS_VERSION 0x01
+#define DB_CLUBS_VERSION 0x02
+#define DB_STAFF_VERSION 0x02
+#define DB_NON_PLAYERS_VERSION 0x02
+#define DB_PLAYERS_VERSION 0x02
+#define DB_STAFF_PREFERENCES_VERSION 0x01
+#define DB_STAFF_HISTORY_VERSION 0x01
+#define DB_CLUB_COMPS_VERSION 0x02
+#define DB_CLUB_COMP_HISTORY_VERSION 0x01
+#define DB_STAFF_COMPS_VERSION 0x02
+#define DB_STAFF_COMP_HISTORY_VERSION 0x01
+#define DB_OFFICIALS_VERSION 0x01
+#define DB_COLOURS_VERSION 0x01
+#define DB_NAMES_VERSION 0x01
+
+// Primary colour definitions
+#define PRIMARY_BLACK 1
+#define PRIMARY_WHITE 2
+#define PRIMARY_GREY 3
+#define PRIMARY_YELLOW 4
+#define PRIMARY_GREEN 5
+#define PRIMARY_BLUE 6
+#define PRIMARY_PURPLE 7
+#define PRIMARY_RED 8
+#define PRIMARY_ORANGE 9
+#define PRIMARY_BROWN 10
+
+// Condition level below which a player is considered unable to play
+#define CONDITION_INJURED 60
+
+// max number of friendly competitions
+#define MAX_FRIENDLY_COMPETITIONS 127
+
+// text lengths
+#define LONG_TXT_LENGTH 101
+#define STANDARD_TXT_LENGTH 51
+#define SHORT_TXT_LENGTH 26
+
+// club staff table sizes
+#define DIRECTOR_SIZE 3
+#define SQUAD_SIZE 50
+#define SCOUT_SIZE 7
+#define COACH_SIZE 5
+#define PHYSIO_SIZE 3
+
+// max number of human players
+#define MAX_HUMAN_PLAYERS 16
+
+// Maximum number of tactics in training at once
+#define MAX_TACTIC_TRAINING 4
+
+// Maximum size of a squad for a match
+#define TEAM_SZ 20
+
+// Ability defs
+#define LOWER_TECHNICAL_ABILITY_LIMIT -125
+#define UPPER_TECHNICAL_ABILITY_LIMIT 125
+#define LOWER_NON_TECHNICAL_ABILITY_LIMIT 1
+#define UPPER_NON_TECHNICAL_ABILITY_LIMIT 20
+
+// ----------------------- //
+// Enum definitions //
+// ----------------------- //
+
+// Home and away team definitions
+#define HOME_TEAM 0
+#define AWAY_TEAM 1
+
+// nation region (+75)
+#define REGION_AFRICA 1
+#define REGION_ASIA 2
+#define REGION_BALKAN 3
+#define REGION_BRAZIL 4
+#define REGION_BRITAIN 5
+#define REGION_CARIBBEAN 6
+#define REGION_CENTRAL_AMERICA 7
+#define REGION_EASTERN_EUROPE 8
+#define REGION_FRANCE 9
+#define REGION_GERMANY 10
+#define REGION_HOLLAND 11
+#define REGION_ITALY 12
+#define REGION_JAPAN 13
+#define REGION_MIDDLE_EAST 14
+#define REGION_NORTH_AFRICA 15
+#define REGION_NORTH_AMERICA 16
+#define REGION_NORTHERN_EUROPE 17
+#define REGION_OCEANIA 18
+#define REGION_RUSSIA 19
+#define REGION_SCANDINAVIA 20
+#define REGION_SOUTH_AFRICA 21
+#define REGION_SOUTH_AMERICA 22
+#define REGION_SOUTHERN_EUROPE 23
+#define REGION_SPAIN 24
+#define FIRST_REGION 1
+#define LAST_REGION 24
+
+// nation actual region (+76)
+#define ACTUAL_REGION_AFRICA 1
+#define ACTUAL_REGION_ASIA 2
+#define ACTUAL_REGION_CARIBBEAN 3
+#define ACTUAL_REGION_CENTRAL_AMERICA 4
+#define ACTUAL_REGION_CENTRAL_EUROPE 5
+#define ACTUAL_REGION_EASTERN_EUROPE 6
+#define ACTUAL_REGION_MIDDLE_EAST 7
+#define ACTUAL_REGION_NORTH_AFRICA 8
+#define ACTUAL_REGION_NORTH_AMERICA 9
+#define ACTUAL_REGION_OCEANIA 10
+#define ACTUAL_REGION_SCANDINAVIA 11
+#define ACTUAL_REGION_SOUTH_AMERICA 12
+#define ACTUAL_REGION_SOUTHERN_EUROPE 13
+#define ACTUAL_REGION_UK_AND_IRELAND 14
+#define FIRST_ACTUAL_REGION 1
+#define LAST_ACTUAL_REGION 14
+
+// club professional status
+#define PROFESSIONAL 1
+#define SEMI_PRO 2
+#define AMATEUR 3
+
+// states of development
+#define DEVELOPED_STATE 1
+#define DEVLOPING_STATE 2
+#define THIRD_WORLD_STATE 3
+
+// database days of the week
+#define DB_SUN 1
+#define DB_MON 2
+#define DB_TUE 3
+#define DB_WED 4
+#define DB_THUR 5
+#define DB_FRI 6
+#define DB_SAT 7
+
+// staff job for club/nation (+3D)
+#define JOB_INVALID_JOB 0
+#define JOB_CHAIRMAN 1
+#define JOB_MANAGING_DIRECTOR 2
+#define JOB_GENERAL_MANAGER 3
+#define JOB_DIRECTOR_OF_FOOTBALL 4
+#define JOB_MANAGER 5
+#define JOB_ASSISTANT_MANAGER 6
+#define JOB_RESERVE_TEAM_MANAGER 7
+#define JOB_COACH 8
+#define JOB_SCOUT 9
+#define JOB_PHYSIO 10
+#define JOB_PLAYER 11
+#define JOB_PLAYER_MANAGER 12
+#define JOB_PLAYER_ASSISTANT_MANAGER 13
+#define PLAYER_RESERVE_TEAM_MANAGER 14
+#define JOB_PLAYER_COACH 15
+#define JOB_PLAYER_RETIRED 16
+#define JOB_MEDIA_PUNDIT 17
+
+// staff playing squad
+#define INVALID_SQUAD 0
+#define CLUB_SENIOR_SQUAD 0x01
+#define CLUB_RESERVE_SQUAD 0x02
+#define NATION_MAIN_SQUAD 0x04
+#define NATION_B_SQUAD 0x08
+
+// staff classification (+5F)
+#define INVALID_CLASSIFICATION 0
+#define NON_PLAYER 1
+#define PLAYER 2
+#define NON_PLAYER_AND_PLAYER 3
+#define YOUTH_PLAYER 4
+#define NEW_HUMAN_MANAGER 5
+#define SPARE_NON_PLAYER 6
+
+// name tables
+#define FIRSTNAME 1
+#define SECONDNAME 2
+#define COMMONNAME 3
+
+// Player form definitions
+#define VERY_POOR 0
+#define POOR 1
+#define AVERAGE 2
+#define GOOD 3
+#define VERY_GOOD 4
+#define SUPERB 5
+
+// Index file ids //
+#define NUM_INDEX_TABLES 22
+#define CLUB_TABLE 0
+#define NATION_CLUBS_TABLE 1
+#define COLOUR_TABLE 2
+#define CONTINENT_TABLE 3
+#define NATION_TABLE 4
+#define STADIUM_TABLE 5
+#define STAFF_TABLE 6
+#define OFFICIALS_TABLE 7
+#define YOUTH_PLAYER_TABLE 8 // Not used
+#define NON_PLAYER_TABLE 9
+#define PLAYER_TABLE 10
+#define STAFF_COMP_TABLE 11
+#define CLUB_COMP_TABLE 12
+#define FIRST_NAME_TABLE 13
+#define SECOND_NAME_TABLE 14
+#define COMMON_NAME_TABLE 15
+#define NATION_COMP_TABLE 16
+#define STAFF_HISTORY_TABLE 17
+#define STAFF_COMP_HISTORY_TABLE 18
+#define CLUB_COMP_HISTORY_TABLE 19
+#define NATION_COMP_HISTORY_TABLE 20
+#define CITY_TABLE 21
+#define STAFF_PREFERENCES_TABLE 22 // MUX with youth player table
+
+#define test_for_bits_set( info, bits ) ( ( info & bits ) == bits )
+
+// type definitions
+#ifndef PLATFORM_MAC
+typedef struct cm3_continents CM3_CONTINENTS;
+typedef struct cm3_nations CM3_NATIONS;
+typedef struct cm3_cities CM3_CITIES;
+typedef struct cm3_stadiums CM3_STADIUMS;
+typedef struct cm3_clubs CM3_CLUBS;
+typedef struct cm3_staff CM3_STAFF;
+typedef struct cm3_non_players CM3_NON_PLAYERS;
+typedef struct cm3_players CM3_PLAYERS;
+typedef struct cm3_staff_preferences CM3_STAFF_PREFERENCES;
+typedef struct cm3_staff_history CM3_STAFF_HISTORY;
+typedef struct cm3_club_comps CM3_CLUB_COMPS;
+typedef struct cm3_club_comp_history CM3_CLUB_COMP_HISTORY;
+typedef struct cm3_staff_comps CM3_STAFF_COMPS;
+typedef struct cm3_staff_comp_history CM3_STAFF_COMP_HISTORY;
+typedef struct cm3_officials CM3_OFFICIALS;
+typedef struct cm3_colours CM3_COLOURS;
+typedef struct cm3_names CM3_NAMES;
+#else
+typedef struct mac_cm3_continents CM3_CONTINENTS;
+typedef struct mac_cm3_nations CM3_NATIONS;
+typedef struct mac_cm3_cities CM3_CITIES;
+typedef struct mac_cm3_stadiums CM3_STADIUMS;
+typedef struct mac_cm3_clubs CM3_CLUBS;
+typedef struct mac_cm3_staff CM3_STAFF;
+typedef struct mac_cm3_non_players CM3_NON_PLAYERS;
+typedef struct mac_cm3_players CM3_PLAYERS;
+typedef struct mac_cm3_staff_preferences CM3_STAFF_PREFERENCES;
+typedef struct mac_cm3_staff_history CM3_STAFF_HISTORY;
+typedef struct mac_cm3_club_comps CM3_CLUB_COMPS;
+typedef struct mac_cm3_club_comp_history CM3_CLUB_COMP_HISTORY;
+typedef struct mac_cm3_staff_comps CM3_STAFF_COMPS;
+typedef struct mac_cm3_staff_comp_history CM3_STAFF_COMP_HISTORY;
+typedef struct mac_cm3_officials CM3_OFFICIALS;
+typedef struct mac_cm3_colours CM3_COLOURS;
+typedef struct mac_cm3_names CM3_NAMES;
+
+#include "mac_database.h"
+#endif
+
+// -------------------------- //
+// Continents //
+// -------------------------- //
+
+// This structure contains information about a nations name list beginning and
+// end within each of the various names tables.
+typedef struct
+{
+long first_name_start_index; // Start index for this nations first names
+long second_name_start_index; // Start index for this nations second names
+long common_name_start_index; // Start index for this nations common names
+long number_first_names; // Total nmber of first names
+long number_second_names; // Total number of second names
+long number_common_names; // Total number of common names
+long first_name_count; // Count of different types of first names
+long second_name_count; // Count of different types of second names
+long common_name_count; // Count of different types of common names
+} NATION_NAME_INDEX_ENTRY;
+
+#ifdef DATABASE_CPP
+NATION_NAME_INDEX_ENTRY *nation_name_index_tbl = (NATION_NAME_INDEX_ENTRY*)0;
+// Size is the same as the cm3_nations_tbl_sz
+#else
+extern NATION_NAME_INDEX_ENTRY *nation_name_index_tbl;
+#endif
+
+// the following structures need to be byte aligned
+#ifdef PLATFORM_MAC
+#pragma options align=packed
+#endif
+
+// -------------------------- //
+// Continents //
+// -------------------------- //
+
+struct cm3_continents
+{
+// original data
+long ContinentID;
+char ContinentName[ SHORT_TXT_LENGTH ];
+char ContinentGenderName;
+char ContinentNameThreeLetter[ 4 ];
+char ContinentNameContinentality[ SHORT_TXT_LENGTH ];
+char ContinentFederationName[ LONG_TXT_LENGTH ];
+char ContinentGenderFederationName;
+char ContinentFederationNameShort[ SHORT_TXT_LENGTH ];
+char ContinentGenderFederationNameShort;
+SI_DOUBLE ContinentRegionalStrength;
+};
+
+// -------------------------- //
+// Nations //
+// -------------------------- //
+
+struct cm3_nations
+{
+// original data
+long NationID;
+char NationName[ STANDARD_TXT_LENGTH ];
+char NationGenderName;
+char NationNameShort[ SHORT_TXT_LENGTH ];
+char NationGenderNameShort;
+char NationNameThreeLetter[ 4 ];
+char NationNameNationality[ SHORT_TXT_LENGTH ];
+CM3_CONTINENTS *NationContinent;
+char NationRegion;
+char NationActualRegion;
+char NationFirstLanguage;
+char NationSecondLanguage;
+char NationThirdLanguage;
+CM3_CITIES *NationCapitalCity;
+char NationStateOfDevelopment;
+char NationGroupMembership;
+CM3_STADIUMS *NationNationalStadium;
+char NationGameImportance;
+char NationLeagueStandard;
+short NationNumberClubs;
+long NationNumberStaff; // Version 0x02 - Added
+short NationSeasonUpdateDay; // Version 0x02 - Added
+short NationReputation; // Version 0x02 - Changed char->short
+CM3_COLOURS *NationForegroundColour1;
+CM3_COLOURS *NationBackgroundColour1;
+CM3_COLOURS *NationForegroundColour2;
+CM3_COLOURS *NationBackgroundColour2;
+CM3_COLOURS *NationForegroundColour3;
+CM3_COLOURS *NationBackgroundColour3;
+SI_DOUBLE NationFIFACoefficient;
+SI_DOUBLE NationFIFACoefficient91;
+SI_DOUBLE NationFIFACoefficient92;
+SI_DOUBLE NationFIFACoefficient93;
+SI_DOUBLE NationFIFACoefficient94;
+SI_DOUBLE NationFIFACoefficient95;
+SI_DOUBLE NationFIFACoefficient96;
+SI_DOUBLE NationUEFACoefficient91;
+SI_DOUBLE NationUEFACoefficient92;
+SI_DOUBLE NationUEFACoefficient93;
+SI_DOUBLE NationUEFACoefficient94;
+SI_DOUBLE NationUEFACoefficient95;
+SI_DOUBLE NationUEFACoefficient96;
+CM3_NATIONS *NationRivals1;
+CM3_NATIONS *NationRivals2;
+CM3_NATIONS *NationRivals3;
+
+// runtime data
+char NationLeagueSelected;
+long NationShortlistOffset; // Version 0x02 - Added
+char NationGamesPlayed; // Version 0x02 - Moved to runtime
+};
+
+// WEATHER STRUCTURE DEFINITIONS //
+// (Have Fun PJ) //
+// This structure defines the current weather settings for an area.
+
+#define SPECIAL_HAIL 1
+#define SPECIAL_SLEET 2
+#define SPECIAL_SNOW 3
+
+typedef struct
+{
+char wind;
+char precipitation;
+char temperature;
+char special;
+} WEATHER_CONDITION;
+
+// Wind defintion structure, this structure should give the precentage scale
+// upon which each of the various wind type will happen within a season.
+// Eg. calm - 3 // 0 - 3 % means calm weather occurs
+// breezy - 20
+// gusty - 75
+// strong - 90
+// gale - 100
+typedef struct
+{
+char calm;
+char breezy;
+char gusty;
+char strong;
+char gale;
+} WIND;
+
+// Precipitation weather structure, this structure gives the percentage chance
+// of each of the various types of precipitations happening.
+typedef struct
+{
+char dry;
+char wet;
+char drizzle;
+char shower;
+char down_pour;
+} PRECIPITATION;
+
+// Temperature weather structure, this structure gives the percentage chance
+// of each of the various types of precipitations happening.
+typedef struct
+{
+char freezing;
+char cold;
+char mild;
+char fine;
+char warm;
+char hot;
+char very_hot;
+} TEMPERATURE;
+
+// This structure defines a seasons weather conditions within CM3.
+typedef struct
+{
+short WeatherSeasonStartDay;
+WIND WeatherSeasonWind;
+PRECIPITATION WeatherSeasonPrecipitation;
+TEMPERATURE WeatherSeasonTemperature;
+} WEATHER_SEASON;
+
+// CITY_WEATHER : This structure defines the weather for a particular city.
+// This information should be editable through the data editor
+// (Thanks PJ)
+
+// Season definitions ... for indexing into CityWeatherSeason
+#define SPRING 0
+#define SUMMER 1
+#define AUTUMN 2
+#define WINTER 3
+
+typedef struct
+{
+long CityWeatherID; // ID of the city (auto generated by editor)
+char CityWeatherName[ SHORT_TXT_LENGTH ]; // Name of the city which is modelled (editable)
+
+[output truncated at 49965 of 106108 characters. Pass a larger max_chars (default 50000) to see more, or use read_page with a ref_id to focus on a smaller section.]

@@ -1,0 +1,1007 @@
+Title: Known bugs - champman0102
+URL: https://champman0102.co.uk/viewtopic.php?t=11157
+Source element: <div>
+---
+Known bugs
+Post Reply
+
+Search
+Advanced search
+First unread post • 78 posts 1 2 3 4
+Next
+Rudi Assauer
+Reserve Team Player
+Posts: 197
+Joined: Thu Jan 14, 2021 11:55 am
+Has thanked: 152 times
+Been thanked: 105 times
+Contact:
+Contact Rudi Assauer
+Known bugs
+Report
+Quote
+Thanks
+
+Post
+ by Rudi Assauer » Mon Nov 16, 2026 9:16 am
+
+Is there a list, or can we compile it here (move from other topics), of all known bugs in the game? Which are, or aren't, patched?
+
+It could help people who want to patch things, need to patch things, or just want to learn and know.
+
+E.g.
+The max 2gb save of the save file.
+The reset of finances after 2 billion.
+hard coded contenders of one of the South American cups.
+Creativity not working correctly.
+Please add to the list, or improve my examples.
+Top
+Rudi Assauer
+Reserve Team Player
+Posts: 197
+Joined: Thu Jan 14, 2021 11:55 am
+Has thanked: 152 times
+Been thanked: 105 times
+Contact:
+Contact Rudi Assauer
+Report
+Quote
+Thanks
+
+Post
+ by Rudi Assauer » Mon Nov 16, 2026 7:32 pm
+
+I'm asking this to try and get a full list of the known errors, like above, and also the unknown. Mostly wrongly programmed code. So they intended something but did poor programming so it can never take place. Love to reinstall those if possible.
+
+I think I found the following:
+
+Version: clean 3.9.68 (no patches) with the October 2026 data update. Most items below come from reading the game's code, not from seeing them happen in the game; each item says which. Reading code can be wrong. Some need a closer look.
+
+1. THINGS THAT (ALMOST) NEVER HAPPEN BECAUSE OF A PROGRAMMING ERROR
+
+K17 - A star player of another club "lashes out" at your club / "put on a leash"
+The news item, its reply screen and the trigger during a tackle in the match engine all exist. But the check asks for a player attribute with two arguments in the wrong order. For that combination the lookup always returns 0, and the threshold after it needs more than 1. So the message can never appear, whatever the players or referees are like.
+Status: read in the code (two independent readings, checked again).
+Address: tackle routines 0x6F09F0 (call at 0x6F17CC) and 0x6FAD40; lookup 0x7C1E30.
+
+K19 - "A scout from [club] was seen at your last match"
+The game creates this news item, but only delivers it when the player is in the matchday squad of the club whose scout was watching, instead of his own club's squad. For a player of your club that never happens, so you never get the message.
+Status: read in the code.
+Address: 0x587220 (check at 0x58732F).
+
+K18 - Player "ecstatic at turn of fortune" after a win ends a bad run
+The code reads the away team's league-table row twice instead of the home row and the away row. So a club with a human manager only gets this message after an away win, never after a home win. Also, the text talks about a run without a win, but the counter actually counts defeats in a row (a draw resets it to zero).
+Status: read in the code.
+Address: 0x6B5F00 (at 0x6B5FB0).
+
+K2 - FIFA World Player of the Year voting
+On 6 June the 231 national teams each cast one vote. Each vote goes to a random candidate among the first few on the shortlist, and that range runs from 1 up to 9 candidates in turn. So the first candidate on the shortlist gets by far the most votes, and the last candidate on the shortlist can never get a vote at all. A human manager's vote adds just one vote on top.
+Status: read in the code.
+Address: 0x417C50.
+
+K1 - FA requests (Board Confidence screen, tab "FA Request": complain about a referee or ask for a match to be postponed)
+How many requests a club may make depends on a tier based on club reputation. The code tests "reputation above 3,250" first, so the tests for "above 5,250" and "above 7,750" that come after it can never be true. Every club above 3,250 is treated the same: two requests get a real decision, after that they are refused. For clubs at 3,250 or below the tier is never set at all, and the game uses whatever value happens to be left in memory, so the result for smaller clubs is unpredictable.
+Status: read in the code.
+Address: 0x6A9E60 (at 0x6A9F33 to 0x6A9F64).
+
+K20 - Contract offer for a different job
+When someone who already works at a club (for example a coach) is offered a contract for a different job, the game checks whether his current club has a free place for that job, instead of the club making the offer. If his current club has no room, that club receives "contract offer cancelled".
+Status: read in the code.
+Address: 0x4CF720 (at 0x4CF799).
+
+K4 - Match called off because of a floodlight failure
+There is a text for a match called off before kick-off because of a floodlight failure. But the weather code for floodlight failure lacks the "call off before the match" flag, so that can never happen. A floodlight failure can only stop a match during play.
+Status: read in the code.
+Address: 0x923630 / 0x923DD0.
+
+K5 - Abandoned match news always gives the general reason
+The news item about an abandoned match has three reason texts, but the game always passes the same value. So only the general text ("abandoned and will be replayed later") can appear.
+Status: read in the code.
+Address: 0x924160.
+
+K6 - Temperature stuck at 1 degree in one temperature band
+The temperature is worked out as (day number x temperature band) modulo a range. For one band, the one just above the coldest, the band value is 0, so the result is always the same: every day in that band shows exactly 1 degree.
+Status: read in the code.
+Address: 0x9232C0.
+
+2. PROBABLY INTENDED, OR CODE THAT IS NEVER USED
+
+K24 - Punished for a gesture / "caught on camera"
+Only players created by the game itself (newgens) can get this punishment, never players from the database. In a save from spring 2002, 2,304 of 71,614 players were newgens. Maybe intended, maybe not.
+Status: read in the code; the player counts measured in a save.
+Address: 0x6D1CC0, check in 0x7DAF50.
+
+K21 - Match commentary: a snapshot of all 22 player positions
+A routine (about 1.3 KB of code) records the positions of all 22 players together with a commentary line, but only when a flag is set, and that flag is only ever set to 0. So this code is never used; perhaps a feature that was switched off (a guess: replays or highlights).
+Status: read in the code.
+Address: 0x6D6F70 (at 0x6D72A3), routine 0x6D1770.
+
+K22 - Part-exchange deals: an internal step is skipped
+After the selling club offers the exchange player a contract, the internal state of the deal never moves on from step 7 to step 8. No visible effect found.
+Status: read in the code.
+Address: 0x8C2060 (at 0x8C2148).
+These users thanked the author Rudi Assauer for the post (total 2):
+Here2Win79, milo
+Top
+Here2Win79
+Technical Support Team
+Posts: 5290
+Joined: Fri Dec 11, 2020 5:24 pm
+Has thanked: 2377 times
+Been thanked: 2921 times
+Contact:
+Contact Here2Win79
+Report
+Quote
+Thanks
+
+Post
+ by Here2Win79 » Mon Nov 16, 2026 8:38 pm
+
+Thanks Rudi, very interesting. Is this in the .60 code or the .68 code, I’m wondering if this is .60 and some were fixed by .68?
+
+Some observations:
+K19 has occurred once in all my time playing, if you go to Scrrenshots page 37, post by Samsami, it happened in a trillionaire game (player was still at human club as far as I know when AI club scouted him). Sorry can’t link, this site doesn’t like me being logged in on two tabs but you will see it there.
+
+K18 the game also miscounts, I had a Chievo save where I hadn’t won for, um, a lot of games, and when we finally did win the player said we hadn’t won in three. It was a lot more than three. So maybe it only counted the away games or as you say it thinks of a draw as a ‘win’ for this purpose. Screenshot of this is in the How you doing thread.
+
+K1 do you mean the postponement is always refused? Complaints about a referee seem to work normally throughout a game, ie sometimes they back him, sometimes they agree he was shit, occasionally they sack him, and occasionally they fine you. It doesn’t seem to ‘freeze’ after first two.
+
+K24, I believe that was deliberate as SI felt there was a risk a real life player might sue them
+These users thanked the author Here2Win79 for the post:
+Rudi Assauer
+Top
+Rudi Assauer
+Reserve Team Player
+Posts: 197
+Joined: Thu Jan 14, 2021 11:55 am
+Has thanked: 152 times
+Been thanked: 105 times
+Contact:
+Contact Rudi Assauer
+Report
+Quote
+Thanks
+
+Post
+ by Rudi Assauer » Tue Nov 17, 2026 9:01 am
+
+I'm looking into the .68 code.
+
+Was that K19 .60 of the trillionaires game?
+
+On that same 37 page you also mentioned a stadium expansion and then later a redevelopment. That's ofcourse also a non intended bug I guess.
+
+K1: no not always refused, but the routine it uses is not working like intended. It skips the check for higher rep clubs. It gives you the maximum of requests per season:
+
+The game counts how many FA requests a club has made, and compares that count with an allowance. As long as the count is below the allowance, the FA really looks at the request. When the count reaches the allowance the request is refused, and above it the request is refused and the board is annoyed. The allowance was clearly meant to grow with the size of the club: 3 for a club with reputation above 3,250, 4 above 5,250 and 7 above 7,750. But the three tests are in the wrong order. The game asks “above 3,250?” first, and a club of 9,000 already answers yes to that, so it gets 3 and the game never asks the other two questions. Result: every club above 3,250, big or small, has an allowance of 3, which means only its first two requests get a real decision. For a club at 3,250 or below none of the tests says yes and no allowance is set at all: the game then uses whatever number happens to be left in that spot in memory, so for small clubs the result is unpredictable (anything from “always refused” to “no limit”).
+
+The count is per season, not per day: it goes back to zero at the season change of the club’s country (measured in saves: between 12 and 23 June 2002 every English and Scottish club was back at zero, while Argentine clubs, whose season does not change in June, kept their count). So in practice: two requests with a real decision per season.
+
+What a “real decision” is. Postponement: the FA looks at your next league match within 8 days and counts your players who are on international duty within one day of it. Three or more: approved, no draw. Exactly two: approved if club reputation is above 4,750 plus a random number up to 1,250 (so always from 6,000, never at 4,750 or below). Fewer: refused in almost all cases. In the last two months of the season it is always refused (“packed fixture schedule”). Referee complaint: the FA looks at the referee of your last match. If he is rated as a good referee the complaint is refused at once; otherwise there is a draw of 1 in 200. If you win it, the referee is replaced and you get the news item “FA react to ref complaint”. So a complaint succeeds in at most 0.5% of the cases.
+
+Once the allowance is used up there is no weighing at all: the request is refused straight away, and from the request after that the board also takes note.
+
+K50: Also the appeal button is not working everywhere, In Greece and Australia a ban is never revoked, but this then looks intended as it's hard coded.
+
+When you appeal against a ban (the Appeal button on the news item), the game first holds a draw. It works out a score:
+
+(club reputation + manager reputation) divided by 2;
+minus 125 × (aggression + dirtiness − professionalism of the banned player);
+that deduction counts one and a half times for a player with a world reputation above 5,250.
+
+The chance that the appeal survives the draw:
+
+Score Chance
+above 6,250 2 in 3
+above 3,250 1 in 20
+lower 1 in 50
+
+Straight after the draw the game looks at the country the club plays in. If that is Greece or Australia, the result is always set to “dismissed”, whatever the draw said. So a ban is never revoked there. Only a long ban can still be shortened afterwards.
+
+The two countries are looked up by name when the game loads, so this was built in on purpose and is not a slip.
+
+Status: read in the code, not seen in the game with a Greek or Australian club.
+Address: 0x6AB800 (the country test at 0x6ABBEE to 0x6ABC05).
+These users thanked the author Rudi Assauer for the post:
+Here2Win79
+Top
+Dermotron
+Update Team (Director)
+Posts: 8153
+Joined: Tue Jan 21, 2020 1:08 pm
+Location: Lexapro Island
+Favourite team: Macclesfield FC
+Has thanked: 2648 times
+Been thanked: 2959 times
+Contact:
+Contact Dermotron
+Report
+Quote
+Thanks
+
+Post
+ by Dermotron » Tue Nov 17, 2026 3:40 pm
+
+Goalkeepers without ALL attributes filled in on the "8. Player" screen of the Editor will load with a debuff (possibly just physical attributes) to non-CA related attributes
+Top
+Rudi Assauer
+Reserve Team Player
+Posts: 197
+Joined: Thu Jan 14, 2021 11:55 am
+Has thanked: 152 times
+Been thanked: 105 times
+Contact:
+Contact Rudi Assauer
+Report
+Quote
+Thanks
+
+Post
+ by Rudi Assauer » Fri Nov 27, 2026 8:32 am
+
+Im now running more precisely through the code. Wil paste here what I find. For everyone who can patch maybe interesting to fix things.
+
+I'm running a clean installe with only 3.9.68 and the October 2026 database.
+
+CM 01/02 3.9.68: Leinster Senior Cup entrant list accepts a 13th league club and writes it past its buffer
+
+Summary. The routine that picks the entrants of the Leinster Senior Cup (0x636a80) allocates 0x60 bytes: 16 slots of 6 bytes (a club pointer, a byte, a flag byte). Slots 0 to 3 are for clubs of the Leinster Senior League. Slots 4 to 15 are filled, in a loop over all clubs, with clubs of the Irish Premier Division or First Division whose town passes the Leinster test 0x6399c0. That loop keeps a running offset in EDI and stops adding clubs when EDI >= 0x4e. The offset goes up by 6 before each store and the store is at buffer + EDI + 0x12, so the last allowed value should be 0x48 (slot 15 at offset 0x5a). With the limit 0x4e one more club is accepted: its pointer is written at offset 0x60 and its flag byte at 0x65, both outside the block.
+
+Effect in the game. Only when at least 13 Premier or First Division clubs pass the Leinster test: 6 bytes after the block are overwritten (a heap overrun). What that damages depends on what lies behind the block.
+
+Where. Unpatched cm0102.exe 3.9.68, image base 0x400000; file offset = address minus 0x400000.
+
+the buffer of 16 slots is allocated: address 0x636a8c to 0x636aa2; file offset 0x236a8c
+the limit test of the second group: address 0x636b8c; file offset 0x236b8c
+the stores of the second group: address 0x636b91 to 0x636ba4; file offset 0x236b91
+Original machine code.
+
+CODE: COPY TO CLIPBOARD
+
+00636a8c 6a60 PUSH 0x60 ; 0x60 bytes = 16 slots of 6
+00636a92 66c7463e1000 MOV word ptr [ESI + 0x3e],0x10 ; 16 entrants
+00636a98 e8a9e33000 CALL 0x00944e46 ; _malloc
+00636aa2 8986a7000000 MOV dword ptr [ESI + 0xa7],EAX ; the buffer
+00636b3c 33ff XOR EDI,EDI ; running offset of the second group
+00636b80 e83b2e0000 CALL 0x006399c0 ; does the club play in Leinster?
+00636b8c 83ff4e CMP EDI,0x4e ; <-- should be 0x48: lets a 13th club through
+00636b8f 7d17 JGE 0x00636ba8
+00636b91 8b8ea7000000 MOV ECX,dword ptr [ESI + 0xa7]
+00636b97 83c706 ADD EDI,0x6
+00636b9a 896c0f12 MOV dword ptr [EDI + ECX*0x1 + 0x12],EBP ; club pointer: offset 0x18 .. 0x60
+00636b9e 8b96a7000000 MOV EDX,dword ptr [ESI + 0xa7]
+00636ba4 885c1717 MOV byte ptr [EDI + EDX*0x1 + 0x17],BL ; flag byte: offset 0x1d .. 0x65
+
+The same logic in readable form.
+
+CODE: COPY TO CLIPBOARD
+
+// 0x636a80
+let slots = malloc(0x60); // 16 slots of 6 bytes
+let mut offset = 0;
+for club in all_clubs {
+    if (club.division == irish_premier || club.division == irish_first) && plays_in_leinster(club) {
+        if offset < 0x4e { // should be: offset < 0x48
+            offset += 6;
+            slots[offset + 0x12] = club; // 13th club: offset 0x60, outside the block
+            slots[offset + 0x17] = 0;
+        }
+    }
+}
+
+Suggested fix. Stop the second group after 12 clubs: compare the running offset with 0x48 instead of 0x4e.
+
+Byte patch (not tested in the game). Only the immediate of the CMP EDI changes.
+
+file offset 0x236b8c (address 0x636b8c): 83 ff 4e -> 83 ff 48
+CM 01/02 3.9.68: Leinster Senior Cup takes entrants from unwritten memory when too few clubs qualify
+
+Summary. The routine that picks the 16 entrants of the Leinster Senior Cup (0x636a80) collects the clubs of the Leinster Senior League in a local array on the stack (at most 40) and counts them. It then calls the draw helper 0x4afbd0 with the array, the count and the number wanted, 4, and copies the first four elements of the array into slots 0 to 3 of the entrant buffer. The helper returns at once, through its error path, when the count is lower than the number wanted, and the copy is done whatever the count was. The local array is not initialised, so with fewer than four such clubs the missing slots receive stack leftovers. In the same way slots 4 to 15, which come from malloc and are never cleared, stay unwritten when fewer than twelve clubs of the Premier and First Division pass the Leinster test.
+
+Effect in the game. Not established. The cup has entrants that are not valid club pointers when the database holds fewer than four Leinster Senior League clubs. In saved games this cup is never played, which may be related.
+
+Where. Unpatched cm0102.exe 3.9.68, image base 0x400000; file offset = address minus 0x400000.
+
+collecting the Leinster Senior League clubs in the local array: address 0x636b45 to 0x636b61; file offset 0x236b45
+the draw helper is called with the count: address 0x636bd0 to 0x636bdc; file offset 0x236bd0
+four elements are copied whatever the count: address 0x636be4 to 0x636c08; file offset 0x236be4
+the helper's check of the count: address 0x4afbe0 to 0x4afbef; file offset 0x0afbe0
+Original machine code. In 0x636a80:
+
+CODE: COPY TO CLIPBOARD
+
+00636b45 8b4c2410 MOV ECX,dword ptr [ESP + 0x10] ; count so far
+00636b49 6683f928 CMP CX,0x28 ; at most 40
+00636b4d 7d18 JGE 0x00636b67
+00636b51 3b1554f89c00 CMP EDX,dword ptr [0x009cf854] ; the club's division is the Leinster Senior League
+00636b57 750e JNZ 0x00636b67
+00636b5d 896c8418 MOV dword ptr [ESP + EAX*0x4 + 0x18],EBP ; into the local array
+00636b61 894c2410 MOV dword ptr [ESP + 0x10],ECX
+00636bd0 8b542410 MOV EDX,dword ptr [ESP + 0x10] ; the count
+00636bd4 6a04 PUSH 0x4 ; wanted: 4
+00636bd6 8d44241c LEA EAX,[ESP + 0x1c] ; the local array
+00636bda 52 PUSH EDX
+00636bdb 50 PUSH EAX
+00636bdc e8ef8fe7ff CALL 0x004afbd0 ; draw helper
+00636be4 33c0 XOR EAX,EAX
+00636be6 8d4c2418 LEA ECX,[ESP + 0x18]
+00636bea 8b96a7000000 MOV EDX,dword ptr [ESI + 0xa7]
+00636bf0 8b39 MOV EDI,dword ptr [ECX] ; <-- element of the array, written or not
+00636bf2 83c104 ADD ECX,0x4
+00636bf5 893c10 MOV dword ptr [EAX + EDX*0x1],EDI ; into slot 0 .. 3
+00636c02 83c006 ADD EAX,0x6
+00636c05 83f818 CMP EAX,0x18 ; always four slots
+00636c08 7ce0 JL 0x00636bea
+
+In the draw helper 0x4afbd0:
+
+CODE: COPY TO CLIPBOARD
+
+004afbd8 8bb42410020000 MOV ESI,dword ptr [ESP + 0x210] ; the count
+004afbe0 6685f6 TEST SI,SI
+004afbe3 7c7f JL 0x004afc64
+004afbe5 8b9c2418020000 MOV EBX,dword ptr [ESP + 0x218] ; the number wanted
+004afbec 663bf3 CMP SI,BX
+004afbef 7c73 JL 0x004afc64 ; fewer than wanted: error path, nothing drawn
+
+The same logic in readable form.
+
+CODE: COPY TO CLIPBOARD
+
+// 0x636a80
+let mut leinster: [ClubPtr; 40]; // not initialised
+let mut count = 0;
+for club in all_clubs {
+    if count < 40 && club.division == leinster_senior_league { leinster[count] = club; count += 1; }
+    // ... the second group goes to slots 4..15
+}
+draw(&mut leinster, count, 4); // returns at once when count < 4
+for i in 0..4 { slots[i].club = leinster[i]; slots[i].flag = 0; } // also when count < 4
+
+Suggested fix. No single fix can be read from the code: when fewer than four Leinster Senior League clubs or fewer than twelve other clubs exist, the routine has to either skip the cup or fill the remaining slots in a defined way. At the least, slots that were not filled must not be used as clubs.
+Top
+Rudi Assauer
+Reserve Team Player
+Posts: 197
+Joined: Thu Jan 14, 2021 11:55 am
+Has thanked: 152 times
+Been thanked: 105 times
+Contact:
+Contact Rudi Assauer
+Report
+Quote
+Thanks
+
+Post
+ by Rudi Assauer » Fri Nov 27, 2026 8:35 am
+
+CM 01/02 3.9.68: the "wants first team football" / "desperate to play" media story can never appear
+
+Summary. The daily player update (0x5ce2d0) can let an unhappy player who is not playing tell the media that he wants first team football (news type 0xbe8, created by 0x75a640; headlines "<player> wants first team football" and "<player> desperate to play"). The code is meant to give each person a chance once every 7 days, but the test is (day % 7) + person_id == 0 instead of (day + person_id) % 7 == 0. Both terms are never negative, so the sum is 0 only for person id 0. In the shipped database person 0 has no player record, so the condition is never met. The correct form (day + id) % N appears ten times in the same routine, which suggests an operator precedence slip.
+
+Effect in the game. The story, and the manager's reply to it, never appear.
+
+Where. Unpatched cm0102.exe 3.9.68, image base 0x400000; file offset = address minus 0x400000.
+
+conditions before the test, in the daily player update 0x5ce2d0: address 0x5d2426 to 0x5d2483; file offset 0x1d2426
+the faulty test: address 0x5d2485 to 0x5d2497; file offset 0x1d2485
+creating the story: address 0x5d24a2 (call to 0x75a640); file offset 0x1d24a2
+Original machine code. ESI is the player's contract, EBP the person record ([EBP] = person id), the word at 0xae2c90 the day of the year.
+
+CODE: COPY TO CLIPBOARD
+
+005d2426 f6464510 TEST byte ptr [ESI + 0x45],0x10 ; contract flag 0x10 set
+005d242a 0f8483000000 JZ 0x005d24b3
+005d2450 807e44e7 CMP byte ptr [ESI + 0x44],0xe7 ; happiness below -25
+005d2454 7d5d JGE 0x005d24b3
+005d247d 6681780b9a10 CMP word ptr [EAX + 0xb],0x109a ; current reputation above 4250
+005d2483 7e2e JLE 0x005d24b3
+005d2485 0fbf05902cae00 MOVSX EAX,word ptr [0x00ae2c90] ; day of the year
+005d248c 99 CDQ
+005d248d b907000000 MOV ECX,0x7
+005d2492 f7f9 IDIV ECX ; EDX = day % 7
+005d2494 035500 ADD EDX,dword ptr [EBP] ; + person id <-- should be added before the division
+005d2497 751a JNZ 0x005d24b3 ; only zero for person 0
+005d2499 8b0dc8b7b600 MOV ECX,dword ptr [0x00b6b7c8]
+005d249f 6a00 PUSH 0x0
+005d24a1 55 PUSH EBP
+005d24a2 e899811800 CALL 0x0075a640 ; create news 0xbe8
+
+The same logic in readable form.
+
+CODE: COPY TO CLIPBOARD
+
+// 0x5d2426 .. 0x5d24a2, inside the daily player update
+if contract.flags & 0x10 != 0 && /* ... */ contract.happiness < -25 /* ... */ && player.current_rep > 4250 {
+    if (day % 7) as i32 + person.id == 0 { // intended: (day + person.id) % 7 == 0
+        media.wants_first_team_football(person, 0); // news 0xbe8
+        contract.set_flag(0x200);
+    }
+}
+
+Suggested fix. Add the person id to the day before the division and test the remainder for zero, as the other ten day-spread tests in 0x5ce2d0 do.
+
+Byte patch (not tested in the game). The 18 bytes from 0x5d2485 become MOVSX EAX,word ptr [0x00ae2c90], ADD EAX,dword ptr [EBP], CDQ, PUSH 0x7, POP ECX, IDIV ECX, TEST EDX,EDX; the JNZ at 0x5d2497 stays. ECX is 7 afterwards as before; EAX and EDX are not read on either path before being written.
+
+file offset 0x1d2485 (address 0x5d2485): 0f bf 05 90 2c ae 00 99 b9 07 00 00 00 f7 f9 03 55 00 -> 0f bf 05 90 2c ae 00 03 45 00 99 6a 07 59 f7 f9 85 d2
+Top
+Rudi Assauer
+Reserve Team Player
+Posts: 197
+Joined: Thu Jan 14, 2021 11:55 am
+Has thanked: 152 times
+Been thanked: 105 times
+Contact:
+Contact Rudi Assauer
+Report
+Quote
+Thanks
+
+Post
+ by Rudi Assauer » Fri Nov 27, 2026 8:43 am
+
+CM 01/02 3.9.68: FA request allowance is always 3 for big clubs and undefined for small clubs
+
+Summary. The FA request routine 0x6a9e60 (referee complaint or match postponement) first increments the club's request counter, then sets an allowance from the club's reputation (word at club +0x80). The code holds three pairs: reputation above 3250 gives 3, above 5250 gives 4, above 7750 gives 7. The tests are in the wrong order: "above 3250" is tested first, so every club above 3250 gets 3 and the tests for 5250 and 7750 can never succeed. For a reputation of 3250 or less no test succeeds and the allowance (a local byte at [ESP + 0x12]) is never written: the routine uses an uninitialised stack value. For a postponement request: counter below the allowance, the FA really decides; counter equal, refused; counter above, refused and board confidence minus 100 (a complaint has its own penalty branch with the same comparison).
+
+Effect in the game. Every club above reputation 3250 gets only two real decisions per season (the counter is reset at its nation's season change and when a new manager arrives); the third request is refused and from the fourth on the board's confidence drops. For clubs at or below 3250 the outcome depends on stack leftovers.
+
+Where. Unpatched cm0102.exe 3.9.68, image base 0x400000; file offset = address minus 0x400000.
+
+counter incremented: address 0x6a9f2a to 0x6a9f31; file offset 0x2a9f2a
+allowance from reputation, tests in wrong order: address 0x6a9f33 to 0x6a9f64; file offset 0x2a9f33
+counter compared with allowance (postponement path): address 0x6aa0e1 to 0x6aa0f8; file offset 0x2aa0e1
+Original machine code.
+
+CODE: COPY TO CLIPBOARD
+
+006a9f2a 8a1408 MOV DL,byte ptr [EAX + ECX*0x1] ; request counter of this club
+006a9f2f fec2 INC DL
+006a9f31 8810 MOV byte ptr [EAX],DL
+006a9f33 668b8580000000 MOV AX,word ptr [EBP + 0x80] ; club reputation
+006a9f3a 663db20c CMP AX,0xcb2 ; <-- above 3250 tested first
+006a9f3e 7e08 JLE 0x006a9f48
+006a9f40 b103 MOV CL,0x3 ; allowance 3
+006a9f42 884c2412 MOV byte ptr [ESP + 0x12],CL
+006a9f46 eb20 JMP 0x006a9f68
+006a9f48 663d8214 CMP AX,0x1482 ; above 5250: never true here
+006a9f4c 7e08 JLE 0x006a9f56
+006a9f4e b104 MOV CL,0x4
+006a9f50 884c2412 MOV byte ptr [ESP + 0x12],CL
+006a9f54 eb12 JMP 0x006a9f68
+006a9f56 663d461e CMP AX,0x1e46 ; above 7750: never true here
+006a9f5a 7e08 JLE 0x006a9f64
+006a9f5c b107 MOV CL,0x7
+006a9f5e 884c2412 MOV byte ptr [ESP + 0x12],CL
+006a9f62 eb04 JMP 0x006a9f68
+006a9f64 8a4c2412 MOV CL,byte ptr [ESP + 0x12] ; <-- 3250 or less: never written
+006aa0e1 8a0430 MOV AL,byte ptr [EAX + ESI*0x1] ; counter
+006aa0e4 3ac1 CMP AL,CL ; against the allowance
+006aa0e6 7510 JNZ 0x006aa0f8
+006aa0f8 7e35 JLE 0x006aa12f ; below: real decision
+
+The same logic in readable form.
+
+CODE: COPY TO CLIPBOARD
+
+// 0x6a9f2a
+club_requests[club.id] += 1;
+let allowance: i8; // [ESP + 0x12], not initialised
+if club.reputation > 3250 { allowance = 3; }
+else if club.reputation > 5250 { allowance = 4; } // unreachable
+else if club.reputation > 7750 { allowance = 7; } // unreachable
+// else: allowance keeps whatever was on the stack
+
+Suggested fix. Test the thresholds from high to low (7750 → 7, then 5250 → 4, then 3250 → 3), keeping each threshold with the value it has now, and give clubs at or below 3250 a defined allowance (no value for them can be read from the code).
+
+Byte patch (not tested in the game). Reverses the order of the first and third test; clubs at or below 3250 still get an undefined allowance.
+
+file offset 0x2a9f3a (address 0x6a9f3a): 66 3d b2 0c -> 66 3d 46 1e
+file offset 0x2a9f40 (address 0x6a9f40): b1 03 -> b1 07
+file offset 0x2a9f56 (address 0x6a9f56): 66 3d 46 1e -> 66 3d b2 0c
+file offset 0x2a9f5c (address 0x6a9f5c): b1 07 -> b1 03
+Top
+Rudi Assauer
+Reserve Team Player
+Posts: 197
+Joined: Thu Jan 14, 2021 11:55 am
+Has thanked: 152 times
+Been thanked: 105 times
+Contact:
+Contact Rudi Assauer
+Report
+Quote
+Thanks
+
+Post
+ by Rudi Assauer » Fri Nov 27, 2026 8:47 am
+
+CM 01/02 3.9.68: new game with only some leagues selected crashes (parent club / B team pairs)
+
+Summary. The game links a number of clubs to their B or reserve team through a fixed table of club indexes in globals (0x9d0120 to 0x9d0524 and 0xb63c9c to 0xb63d00). The routine at 0x540a50 looks up the partner of a club in that table and returns clubs + index * 0x245. It only rejects the value -1; it never checks that the index is below the number of clubs. When the player does not select all leagues, the database is shrunk and the clubs are renumbered, but the pair table keeps the old indexes. The returned pointer then lies beyond the end of the club table. In one of the two directions (the first list of pairs) any negative index other than -1 is also accepted.
+
+Effect in the game. Start a new game, keep the default selection (England only), press Next: access violation while the database is built. In the measured case the club table held 5,348 clubs after shrinking (13,330 before) and the pair index was about 6,679. The crash comes from _qsort(partner + 0xd7, 50, 4, 0x540130) in 0x544970, inside _swap (eip 0x9454f1). Selecting all leagues avoids it.
+
+Where. Unpatched cm0102.exe 3.9.68, image base 0x400000; file offset = address minus 0x400000.
+
+partner lookup, routine start: address 0x540a50; file offset 0x140a50
+check of the second list (rejects all negatives): address 0x541858; file offset 0x141858
+check of the first list (rejects only -1): address 0x541e2d; file offset 0x141e2d
+pointer computed without upper bound: address 0x541e42 to 0x541e52; file offset 0x141e42
+caller: lookup and qsort of the partner's squad: address 0x54499e, 0x5449f4; file offset 0x14499e, 0x1449f4
+Original machine code. End of the lookup in 0x540a50, after the index has been read from the pair table into EAX:
+
+CODE: COPY TO CLIPBOARD
+
+00541858 83f8ff CMP EAX,-0x1 ; second list: index > -1 ?
+0054185b 0f8fe1050000 JG 0x00541e42 ; then build the pointer
+00541861 c6814402000000 MOV byte ptr [ECX + 0x244],0x0 ; no partner
+00541868 33c0 XOR EAX,EAX
+00541870 c3 RET
+00541e2d 83f8ff CMP EAX,-0x1 ; first list: only -1 means "no partner"
+00541e30 7510 JNZ 0x00541e42
+00541e32 c6814402000000 MOV byte ptr [ECX + 0x244],0x0
+00541e39 33c0 XOR EAX,EAX
+00541e41 c3 RET
+00541e42 8b15b423ae00 MOV EDX,dword ptr [0x00ae23b4] ; club table
+00541e48 8d0cc0 LEA ECX,[EAX + EAX*0x8]
+00541e4b c1e104 SHL ECX,0x4
+00541e4e 03c8 ADD ECX,EAX
+00541e50 03d0 ADD EDX,EAX
+00541e52 8d048a LEA EAX,[EDX + ECX*0x4] ; <-- clubs + index * 0x245, index never bounded
+00541e5b c3 RET
+
+The caller 0x544970 uses the result straight away:
+
+CODE: COPY TO CLIPBOARD
+
+0054499e e8adc0ffff CALL 0x00540a50 ; partner of this club
+005449a3 8bf8 MOV EDI,EAX
+005449e4 6830015400 PUSH 0x540130 ; compare function
+005449e9 8db7d7000000 LEA ESI,[EDI + 0xd7] ; squad list of the partner
+005449ef 6a04 PUSH 0x4
+005449f1 6a32 PUSH 0x32
+005449f3 56 PUSH ESI
+005449f4 e83a094000 CALL 0x00945333 ; <-- reads outside the club table
+
+The same logic in readable form.
+
+CODE: COPY TO CLIPBOARD
+
+// 0x541e2d (first list) and 0x541858 (second list)
+let index = pair_table_lookup(club.id); // old index, from before the renumbering
+if index == -1 /* second list: index <= -1 */ {
+    club.has_partner = 0; // byte +0x244
+    return null();
+}
+return clubs.add(index as usize * 0x245); // no check against the number of clubs
+
+Suggested fix. Renumber the pair table when the database is shrunk (or set pairs whose club has gone to -1), and in 0x540a50 treat any index that is negative or not below the number of clubs as "no partner".
+Top
+Rudi Assauer
+Reserve Team Player
+Posts: 197
+Joined: Thu Jan 14, 2021 11:55 am
+Has thanked: 152 times
+Been thanked: 105 times
+Contact:
+Contact Rudi Assauer
+Report
+Quote
+Thanks
+
+Post
+ by Rudi Assauer » Fri Nov 27, 2026 8:47 am
+
+CM 01/02 3.9.68: internal error "match_eng.cpp 652" when a reserve side has fewer than 11 players
+
+Summary. At kick-off the match engine routine 0x6b7f20 picks both sides with 0x6db500, which returns the number of players picked. If the away side has fewer than 11, the routine formats a line ("Only %d away players %s v %s **, %s on %s", string 0xa15858) into a text buffer at 0xde1f64 and calls the error box 0x5e8290 with "v3.9.68 match_eng..cpp 652" (source line 652 = 0x28c). After the box the routine simply carries on with the short side. Reserve sides in particular can end up with too few fit and available players.
+
+Effect in the game. An "Error" box with that one line appears during play (also while on holiday); the game waits for Ok and then plays the match with fewer than 11 players for the away side.
+
+Where. Unpatched cm0102.exe 3.9.68, image base 0x400000; file offset = address minus 0x400000.
+
+away side picked, count checked: address 0x6b89b9 to 0x6b89c4; file offset 0x2b89b9
+source line 652 pushed: address 0x6b8a9e; file offset 0x2b8a9e
+error box called: address 0x6b8ac5; file offset 0x2b8ac5
+execution continues: address 0x6b8ade; file offset 0x2b8ade
+Original machine code.
+
+CODE: COPY TO CLIPBOARD
+
+006b89b9 e8422b0200 CALL 0x006db500 ; pick the away side, AL = number of players
+006b89be 3c0b CMP AL,0xb
+006b89c0 88442413 MOV byte ptr [ESP + 0x13],AL
+006b89c4 0f8d14010000 JGE 0x006b8ade ; 11 or more: fine
+006b8a5f 685858a100 PUSH 0xa15858 ; "Only %d away players %s v %s **, %s on %s"
+006b8a69 e831c22800 CALL 0x00944c9f ; _sprintf
+006b8a9e 688c020000 PUSH 0x28c ; <-- line 652
+006b8ac5 e8c6f7f2ff CALL 0x005e8290 ; error box, waits for Ok
+006b8ade 0fbe44244a MOVSX EAX,byte ptr [ESP + 0x4a] ; and the match set-up just goes on
+
+The same logic in readable form.
+
+CODE: COPY TO CLIPBOARD
+
+// 0x6b89b9
+let away_count = match_engine.pick_side(away, ...) as i8;
+if away_count < 11 {
+    debug_log!("Only {} away players {} v {} **, {} on {}", away_count, ...);
+    error_box("v3.9.68 match_eng..cpp 652"); // waits for Ok
+}
+// 0x6b8ade: continues with away_count players
+
+Suggested fix. No fix in the check itself: it only reports. A real fix belongs in the squad picking for reserve sides (fill up from the youth or first-team squad) or in postponing the match when a side cannot field 11.
+
+CM 01/02 3.9.68: internal error "match_eng.cpp 612" when a reserve home side has fewer than 11 players
+
+Summary. Same check as for line 652, for the home side. At kick-off 0x6b7f20 picks the home side with 0x6db500. If it has fewer than 11 players, the routine formats "Only %d home players ** %s v %s, %s on %s" (string 0xa158b0) into a text buffer at 0xde1f64 and shows the error box 0x5e8290 with "v3.9.68 match_eng..cpp 612" (line 612 = 0x264). After Ok it carries on with the short side.
+
+Effect in the game. An "Error" box during play; while on holiday the Ok click also counts as input, so the game then asks "Return from holiday?". The match is played with fewer than 11 home players.
+
+Where. Unpatched cm0102.exe 3.9.68, image base 0x400000; file offset = address minus 0x400000.
+
+home side picked, count checked: address 0x6b8866 to 0x6b8871; file offset 0x2b8866
+source line 612 pushed: address 0x6b8947; file offset 0x2b8947
+error box called (returns to 0x6b8973): address 0x6b896e; file offset 0x2b896e
+execution continues: address 0x6b8987; file offset 0x2b8987
+Original machine code.
+
+CODE: COPY TO CLIPBOARD
+
+006b8866 e8952c0200 CALL 0x006db500 ; pick the home side, AL = number of players
+006b886b 3c0b CMP AL,0xb
+006b886d 88442413 MOV byte ptr [ESP + 0x13],AL
+006b8871 0f8d10010000 JGE 0x006b8987 ; 11 or more: fine
+006b8908 68b058a100 PUSH 0xa158b0 ; "Only %d home players ** %s v %s, %s on %s"
+006b8912 e888c32800 CALL 0x00944c9f ; _sprintf
+006b8947 6864020000 PUSH 0x264 ; <-- line 612
+006b896e e81df9f2ff CALL 0x005e8290 ; error box, waits for Ok
+006b8973 83c424 ADD ESP,0x24
+006b8987 8b8392470000 MOV EAX,dword ptr [EBX + 0x4792] ; goes on to pick the away side
+
+The same logic in readable form.
+
+CODE: COPY TO CLIPBOARD
+
+// 0x6b8866
+let home_count = match_engine.pick_side(home, ...) as i8;
+if home_count < 11 {
+    debug_log!("Only {} home players ** {} v {}, {} on {}", home_count, ...);
+    error_box("v3.9.68 match_eng..cpp 612");
+}
+// 0x6b8987: continues with home_count players
+
+Suggested fix. As for line 652: the check only reports. The fix belongs in the squad picking for reserve sides or in postponing a match when a side cannot field 11.
+Top
+Rudi Assauer
+Reserve Team Player
+Posts: 197
+Joined: Thu Jan 14, 2021 11:55 am
+Has thanked: 152 times
+Been thanked: 105 times
+Contact:
+Contact Rudi Assauer
+Report
+Quote
+Thanks
+
+Post
+ by Rudi Assauer » Fri Nov 27, 2026 8:50 am
+
+CM 01/02 3.9.68: clicking League Table during a friendly crashes the game
+
+Summary. The "Live League Table" panel 0x7280e0 of the match screen 0x718e90 takes the competition object of the match and, after a null check only, copy-constructs it as a league stage with a table (0x682380, called at 0x7281a0). For a friendly the object is a comp\friendly.cpp object (vtable 0x96ae7c, constructor 0x5c1f80, allocated with 0x3507 bytes). Its layout differs: at +0xa7 it holds a date, so the 16-bit "number of clubs" read at +0xa9 is the year (2001), and +0xba lies inside an array of 105 records of 127 bytes that starts at +0xb1. The copy constructor allocates 2001 * 65 = 130,065 bytes and copies that many bytes from the "table pointer" read at +0xba.
+
+Effect in the game. Watch a friendly you play yourself and click League Table at the bottom of the match screen: access violation in 0x682380 at 0x6823d8 (in the measured case reading 0x20000000). Whether it always crashes depends on what happens to be stored at +0xba.
+
+Where. Unpatched cm0102.exe 3.9.68, image base 0x400000; file offset = address minus 0x400000.
+
+panel: competition object passed on unchecked: address 0x728146 to 0x7281a0; file offset 0x328146
+copy constructor of a league stage: address 0x682380; file offset 0x282380
+the faulting copy: address 0x6823d8; file offset 0x2823d8
+friendly constructor (sets vtable 0x96ae7c): address 0x5c1f80; file offset 0x1c1f80
+allocation of the friendly object (0x3507 bytes): address 0x828b70, 0x82bbf8; file offset 0x428b70, 0x42bbf8
+Original machine code. In the panel:
+
+CODE: COPY TO CLIPBOARD
+
+00728146 8b9c2480130000 MOV EBX,dword ptr [ESP + 0x1380] ; competition object of the match
+0072814f 3bde CMP EBX,ESI ; only a null check
+00728158 7536 JNZ 0x00728190
+00728197 53 PUSH EBX
+00728198 51 PUSH ECX
+00728199 8d8c2498000000 LEA ECX,[ESP + 0x98]
+007281a0 e8dba1f5ff CALL 0x00682380 ; <-- copied as a league stage, whatever it is
+
+In the copy constructor:
+
+CODE: COPY TO CLIPBOARD
+
+0068238b b93b000000 MOV ECX,0x3b
+0068239c f3a5 MOVSD.REP ES:EDI,ESI ; copy 59 dwords ...
+0068239e 66a5 MOVSW ES:EDI,ESI ; ... and a word: 238 bytes
+006823a0 0fbf83a9000000 MOVSX EAX,word ptr [EBX + 0xa9] ; "number of clubs" (a year in a friendly)
+006823a7 8bc8 MOV ECX,EAX
+006823a9 c1e106 SHL ECX,0x6
+006823ac 03c8 ADD ECX,EAX ; * 65
+006823af e8922a2c00 CALL 0x00944e46 ; _malloc
+006823b4 8983ba000000 MOV dword ptr [EBX + 0xba],EAX
+006823ba 8bb5ba000000 MOV ESI,dword ptr [EBP + 0xba] ; "table pointer" of the source object
+006823d8 f3a5 MOVSD.REP ES:EDI,ESI ; <-- access violation
+
+In the friendly constructor, the fields at +0xa7 and from +0xb1:
+
+CODE: COPY TO CLIPBOARD
+
+005c1fac 8d8ea7000000 LEA ECX,[ESI + 0xa7]
+005c1fb9 e85281f8ff CALL 0x0054a110 ; date object at +0xa7 (year at +0xa9)
+005c1fc8 6a7f PUSH 0x7f ; record size 127
+005c1fca 8d86b1000000 LEA EAX,[ESI + 0xb1]
+005c1fd0 6a69 PUSH 0x69 ; 105 records
+005c1fdb e8cf433800 CALL 0x009463af ; eh_vector_constructor_iterator
+005c1fee c7067cae9600 MOV dword ptr [ESI],0x96ae7c ; vtable of the friendly
+
+The same logic in readable form.
+
+CODE: COPY TO CLIPBOARD
+
+// 0x7280e0, at 0x728146
+let comp = match_info.competition; // may be a friendly
+if comp.is_null() { /* error report */ }
+let copy = LeagueStage::copy_from(comp); // 0x682380, no type check
+
+// 0x682380
+fn copy_from(src: &LeagueStage) -> LeagueStage {
+    let mut me = copy_bytes(src, 238);
+    let n = me.club_count as i32; // +0xa9: year 2001 in a friendly
+    me.table = malloc(n * 65);
+    copy(me.table, src.table, n * 65); // src.table (+0xba) is not a pointer in a friendly
+    me
+}
+
+Suggested fix. In the panel 0x7280e0, check the type of the competition object (for example its vtable) before calling 0x682380, and skip the table, or hide or disable the League Table button when the competition of the match has no table.
+Top
+Rudi Assauer
+Reserve Team Player
+Posts: 197
+Joined: Thu Jan 14, 2021 11:55 am
+Has thanked: 152 times
+Been thanked: 105 times
+Contact:
+Contact Rudi Assauer
+Report
+Quote
+Thanks
+
+Post
+ by Rudi Assauer » Fri Nov 27, 2026 8:52 am
+
+CM 01/02 3.9.68: unknown Windows platform reports 0 MB free, so every save is refused
+
+Summary. 0x7a1820 reads the platform id from GetVersionExA. Platform 2 (NT) and platform 1 (Windows 95 family) are handled; any other value (in practice Win32s) returns 0 MB. The callers then refuse every new game, load and save with "Disk Space Error" (they require 25 MB).
+
+Effect in the game. None on any current system.
+
+Where. Unpatched cm0102.exe 3.9.68, image base 0x400000; file offset = address minus 0x400000.
+
+platform test: address 0x7a184d to 0x7a185b; file offset 0x3a184d
+answer 0 MB: address 0x7a1a5f to 0x7a1a69; file offset 0x3a1a5f
+Original machine code.
+
+CODE: COPY TO CLIPBOARD
+
+007a184d 8b442440 MOV EAX,dword ptr [ESP + 0x40] ; dwPlatformId
+007a1853 83f802 CMP EAX,0x2 ; NT
+007a1856 7430 JZ 0x007a1888
+007a1858 83f801 CMP EAX,0x1 ; Windows 95 family
+007a185b 0f85fe010000 JNZ 0x007a1a5f
+007a1a60 33c0 XOR EAX,EAX ; <-- anything else: 0 MB
+007a1a69 c3 RET
+
+The same logic in readable form.
+
+CODE: COPY TO CLIPBOARD
+
+// 0x7a184d
+match version.platform_id {
+    2 => free_space_ex(path),
+    1 => free_space_win95(path, &version),
+    _ => 0, // every save, load and new game refused
+}
+
+Suggested fix. Return the same fallback as for a failed query (150 MB) or ask the system anyway. Not needed on any system that can run the game.
+
+CM 01/02 3.9.68: a failed free-space query is treated as 150 MB free
+
+Summary. 0x7a1820 answers 150 MB (0x96) whenever it cannot ask the system: GetVersionExA fails (no message), LoadLibraryA of KERNEL32 fails (error box, os.cpp line 317 = 0x13d), GetProcAddress of GetDiskFreeSpaceExA fails (line 331 = 0x14b), the call itself fails (line 344 = 0x158), or GetDiskFreeSpaceA fails on the old Windows 95 path (no message). The game then carries on as if there were room.
+
+Effect in the game. None while the system answers. If it did not, the first sign of a full disk would be a failed write instead of the "Disk Space Error" check.
+
+Where. Unpatched cm0102.exe 3.9.68, image base 0x400000; file offset = address minus 0x400000.
+
+GetVersionExA failed: address 0x7a1840; file offset 0x3a1840
+LoadLibraryA failed, line 317: address 0x7a18c6, 0x7a18fb; file offset 0x3a18c6, 0x3a18fb
+GetProcAddress failed, line 331: address 0x7a1946, 0x7a1983; file offset 0x3a1946, 0x3a1983
+call failed, line 344: address 0x7a19da; file offset 0x3a19da
+GetDiskFreeSpaceA failed: address 0x7a1a3f; file offset 0x3a1a3f
+Original machine code.
+
+CODE: COPY TO CLIPBOARD
+
+007a1835 ff15c8709600 CALL dword ptr [0x009670c8] ; GetVersionExA
+007a183b 85c0 TEST EAX,EAX
+007a1840 b896000000 MOV EAX,0x96 ; <-- failed: 150 MB, no message
+007a188d ff15b4709600 CALL dword ptr [0x009670b4] ; LoadLibraryA
+007a18c6 683d010000 PUSH 0x13d ; line 317 for the error box
+007a18fb b896000000 MOV EAX,0x96 ; <-- 150 MB
+007a190f ff15b8709600 CALL dword ptr [0x009670b8] ; GetProcAddress
+007a1946 684b010000 PUSH 0x14b ; line 331
+007a1983 b896000000 MOV EAX,0x96 ; <-- 150 MB
+007a19a7 ffd0 CALL EAX ; GetDiskFreeSpaceExA
+007a19da 6858010000 PUSH 0x158 ; line 344, then on to 0x7a194c
+007a1a37 ff15b0709600 CALL dword ptr [0x009670b0] ; GetDiskFreeSpaceA
+007a1a3f 0f843dffffff JZ 0x007a1982 ; <-- failed: 150 MB, no message
+
+The same logic in readable form.
+
+CODE: COPY TO CLIPBOARD
+
+// 0x7a1820
+if !GetVersionExA(&mut v) { return 150; }
+// ...
+let Some(k32) = LoadLibraryA("KERNEL32") else { error_box("os.cpp", 317); return 150; };
+let Some(f) = GetProcAddress(k32, "GetDiskFreeSpaceExA") else { error_box("os.cpp", 331); return 150; };
+if !f(path, ...) { error_box("os.cpp", 344); return 150; }
+
+Suggested fix. Treat a failed query as "unknown" and warn the player, or refuse to save, instead of assuming 150 MB. Not relevant on current systems.
+
+CM 01/02 3.9.68: the free-space check always asks for 25 MB, whatever the size of the save
+
+Summary. Before a new game, a load or a save, and again before each step of it (up to about 40 times in the big routines), the game calls 0x7a1820 and requires at least 25 MB (0x19). The size of the game being written is never considered; a save of a large game is about 90 MB.
+
+Effect in the game. With little room left, a save can pass the first checks and stop half-way with "Disk Space Error" at a later check. What is then left on disk has not been traced. This looks like a design choice rather than a coding error.
+
+Where. Unpatched cm0102.exe 3.9.68, image base 0x400000; file offset = address minus 0x400000.
+
+example check in the save routine 0x82e430: address 0x82e480 to 0x82e48b; file offset 0x42e480
+other callers: address 0x5cde40, 0x7615d0, 0x828110, 0x82a9c0; file offset 0x1cde40, 0x3615d0, 0x428110, 0x42a9c0
+Original machine code.
+
+CODE: COPY TO CLIPBOARD
+
+0082e480 e89b33f7ff CALL 0x007a1820 ; free space in MB
+0082e485 83c404 ADD ESP,0x4
+0082e488 83f819 CMP EAX,0x19 ; <-- fixed floor of 25 MB
+0082e48b 7d0c JGE 0x0082e499
+0082e48d c7053471dd0001000000 MOV dword ptr [0x00dd7134],0x1 ; not enough room
+
+The same logic in readable form.
+
+CODE: COPY TO CLIPBOARD
+
+// 0x82e480, and the same before each step
+if free_space_mb(drive) < 25 {
+    disk_space_error = 1;
+}
+
+Suggested fix. None suggested as a bug fix: the floor is a design choice. A better check would estimate the size of the save and require that much.
+Top
+Rudi Assauer
+Reserve Team Player
+Posts: 197
+Joined: Thu Jan 14, 2021 11:55 am
+Has thanked: 152 times
+Been thanked: 105 times
+Contact:
+Contact Rudi Assauer
+Report
+Quote
+Thanks
+
+Post
+ by Rudi Assauer » Fri Nov 27, 2026 8:57 am
+
+CM 01/02 3.9.68: "{s}" / "{}" shown after club names in some languages
+
+Summary. With the German or Swedish language the tactics and match screens show for example "Arsenal{s} Taktik"; in Dutch and Danish "Arsenal{}" (also "Ararat-Armenia{}"). A formatting token in the text (the possessive after a name) is shown literally instead of being filled in. English is not affected. Seen with the October 2026 data update; whether the cause is in the exe's text formatting or in the language files of that update has not been determined.
+
+Effect in the game. Stray "{s}" or "{}" after club names in those languages.
+
+Where. Not located; possibly data rather than the exe.
+
+not located: address –; file offset –
+Suggested fix. None suggested: it is not known yet whether the exe or the language data is at fault.
+Top
+Rudi Assauer
+Reserve Team Player
+Posts: 197
+Joined: Thu Jan 14, 2021 11:55 am
+Has thanked: 152 times
+Been thanked: 105 times
+Contact:
+Contact Rudi Assauer
+Report
+Quote
+Thanks
+
+Post
+ by Rudi Assauer » Fri Nov 27, 2026 8:58 am
+
+CM 01/02 3.9.68: the "lashes out" news item after a tackle can never appear
+
+Summary. After a tackle the match code can create a news item about a star player of another club lashing out ("lashes out" / "put on a leash"). Before it does, it looks up a rating of the player and requires that rating to be more than random(3) + 1. The lookup is called with what looks like two swapped constants: it asks for kind 11, which does not exist. The lookup routine only handles kinds 1 to 6 and 100 to 102 and returns 0.0 for anything else, so the condition is never met.
+
+Effect in the game. The news item never appears.
+
+Where. Unpatched cm0102.exe 3.9.68, image base 0x400000; file offset = address minus 0x400000.
+
+first call, in the tackle routine 0x6f09f0: address 0x6f17cc to 0x6f17df; file offset 0x2f17cc
+the threshold test in the tackle routine: address 0x6f18e8 to 0x6f18f5; file offset 0x2f18e8
+second call, in routine 0x6fad40: address 0x6fb8bd to 0x6fb8d0; file offset 0x2fb8bd
+the lookup routine: address 0x7c1e30; file offset 0x3c1e30
+Original machine code (first call).
+
+CODE: COPY TO CLIPBOARD
+
+006f17cc 8b476d MOV EAX,dword ptr [EDI + 0x6d] ; the player
+006f17cf 8b0d5043b700 MOV ECX,dword ptr [0x00b74350] ; this (the database object)
+006f17d5 680000d040 PUSH 0x40d00000 ; 4th argument: 6.5 (float)
+006f17da 6a02 PUSH 0x2 ; 3rd argument: 2
+006f17dc 6a0b PUSH 0xb ; 2nd argument: 11 <-- the kind; 11 does not exist
+006f17de 50 PUSH EAX ; 1st argument: the player
+006f17df e84c060d00 CALL 0x007c1e30 ; look up the rating
+006f17e4 e8573e2500 CALL 0x00945640 ; __ftol
+006f17e9 8ad8 MOV BL,AL
+006f17f3 885c2413 MOV byte ptr [ESP + 0x13],BL ; kept for the check further on
+006f1883 0fbeeb MOVSX EBP,BL ; the rating
+006f18e8 6a03 PUSH 0x3
+006f18ea e8d1b62100 CALL 0x0090cfc0 ; random(3): 0 to 2
+006f18f2 40 INC EAX
+006f18f3 3be8 CMP EBP,EAX
+006f18f5 7e5e JLE 0x006f1955 ; rating 0: never more, no news item
+
+The second call (0x6fb8c6 to 0x6fb8d0) pushes the same four arguments.
+
+In the lookup routine, the kind (2nd argument) is tested: 6 or less goes to the per-kind lookup, otherwise only 100, 101 and 102 are handled and anything else ends here:
+
+CODE: COPY TO CLIPBOARD
+
+007c1eed 3c06 CMP AL,0x6
+007c1eef 7f68 JG 0x007c1f59
+007c20b2 83e864 SUB EAX,0x64
+007c20b5 745e JZ 0x007c2115
+007c20b7 48 DEC EAX
+007c20b8 7441 JZ 0x007c20fb
+007c20ba 48 DEC EAX
+007c20bb 7415 JZ 0x007c20d2
+007c20bf ddd8 FSTP ST0
+007c20c1 d90570899600 FLD float ptr [0x00968970] ; the constant 0.0
+007c20cf c21000 RET 0x10
+
+The same logic in readable form.
+
+CODE: COPY TO CLIPBOARD
+
+// 0x6f17cc
+let rating = database.player_rating(player, 11, 2, 6.5) as u8; // kind 11 does not exist: always 0
+// 0x6f18e8: the news item is only created when rating > random(3) + 1
+
+Suggested fix. Swap the second and third argument in both calls (the two constants pushed at 0x6f17da and at 0x6fb8cb), so that the lookup is asked for kind 2. Whether 2 and 11 are the values the programmers meant has not been confirmed.
+Top
+Rudi Assauer
+Reserve Team Player
+Posts: 197
+Joined: Thu Jan 14, 2021 11:55 am
+Has thanked: 152 times
+Been thanked: 105 times
+Contact:
+Contact Rudi Assauer
+Report
+Quote
+Thanks
+
+Post
+
+[output truncated at 49994 of 84455 characters. Pass a larger max_chars (default 50000) to see more, or use read_page with a ref_id to focus on a smaller section.]

@@ -1,0 +1,1069 @@
+Title: Known bugs - Page 1 - champman0102
+URL: https://champman0102.co.uk/viewtopic.php?t=11157&start=20
+Source element: <div>
+---
+Known bugs
+Post Reply
+
+Search
+Advanced search
+First unread post • 78 posts 1 2 3 4
+Next
+Rudi Assauer
+Reserve Team Player
+Posts: 197
+Joined: Thu Jan 14, 2021 11:55 am
+Has thanked: 152 times
+Been thanked: 105 times
+Contact:
+Contact Rudi Assauer
+Re: Known bugs
+Report
+Quote
+Thanks
+
+Post
+ by Rudi Assauer » Fri Nov 27, 2026 9:09 am
+
+CM 01/02 3.9.68: human club told "Local council blocks planning permission" when money is the real reason
+
+Summary. In the board's yearly stadium review (0x59cfa0) the money test passes when the club balance is above 5,250,000, or, for a club with a human manager, when balance + 1000 × club reputation is above 5,250,000. The size of the expansion is then computed from the balance alone: seats = balance × 0.1 / 125 (balance / 1250), terraces = balance × 0.2 / 50 (balance / 250), rounded down to 500. When fewer than 1000 places result and the board had granted a request to expand, the club gets the news item "Local council blocks planning permission". For a stadium below 30,000 the expansion limit is also raised by 1500.
+
+Effect in the game. A human club with a high reputation and a low balance (below about 1.25 million for seats, 250,000 for terraces) is told that the local council blocked the plans, while the actual cause is money.
+
+Where. Unpatched cm0102.exe 3.9.68, image base 0x400000; file offset = address minus 0x400000.
+
+money test with the reputation bonus: address 0x59d681 to 0x59d6c8; file offset 0x19d681
+size from the balance, seats: address 0x59d9bd to 0x59da41; file offset 0x19d9bd
+size from the balance, terraces: address 0x59d8ab to 0x59d92f; file offset 0x19d8ab
+fewer than 1000 places: message: address 0x59dabf to 0x59daed; file offset 0x19dabf
+Original machine code. At 0x59d681 EBP holds the balance (from 0x59d70e on it holds the stadium capacity), EDI is the club, EBX the stadium, [ESP + 0x13] is set when the board granted a request, [ESP + 0x18] is the balance.
+
+CODE: COPY TO CLIPBOARD
+
+0059d681 81fdd01b5000 CMP EBP,0x501bd0 ; balance > 5,250,000?
+0059d687 7f44 JG 0x0059d6cd
+0059d692 e8b9330600 CALL 0x00600a50 ; club has a human manager?
+0059d69a 85c0 TEST EAX,EAX
+0059d69c 741c JZ 0x0059d6ba
+0059d69e 0fbf8780000000 MOVSX EAX,word ptr [EDI + 0x80] ; club reputation
+0059d6a5 8d0480 LEA EAX,[EAX + EAX*0x4]
+0059d6a8 8d0480 LEA EAX,[EAX + EAX*0x4]
+0059d6ab 8d0c80 LEA ECX,[EAX + EAX*0x4]
+0059d6ae 8d54cd00 LEA EDX,[EBP + ECX*0x8] ; balance + 1000 * reputation <--
+0059d6b2 81fad01b5000 CMP EDX,0x501bd0
+0059d6b8 7f13 JG 0x0059d6cd ; passes the money test
+0059d9bd db442418 FILD dword ptr [ESP + 0x18] ; seats: balance
+0059d9c1 dc0d80789600 FMUL double ptr [0x00967880] ; * 0.1
+0059d9c7 e8747c3a00 CALL 0x00945640 ; __ftol
+0059d9ce b8d34d6210 MOV EAX,0x10624dd3 ; / 125 ...
+0059d9d3 f7e9 IMUL ECX
+0059d9d5 c1fa03 SAR EDX,0x3
+0059da3d 663de803 CMP AX,0x3e8 ; fewer than 1000 places?
+0059da41 7c7c JL 0x0059dabf
+0059dabf 81fd30750000 CMP EBP,0x7530 ; capacity below 30,000?
+0059dac5 7d15 JGE 0x0059dadc
+0059dac7 8b4344 MOV EAX,dword ptr [EBX + 0x44]
+0059daca 05dc050000 ADD EAX,0x5dc ; expansion limit + 1500
+0059dacf 894344 MOV dword ptr [EBX + 0x44],EAX
+0059dad2 8a442413 MOV AL,byte ptr [ESP + 0x13] ; request granted?
+0059dad6 84c0 TEST AL,AL
+0059dad8 7418 JZ 0x0059daf2
+0059dada eb08 JMP 0x0059dae4
+0059dae4 6a02 PUSH 0x2 ; message kind 2: council blocks
+0059daed e8ee1f0000 CALL 0x0059fae0
+
+The terrace path (0x59d8ab to 0x59d92f) is the same with * 0.2 (0x968918) and / 50, and the same 1000 threshold at 0x59d92b.
+
+The same logic in readable form.
+
+CODE: COPY TO CLIPBOARD
+
+// 0x59d681
+let money_ok = balance > 5_250_000
+    || (club.has_human_manager() && balance + 1000 * club.reputation as i32 > 5_250_000);
+if !money_ok { /* request granted: "shelved" message; return */ }
+// ... later, 0x59d9bd (seats) / 0x59d8ab (terraces)
+let places = if seats { balance * 0.1 / 125.0 } else { balance * 0.2 / 50.0 } as i32 / 500 * 500; // capped
+if places < 1000 {
+    if stadium.capacity < 30_000 { stadium.limit += 1500; }
+    if request_granted { send_stadium_news(club, 2); } // "Local council blocks planning permission"
+}
+
+Suggested fix. Either compute the size from the same amount that passed the money test, or, when the places fall below 1000 because of the balance, send the "shelved" message (kind -1, as at 0x59d6c6) instead of the council message. Whether the reputation bonus is intended is a design question.
+Top
+Rudi Assauer
+Reserve Team Player
+Posts: 197
+Joined: Thu Jan 14, 2021 11:55 am
+Has thanked: 152 times
+Been thanked: 105 times
+Contact:
+Contact Rudi Assauer
+Report
+Quote
+Thanks
+
+Post
+ by Rudi Assauer » Fri Nov 27, 2026 9:12 am
+
+CM 01/02 3.9.68: a player who rejects a contract extension is never "willing to negotiate"
+
+Summary. A contract offer record (0x6f bytes, list at [0xae1050] + 0x34) has a state byte at +0x50. State 3 means "rejected, but willing to negotiate", and the game has code for it: the news text "... has rejected [club]'s offer of a new contract. However, he is willing to negotiate the terms." (string 0x9a841c, chosen at 0x4d6387 in 0x4d4fb0), a Negotiate button on that news item, a branch that keeps such an offer in the list (0x4cf354 in 0x4ce4e0), and a branch in the contract screen that takes over the previous terms (0x4d48b7 in 0x4d4830). However, the decision routine 0x4ce4e0 sets the accepted offer to state 2 and every other offer to state 1. No code writes 3 to +0x50.
+
+Effect in the game. The "willing to negotiate" outcome of a contract extension never happens; the text and its Negotiate button never appear. (The Negotiate button after a transfer contract rejection, news 0xfa4 kind 4, does not depend on state 3 and works.)
+
+Where. Unpatched cm0102.exe 3.9.68, image base 0x400000; file offset = address minus 0x400000.
+
+decision: accepted offer gets 2: address 0x4cecfd; file offset 0xcecfd
+decision: every other offer gets 1: address 0x4ced1b; file offset 0xced1b
+unused branch for state 3, decision routine: address 0x4cf354; file offset 0xcf354
+unused branch for state 3, contract screen: address 0x4d48b7; file offset 0xd48b7
+unused text selection for state 3: address 0x4d6387; file offset 0xd6387
+the text: address 0x9a841c; file offset 0x5a841c
+Original machine code. In 0x4ce4e0, EAX is the offer:
+
+CODE: COPY TO CLIPBOARD
+
+004cecef 8b07 MOV EAX,dword ptr [EDI]
+004cecf1 3bc3 CMP EAX,EBX ; the offer the player chose?
+004cecf3 7526 JNZ 0x004ced1b
+004cecf5 8b4c2438 MOV ECX,dword ptr [ESP + 0x38]
+004cecf9 85c9 TEST ECX,ECX
+004cecfb 751e JNZ 0x004ced1b
+004cecfd c6405002 MOV byte ptr [EAX + 0x50],0x2 ; accepted
+004ced1b c6405001 MOV byte ptr [EAX + 0x50],0x1 ; rejected <-- never 3
+
+The code that expects state 3:
+
+CODE: COPY TO CLIPBOARD
+
+004cf354 8b3f MOV EDI,dword ptr [EDI]
+004cf356 807f5003 CMP byte ptr [EDI + 0x50],0x3 ; keep an offer that is open to negotiation
+004cf35a 7429 JZ 0x004cf385
+004d48b7 807d5003 CMP byte ptr [EBP + 0x50],0x3 ; contract screen: take over the old terms
+004d48bb 0f85d0000000 JNZ 0x004d4991
+004d6387 3c03 CMP AL,0x3 ; news text: "willing to negotiate"
+004d6389 7538 JNZ 0x004d63c3
+004d63b1 681c849a00 PUSH 0x9a841c
+
+The same logic in readable form.
+
+CODE: COPY TO CLIPBOARD
+
+// 0x4cecef, for each offer that was decided today
+if offer.club == chosen && !flag {
+    offer.state = 2; // accepted
+} else {
+    offer.state = 1; // rejected; state 3 ("willing to negotiate") is never assigned
+}
+
+Suggested fix. None suggested as a code change: the rule for when a player would be willing to negotiate is not in the code. The feature looks switched off or unfinished; enabling it means adding that rule and setting state 3 at 0x4ced1b when it holds.
+Top
+Rudi Assauer
+Reserve Team Player
+Posts: 197
+Joined: Thu Jan 14, 2021 11:55 am
+Has thanked: 152 times
+Been thanked: 105 times
+Contact:
+Contact Rudi Assauer
+Report
+Quote
+Thanks
+
+Post
+ by Rudi Assauer » Fri Nov 27, 2026 9:13 am
+
+CM 01/02 3.9.68: a rejected transfer contract can produce a news item built from uninitialised values
+
+Summary. 0x8c2180 (transfer_manager.cpp) handles a player rejecting the contract offered in a transfer deal. If the player is the deal's main player ([deal + 0xc]), it sets a news kind byte ([ESP + 0x18] = 2) and the clubs ([ESP + 0x1c], EDI). Otherwise it searches the deal's list of exchange players ([deal + 0x4]). Two paths skip all three assignments: (a) the deal has no exchange-player list: the game shows its internal error "transfer_manager.cpp 3661" (line 0xe4d) and continues; (b) the list exists but the player is not in it: it continues silently. Both reach 0x8c23e2, which loads EDI from the never-written local [ESP + 0x14], and later 0x8c2879 passes the never-written [ESP + 0x18] (kind) and [ESP + 0x1c] (club) together with EDI to the news builder 0x8d8e90 (news 0xfa4). If [deal + 0x1f] is 1, the code at 0x8c23f0 uses EDI as a club pointer instead.
+
+Effect in the game. On these paths the news text variant and the club(s) named depend on leftover stack contents; a garbage club pointer may crash the game.
+
+Where. Unpatched cm0102.exe 3.9.68, image base 0x400000; file offset = address minus 0x400000.
+
+main player: kind and club set: address 0x8c2263 to 0x8c22d3; file offset 0x4c2263
+exchange player: search, kind and club set: address 0x8c22d8 to 0x8c237d; file offset 0x4c22d8
+path (a), no list: error 3661: address 0x8c237f to 0x8c23d8; file offset 0x4c237f
+join point, EDI from an unwritten local: address 0x8c23e2; file offset 0x4c23e2
+news builder call with the unset values: address 0x8c2879 to 0x8c2894; file offset 0x4c2879
+Original machine code.
+
+CODE: COPY TO CLIPBOARD
+
+008c22d8 8b4604 MOV EAX,dword ptr [ESI + 0x4] ; exchange-player list of the deal
+008c22db 3bc7 CMP EAX,EDI
+008c22dd 0f849c000000 JZ 0x008c237f ; (a) no list
+008c22ec e8bfaedcff CALL 0x0068d1b0 ; first entry
+008c22f1 3bc7 CMP EAX,EDI
+008c22f3 0f84e9000000 JZ 0x008c23e2 ; (b) empty: not found
+008c22f9 8b10 MOV EDX,dword ptr [EAX]
+008c22fb 8b0b MOV ECX,dword ptr [EBX]
+008c22fd 3bd1 CMP EDX,ECX ; this player?
+008c22ff 7411 JZ 0x008c2312
+008c2304 e8a7aedcff CALL 0x0068d1b0 ; next entry
+008c2309 3bc7 CMP EAX,EDI
+008c230b 75ec JNZ 0x008c22f9
+008c230d e9d0000000 JMP 0x008c23e2 ; (b) not found
+008c2329 c644241802 MOV byte ptr [ESP + 0x18],0x2 ; found: kind = 2
+008c2379 8944241c MOV dword ptr [ESP + 0x1c],EAX ; found: club
+008c23a8 684d0e0000 PUSH 0xe4d ; (a) line 3661
+008c23d0 e8bb5ed2ff CALL 0x005e8290 ; show the internal error, then go on
+008c23e2 8b7c2414 MOV EDI,dword ptr [ESP + 0x14] ; never written before here <--
+008c23e6 807e1f01 CMP byte ptr [ESI + 0x1f],0x1
+008c23ea 0f8589040000 JNZ 0x008c2879
+008c2879 8b8c246c020000 MOV ECX,dword ptr [ESP + 0x26c]
+008c2880 8b542418 MOV EDX,dword ptr [ESP + 0x18] ; kind: unset on (a) and (b) <--
+008c2884 8b44241c MOV EAX,dword ptr [ESP + 0x1c] ; club: unset on (a) and (b) <--
+008c288d 56 PUSH ESI
+008c288e 52 PUSH EDX
+008c288f 50 PUSH EAX
+008c2890 57 PUSH EDI
+008c2891 53 PUSH EBX
+008c2894 e8f7650100 CALL 0x008d8e90 ; builds news 0xfa4
+
+The same logic in readable form.
+
+CODE: COPY TO CLIPBOARD
+
+// 0x8c2180, player `p` rejected the contract of `deal`
+let (kind, club_a, club_b): (u8, *mut Club, *mut Club); // locals, not initialised
+if p.id == deal.main_player { kind = 2; club_a = ...; club_b = ...; }
+else if let Some(list) = deal.exchange_players {
+    if let Some(e) = list.find(p.id) { kind = 2; club_a = ...; club_b = ...; }
+    // not found: falls through with kind/club_a/club_b unset
+} else {
+    internal_error("transfer_manager.cpp", 3661); // and falls through, also unset
+}
+// ...
+if deal.flag_1f != 1 { news_contract_rejected(p, club_b, club_a, kind, deal, 0, arg, 0); } // news 0xfa4
+
+Suggested fix. On both failure paths, leave the routine (as the error path at 0x8c21ab does with its jump to 0x8c28a1) instead of continuing to the news item, or give the kind and the two club values defined defaults.
+Top
+Rudi Assauer
+Reserve Team Player
+Posts: 197
+Joined: Thu Jan 14, 2021 11:55 am
+Has thanked: 152 times
+Been thanked: 105 times
+Contact:
+Contact Rudi Assauer
+Report
+Quote
+Thanks
+
+Post
+ by Rudi Assauer » Fri Nov 27, 2026 9:15 am
+
+CM 01/02 3.9.68: background players are processed on three days a year instead of also weekly
+
+Summary. The daily player update 0x5ce2d0 decides per person whether to process him today. He is processed if today is one of his three fixed days (id % 365, +120, +240), or his club plays in a loaded competition, or his current reputation is at least 4750. Otherwise the code tests day + (id % 7) == 0, apparently meant as (day + id) % 7 == 0, and skips the person for the day when it fails. As written, it only holds on 1 January (day 0) for ids divisible by 7. The correct form (day + id) % N is used ten times elsewhere in the same routine.
+
+Effect in the game. Players with a reputation below 4750 at clubs outside the loaded leagues, without a club or without a contract are processed only on their three fixed days per year (morale, grievances, transfer requests, media stories, retirement), not also once a week.
+
+Where. Unpatched cm0102.exe 3.9.68, image base 0x400000; file offset = address minus 0x400000.
+
+the three fixed days: address 0x5ce412 to 0x5ce44c; file offset 0x1ce412
+loaded competition / reputation tests: address 0x5ce44e to 0x5ce481; file offset 0x1ce44e
+the faulty weekly test: address 0x5ce483 to 0x5ce496; file offset 0x1ce483
+Original machine code. EDI and [ESP + 0x30] hold the person id ([EBP], loaded at 0x5ce347), the word at 0xae2c90 is the day of the year.
+
+CODE: COPY TO CLIPBOARD
+
+005ce43a a1902cae00 MOV EAX,[0x00ae2c90]
+005ce43f 663bc1 CMP AX,CX ; fixed day 1
+005ce442 746e JZ 0x005ce4b2
+005ce444 663bc3 CMP AX,BX ; fixed day 2
+005ce447 7469 JZ 0x005ce4b2
+005ce449 663bc2 CMP AX,DX ; fixed day 3
+005ce44c 7464 JZ 0x005ce4b2
+005ce46d 833c9100 CMP dword ptr [ECX + EDX*0x4],0x0 ; club's competition loaded?
+005ce471 753f JNZ 0x005ce4b2
+005ce473 8b442440 MOV EAX,dword ptr [ESP + 0x40]
+005ce477 8b7c2430 MOV EDI,dword ptr [ESP + 0x30] ; person id
+005ce47b 6681780b8e12 CMP word ptr [EAX + 0xb],0x128e ; reputation >= 4750?
+005ce481 7d33 JGE 0x005ce4b6
+005ce483 8bc7 MOV EAX,EDI
+005ce485 b907000000 MOV ECX,0x7
+005ce48a 99 CDQ
+005ce48b f7f9 IDIV ECX ; EDX = id % 7
+005ce48d 0fbf05902cae00 MOVSX EAX,word ptr [0x00ae2c90]
+005ce494 03d0 ADD EDX,EAX ; + day <-- should be added before the division
+005ce496 0f85c8730000 JNZ 0x005d5864 ; skip this person today
+005ce49c eb18 JMP 0x005ce4b6 ; process
+
+The same logic in readable form.
+
+CODE: COPY TO CLIPBOARD
+
+// 0x5ce412 .. 0x5ce49c, per person, once per day
+let fixed = [id % 365, (id % 365 + 120) % 365, (id % 365 + 240) % 365];
+let process = fixed.contains(&day)
+    || club.competition_is_loaded()
+    || player.current_rep >= 4750
+    || day + (id % 7) == 0; // intended: (day + id) % 7 == 0
+if !process { continue; }
+
+Suggested fix. Add the day to the person id before dividing by 7 and test the remainder for zero, as the other day-spread tests in this routine do.
+
+Byte patch (not tested in the game). The 19 bytes from 0x5ce483 become MOVSX EAX,word ptr [0x00ae2c90], ADD EAX,EDI, MOV ECX,0x7, CDQ, IDIV ECX, TEST EDX,EDX; the JNZ at 0x5ce496 stays. ECX is 7 afterwards as before; EAX and EDX are not read on either path before being written (EDX is 0 on the fall-through as before).
+
+file offset 0x1ce483 (address 0x5ce483): 8b c7 b9 07 00 00 00 99 f7 f9 0f bf 05 90 2c ae 00 03 d0 -> 0f bf 05 90 2c ae 00 03 c7 b9 07 00 00 00 99 f7 f9 85 d2
+Top
+Rudi Assauer
+Reserve Team Player
+Posts: 197
+Joined: Thu Jan 14, 2021 11:55 am
+Has thanked: 152 times
+Been thanked: 105 times
+Contact:
+Contact Rudi Assauer
+Report
+Quote
+Thanks
+
+Post
+ by Rudi Assauer » Fri Nov 27, 2026 9:17 am
+
+CM 01/02 3.9.68: the assistant manager's negative training reports can never appear
+
+Summary. In the daily player update 0x5ce2d0, a player at a club with a human manager can get a training report from the assistant manager (news 0x138d, built by 0x588cd0 called with last argument 0). The code is meant to give each player a chance once every 14 days, but tests (day % 14) + person_id == 0 instead of (day + person_id) % 14 == 0. The sum is 0 only for person id 0, who has no player record in the shipped database.
+
+Effect in the game. The six negative reports never appear: "... is concerned about <player>'s current form in training", "... lax attitude towards training ...", "... is getting complacent ...", "... isn't handling the pressures of first team football ...", "... isn't capable of performing to his best ability while he is unhappy", "... is hard to motivate during training ...". The positive reports come from another call (0x5d4ac4, last argument 1) and do appear.
+
+Where. Unpatched cm0102.exe 3.9.68, image base 0x400000; file offset = address minus 0x400000.
+
+the faulty test, in 0x5ce2d0: address 0x5cf23c to 0x5cf24e; file offset 0x1cf23c
+the report call (negative reports): address 0x5cf389; file offset 0x1cf389
+choice of the negative text, in 0x588cd0: address 0x588e09 to 0x588eb6; file offset 0x188e09
+Original machine code. EBP is the person record ([EBP] = person id), the word at 0xae2c90 the day of the year.
+
+CODE: COPY TO CLIPBOARD
+
+005cf233 3b7d39 CMP EDI,dword ptr [EBP + 0x39] ; player belongs to this (human) club
+005cf236 0f8555010000 JNZ 0x005cf391
+005cf23c 0fbf05902cae00 MOVSX EAX,word ptr [0x00ae2c90] ; day of the year
+005cf243 99 CDQ
+005cf244 b90e000000 MOV ECX,0xe
+005cf249 f7f9 IDIV ECX ; EDX = day % 14
+005cf24b 035500 ADD EDX,dword ptr [EBP] ; + person id <-- should be added before the division
+005cf24e 0f853d010000 JNZ 0x005cf391 ; only zero for person 0
+005cf37e 8b87d3000000 MOV EAX,dword ptr [EDI + 0xd3] ; the club's assistant manager
+005cf384 6a00 PUSH 0x0 ; 0 = negative report
+005cf386 57 PUSH EDI
+005cf387 50 PUSH EAX
+005cf388 55 PUSH EBP
+005cf389 e84299fbff CALL 0x00588cd0 ; training report
+
+The same logic in readable form.
+
+CODE: COPY TO CLIPBOARD
+
+// 0x5cf233
+if person.club == club /* human club, ... */ {
+    if (day % 14) as i32 + person.id == 0 { // intended: (day + person.id) % 14 == 0
+        // further checks: not AWOL, form, reputation > 2750, assistant present, training schedule, ...
+        training_report(person, club.assistant, club, 0); // negative variants, news 0x138d
+    }
+}
+
+Suggested fix. Add the person id to the day before dividing by 14 and test the remainder for zero, as the other day-spread tests in 0x5ce2d0 do. 0x588cd0 then also needs a guard: with last argument 0 and no contract it reads [0 + 0x45] at 0x588ea5.
+
+Byte patch (not tested in the game). The 18 bytes from 0x5cf23c become MOVSX EAX,word ptr [0x00ae2c90], ADD EAX,dword ptr [EBP], CDQ, PUSH 0xe, POP ECX, IDIV ECX, TEST EDX,EDX; the JNZ at 0x5cf24e stays. ECX is 14 afterwards as before; EAX and EDX are not read on either path before being written.
+
+file offset 0x1cf23c (address 0x5cf23c): 0f bf 05 90 2c ae 00 99 b9 0e 00 00 00 f7 f9 03 55 00 -> 0f bf 05 90 2c ae 00 03 45 00 99 6a 0e 59 f7 f9 85 d2
+Top
+Rudi Assauer
+Reserve Team Player
+Posts: 197
+Joined: Thu Jan 14, 2021 11:55 am
+Has thanked: 152 times
+Been thanked: 105 times
+Contact:
+Contact Rudi Assauer
+Report
+Quote
+Thanks
+
+Post
+ by Rudi Assauer » Fri Nov 27, 2026 9:21 am
+
+CM 01/02 3.9.68: the grievance "upset that his manager has signed a rival" fades much more slowly than intended
+
+Summary. Contract flag 0x80000000 is the grievance "Is upset that his manager has signed a rival <position>" (set by 0x758200 after a signing). In the daily player update 0x5ce2d0 it can be cleared in two ways: (a) random(pressure) != 0 && random(15) == 0; (b) for a player who plays (contract + 0x3f > 2, contract + 0x3d > 0) once every 10 days, followed by random(pressure) != 0. The 10-day test in (b) is written (day % 10) + person_id == 0 instead of (day + person_id) % 10 == 0, which is only true for person id 0 (not a player in the shipped database). Route (b) therefore never runs.
+
+Effect in the game. The grievance lasts about three times as long as intended (with pressure 15, on average about 16 processed days instead of about 5). It still clears through route (a) or a later signing.
+
+Where. Unpatched cm0102.exe 3.9.68, image base 0x400000; file offset = address minus 0x400000.
+
+route (a), in 0x5ce2d0: address 0x5cf862 to 0x5cf888; file offset 0x1cf862
+route (b), the faulty test: address 0x5cf88a to 0x5cf8a2; file offset 0x1cf88a
+clearing the flag: address 0x5cf8bc to 0x5cf8c3; file offset 0x1cf8bc
+Original machine code. ESI is the contract, EBP the person record ([EBP] = person id, [EBP + 0x5a] pressure), the word at 0xae2c90 the day of the year.
+
+CODE: COPY TO CLIPBOARD
+
+005cf862 f7464500000080 TEST dword ptr [ESI + 0x45],0x80000000 ; grievance set?
+005cf869 745d JZ 0x005cf8c8
+005cf86b 0fbe555a MOVSX EDX,byte ptr [EBP + 0x5a]
+005cf86f 52 PUSH EDX
+005cf870 e84bd73300 CALL 0x0090cfc0 ; random(pressure)
+005cf878 85c0 TEST EAX,EAX
+005cf87a 740e JZ 0x005cf88a
+005cf87c 6a0f PUSH 0xf
+005cf87e e83dd73300 CALL 0x0090cfc0 ; random(15)
+005cf886 85c0 TEST EAX,EAX
+005cf888 7432 JZ 0x005cf8bc ; route (a): clear
+005cf88a 807e3f02 CMP byte ptr [ESI + 0x3f],0x2
+005cf88e 7e38 JLE 0x005cf8c8
+005cf890 0fbf05902cae00 MOVSX EAX,word ptr [0x00ae2c90] ; day of the year
+005cf897 99 CDQ
+005cf898 b90a000000 MOV ECX,0xa
+005cf89d f7f9 IDIV ECX ; EDX = day % 10
+005cf89f 035500 ADD EDX,dword ptr [EBP] ; + person id <-- should be added before the division
+005cf8a2 7524 JNZ 0x005cf8c8 ; only zero for person 0
+005cf8a4 8a463d MOV AL,byte ptr [ESI + 0x3d]
+005cf8a7 84c0 TEST AL,AL
+005cf8a9 7e1d JLE 0x005cf8c8
+005cf8b0 e80bd73300 CALL 0x0090cfc0 ; random(pressure)
+005cf8b8 85c0 TEST EAX,EAX
+005cf8ba 740c JZ 0x005cf8c8
+005cf8bc 6800000080 PUSH 0x80000000
+005cf8c1 8bce MOV ECX,ESI
+005cf8c3 e8187c2900 CALL 0x008674e0 ; clear the flag
+
+The same logic in readable form.
+
+CODE: COPY TO CLIPBOARD
+
+// 0x5cf862
+if contract.flags & 0x8000_0000 != 0 {
+    let clear = (random(person.pressure) != 0 && random(15) == 0) // route (a)
+        || (contract.b3f > 2
+            && (day % 10) as i32 + person.id == 0 // intended: (day + id) % 10 == 0
+            && contract.b3d > 0
+            && random(person.pressure) != 0); // route (b)
+    if clear { contract.clear_flag(0x8000_0000); }
+}
+
+Suggested fix. Add the person id to the day before dividing by 10 and test the remainder for zero, as the other day-spread tests in 0x5ce2d0 do.
+
+Byte patch (not tested in the game). The 18 bytes from 0x5cf890 become MOVSX EAX,word ptr [0x00ae2c90], ADD EAX,dword ptr [EBP], CDQ, PUSH 0xa, POP ECX, IDIV ECX, TEST EDX,EDX; the JNZ at 0x5cf8a2 stays. ECX is 10 afterwards as before; EAX and EDX are not read on either path before being written.
+
+file offset 0x1cf890 (address 0x5cf890): 0f bf 05 90 2c ae 00 99 b9 0a 00 00 00 f7 f9 03 55 00 -> 0f bf 05 90 2c ae 00 03 45 00 99 6a 0a 59 f7 f9 85 d2
+Top
+Rudi Assauer
+Reserve Team Player
+Posts: 197
+Joined: Thu Jan 14, 2021 11:55 am
+Has thanked: 152 times
+Been thanked: 105 times
+Contact:
+Contact Rudi Assauer
+Report
+Quote
+Thanks
+
+Post
+ by Rudi Assauer » Fri Nov 27, 2026 9:22 am
+
+CM 01/02 3.9.68: the grievance "Feels he deserves to be paid more" almost never arises
+
+Summary. In the daily player update 0x5ce2d0, contract flag 0x1000000 ("Feels he deserves to be paid more") can be set for a player with loyalty below 15, ambition above 15, a position byte of 20 at player record +0x14 or +0x15, current ability above ambition + 105 and world reputation above 5250, after a weekly test and a random draw. The weekly test is written id % 7 + day == 0 instead of (day + id) % 7 == 0; it only holds on 1 January (day 0) for person ids divisible by 7. No other place in the code sets this flag.
+
+Effect in the game. The grievance, its player-screen remark and its consequences almost never occur.
+
+Where. Unpatched cm0102.exe 3.9.68, image base 0x400000; file offset = address minus 0x400000.
+
+conditions, in 0x5ce2d0: address 0x5cfb93 to 0x5cfbe6; file offset 0x1cfb93
+the faulty weekly test: address 0x5cfbe8 to 0x5cfbfc; file offset 0x1cfbe8
+random draw and setting the flag: address 0x5cfbfe to 0x5cfc42; file offset 0x1cfbfe
+Original machine code. EBP is the person record ([EBP] = id, +0x57 ambition, +0x59 loyalty, +0x5b professionalism), EDI the player record, the word at 0xae2c90 the day of the year.
+
+CODE: COPY TO CLIPBOARD
+
+005cfb93 807d590f CMP byte ptr [EBP + 0x59],0xf ; loyalty < 15
+005cfb97 0f8da5000000 JGE 0x005cfc42
+005cfb9d 807d570f CMP byte ptr [EBP + 0x57],0xf ; ambition > 15
+005cfba1 0f8e9b000000 JLE 0x005cfc42
+005cfbd1 0fbe4557 MOVSX EAX,byte ptr [EBP + 0x57]
+005cfbd5 0fbf4f05 MOVSX ECX,word ptr [EDI + 0x5]
+005cfbd9 83c069 ADD EAX,0x69
+005cfbdc 3bc8 CMP ECX,EAX ; ability > ambition + 105
+005cfbde 7e62 JLE 0x005cfc42
+005cfbe0 66817f0d8214 CMP word ptr [EDI + 0xd],0x1482 ; world reputation > 5250
+005cfbe6 7e5a JLE 0x005cfc42
+005cfbe8 8b4500 MOV EAX,dword ptr [EBP] ; person id
+005cfbeb b907000000 MOV ECX,0x7
+005cfbf0 99 CDQ
+005cfbf1 f7f9 IDIV ECX ; EDX = id % 7
+005cfbf3 0fbf05902cae00 MOVSX EAX,word ptr [0x00ae2c90]
+005cfbfa 03d0 ADD EDX,EAX ; + day <-- should be added before the division
+005cfbfc 7544 JNZ 0x005cfc42 ; only zero on 1 January
+005cfbfe 0fbe4d5b MOVSX ECX,byte ptr [EBP + 0x5b]
+005cfc02 0fbe5559 MOVSX EDX,byte ptr [EBP + 0x59]
+005cfc06 8d44110a LEA EAX,[ECX + EDX*0x1 + 0xa]
+005cfc0a 50 PUSH EAX
+005cfc0b e8b0d33300 CALL 0x0090cfc0 ; random(professionalism + loyalty + 10)
+005cfc13 85c0 TEST EAX,EAX
+005cfc15 752b JNZ 0x005cfc42
+
+After this the wage is compared with a club measure and the flag is set with 0x867700(contract, 0x1000000).
+
+The same logic in readable form.
+
+CODE: COPY TO CLIPBOARD
+
+// 0x5cfb93
+if person.loyalty < 15 && person.ambition > 15 && (player.pos15 == 20 || player.pos14 == 20)
+    && contract.flags & 1 == 0 && !contract_check_544520(person, club)
+    && player.current_ability > person.ambition as i16 + 105 && player.world_rep > 5250
+    && id % 7 + day as i32 == 0 // intended: (day + id) % 7 == 0
+    && random(person.professionalism + person.loyalty + 10) == 0
+    && contract.wage < club_wage_measure() {
+    contract.add_grievance(0x0100_0000); // "Feels he deserves to be paid more"
+}
+
+Suggested fix. Add the day to the person id before dividing by 7 and test the remainder for zero, as the other day-spread tests in 0x5ce2d0 do.
+
+Byte patch (not tested in the game). The 20 bytes from 0x5cfbe8 become MOVSX EAX,word ptr [0x00ae2c90], ADD EAX,dword ptr [EBP], MOV ECX,0x7, CDQ, IDIV ECX, TEST EDX,EDX; the JNZ at 0x5cfbfc stays. EAX, ECX and EDX are written again before they are read on both paths.
+
+file offset 0x1cfbe8 (address 0x5cfbe8): 8b 45 00 b9 07 00 00 00 99 f7 f9 0f bf 05 90 2c ae 00 03 d0 -> 0f bf 05 90 2c ae 00 03 45 00 b9 07 00 00 00 99 f7 f9 85 d2
+Top
+Rudi Assauer
+Reserve Team Player
+Posts: 197
+Joined: Thu Jan 14, 2021 11:55 am
+Has thanked: 152 times
+Been thanked: 105 times
+Contact:
+Contact Rudi Assauer
+Report
+Quote
+Thanks
+
+Post
+ by Rudi Assauer » Fri Nov 27, 2026 9:24 am
+
+CM 01/02 3.9.68: a transfer request never fades by itself
+
+Summary. Contract flag 0x10000 is "Wants to be transfer listed" / "Wants to leave the club immediately". In the daily player update 0x5ce2d0, while the flag is set, the player's happiness (contract + 0x44) drops by 5 per processed day, clamped to -100. Then the flag is cleared if 0x544520(person, 0) is true; otherwise the code tests (flags & 1) == 0x10000 and, if so, clears the flag when random(temperament) == 0. flags & 1 is 0 or 1, so the test is never true and the random fade never happens.
+
+Effect in the game. The request stays until 0x544520 becomes true (contract byte +0x4e, bit 1 or 8), a new manager arrives or the player leaves; meanwhile his happiness falls to -100.
+
+Where. Unpatched cm0102.exe 3.9.68, image base 0x400000; file offset = address minus 0x400000.
+
+happiness -5 while the flag is set, in 0x5ce2d0: address 0x5d2e33 to 0x5d2e5d; file offset 0x1d2e33
+the test that is never true: address 0x5d2e6f to 0x5d2e7a; file offset 0x1d2e6f
+random fade and clearing the flag: address 0x5d2e7c to 0x5d2e94; file offset 0x1d2e7c
+Original machine code. ESI is the contract, EBP the person record ([EBP + 0x5d] temperament).
+
+CODE: COPY TO CLIPBOARD
+
+005d2e33 f7464500000100 TEST dword ptr [ESI + 0x45],0x10000 ; wants to be transfer listed
+005d2e3a 745d JZ 0x005d2e99
+005d2e3c 8a4644 MOV AL,byte ptr [ESI + 0x44] ; happiness
+005d2e5b 2c05 SUB AL,0x5 ; -5 (clamped to -100 above)
+005d2e5d 884644 MOV byte ptr [ESI + 0x44],AL
+005d2e60 6a00 PUSH 0x0
+005d2e62 55 PUSH EBP
+005d2e63 e8b816f7ff CALL 0x00544520
+005d2e6b 85c0 TEST EAX,EAX
+005d2e6d 751e JNZ 0x005d2e8d ; clear
+005d2e6f 8b4645 MOV EAX,dword ptr [ESI + 0x45]
+005d2e72 83e001 AND EAX,0x1 ; 0 or 1
+005d2e75 3d00000100 CMP EAX,0x10000 ; never equal <--
+005d2e7a 751d JNZ 0x005d2e99
+005d2e7c 0fbe4d5d MOVSX ECX,byte ptr [EBP + 0x5d]
+005d2e80 51 PUSH ECX
+005d2e81 e83aa13300 CALL 0x0090cfc0 ; random(temperament)
+005d2e89 85c0 TEST EAX,EAX
+005d2e8b 750c JNZ 0x005d2e99
+005d2e8d 6800000100 PUSH 0x10000
+005d2e92 8bce MOV ECX,ESI
+005d2e94 e847462900 CALL 0x008674e0 ; clear the flag
+
+The same logic in readable form.
+
+CODE: COPY TO CLIPBOARD
+
+// 0x5d2e33
+if contract.flags & 0x10000 != 0 {
+    contract.happiness = (contract.happiness as i32 - 5).clamp(-100, 100) as i8;
+    if check_544520(person, 0)
+        || (contract.flags & 1 == 0x10000 && random(person.temperament) == 0) // never true
+    {
+        contract.clear_flag(0x10000);
+    }
+}
+
+Suggested fix. Correct the mask so the random fade can happen: most likely (flags & 0x10001) == 0x10000 (fade only when flag 1 is not set) or no flag condition at all. Which of the two was meant cannot be read from the code.
+Top
+Rudi Assauer
+Reserve Team Player
+Posts: 197
+Joined: Thu Jan 14, 2021 11:55 am
+Has thanked: 152 times
+Been thanked: 105 times
+Contact:
+Contact Rudi Assauer
+Report
+Quote
+Thanks
+
+Post
+ by Rudi Assauer » Fri Nov 27, 2026 9:26 am
+
+CM 01/02 3.9.68: the training report reads address 0x45 when the player has no contract (latent, unreachable)
+
+Summary. 0x588cd0 builds an assistant's training report. With its last argument 0 (negative reports) it looks up the player's contract with 0x4cf5a0; when that returns 0 it jumps to 0x588ea5, which reads [EDI + 0x45] with EDI = 0. The only caller with argument 0 (0x5cf389 in 0x5ce2d0) requires a contract at the player's own club, and that call is itself never reached in the shipped game because of the faulty 14-day test at 0x5cf23c.
+
+Effect in the game. None as shipped. It would be an access violation if the path were reached.
+
+Where. Unpatched cm0102.exe 3.9.68, image base 0x400000; file offset = address minus 0x400000.
+
+contract lookup and jump on 0: address 0x588e09 to 0x588e19; file offset 0x188e09
+read through the null contract: address 0x588ea5; file offset 0x188ea5
+Original machine code.
+
+CODE: COPY TO CLIPBOARD
+
+00588e09 8b0d5010ae00 MOV ECX,dword ptr [0x00ae1050]
+00588e0f 56 PUSH ESI
+00588e10 e88b67f4ff CALL 0x004cf5a0 ; contract of the player
+00588e15 8bf8 MOV EDI,EAX
+00588e17 85ff TEST EDI,EDI
+00588e19 0f8486000000 JZ 0x00588ea5 ; no contract: jump to the read below
+00588ea5 8b4745 MOV EAX,dword ptr [EDI + 0x45] ; EDI = 0: reads address 0x45 <--
+00588ea8 2521030300 AND EAX,0x30321
+00588ead f7d8 NEG EAX
+00588eaf 1bc0 SBB EAX,EAX
+00588eb1 24fe AND AL,0xfe
+00588eb3 83c005 ADD EAX,0x5 ; grievances ? 3 : 5 (text variant)
+
+The same logic in readable form.
+
+CODE: COPY TO CLIPBOARD
+
+// 0x588e09, negative report
+let contract = contracts.of_player(player); // may be null
+let variant = if contract.is_null() {
+    if (*contract).flags & 0x30321 != 0 { 3 } else { 5 } // null dereference
+} else {
+    choose_by_squad_status(player, contract) // variants 0..8
+};
+
+Suggested fix. On the no-contract path, choose a fixed text variant (for example 5) instead of reading the contract flags. Only relevant if the caller at 0x5cf389 is made reachable.
+Top
+Rudi Assauer
+Reserve Team Player
+Posts: 197
+Joined: Thu Jan 14, 2021 11:55 am
+Has thanked: 152 times
+Been thanked: 105 times
+Contact:
+Contact Rudi Assauer
+Report
+Quote
+Thanks
+
+Post
+ by Rudi Assauer » Fri Nov 27, 2026 9:27 am
+
+CM 01/02 3.9.68: the shuffles for cup draws and the league fixture order are slightly biased
+
+Summary. Three routines shuffle a list of clubs:
+
+The open cup draw 0x51e220 swaps each position i with a position random(n) taken from the whole list (the naive shuffle, which does not produce all orders equally often).
+The league fixture order 0x686a70 and the League Cup fixture tree 0x518790 swap two random positions, n times. With n random transpositions about (1 - 1/n)^(2n) ≈ e^-2 ≈ 13.5% of the positions are never touched.
+Effect in the game. Negligible: draws from long careers are statistically indistinguishable from fair draws. In the fixed League Cup tree, neighbouring ties may stay paired slightly more often.
+
+Where. Unpatched cm0102.exe 3.9.68, image base 0x400000; file offset = address minus 0x400000.
+
+open cup draw, swap loop: address 0x51e486 to 0x51e506; file offset 0x11e486
+league fixture order, swap loop (CRT rand): address 0x686b16 to 0x686bfa; file offset 0x286b16
+League Cup fixture tree, swap loop: address 0x518d54 to 0x518da1; file offset 0x118d54
+Original machine code. Open cup draw (EDI walks the 7-byte entries, BX = n):
+
+CODE: COPY TO CLIPBOARD
+
+0051e491 0fbfc3 MOVSX EAX,BX
+0051e494 50 PUSH EAX
+0051e495 e826eb3e00 CALL 0x0090cfc0 ; j = random(n), from the whole list <--
+0051e49a 0fbfc0 MOVSX EAX,AX
+0051e4c8 8b0a MOV ECX,dword ptr [EDX] ; swap entry i and entry j
+0051e4ca 8908 MOV dword ptr [EAX],ECX
+0051e4e4 83c007 ADD EAX,0x7 ; next i
+0051e4fe 48 DEC EAX
+0051e502 89442414 MOV dword ptr [ESP + 0x14],EAX
+0051e506 7589 JNZ 0x0051e491
+
+League fixture order (n = word [EBP + 0x3e]):
+
+CODE: COPY TO CLIPBOARD
+
+00686b4f e8b0fe2b00 CALL 0x00946a04 ; _rand
+00686b54 0fbf4d3e MOVSX ECX,word ptr [EBP + 0x3e]
+00686b58 f7e9 IMUL ECX ; a = rand * n / 0x8000
+00686b6a e895fe2b00 CALL 0x00946a04 ; _rand
+00686b6f 0fbf553e MOVSX EDX,word ptr [EBP + 0x3e]
+00686b73 f7ea IMUL EDX ; b = rand * n / 0x8000
+00686ba5 f3a5 MOVSD.REP ES:EDI,ESI ; swap entries a and b (0x3b bytes)
+00686be4 0fbf553e MOVSX EDX,word ptr [EBP + 0x3e]
+00686be8 40 INC EAX
+00686be9 3bc2 CMP EAX,EDX
+00686bef 0f8c5affffff JL 0x00686b4f ; n transpositions <--
+
+League Cup fixture tree:
+
+CODE: COPY TO CLIPBOARD
+
+00518d55 e866423f00 CALL 0x0090cfc0 ; a = random(n)
+00518d6a e851423f00 CALL 0x0090cfc0 ; b = random(n)
+00518d81 881419 MOV byte ptr [ECX + EBX*0x1],DL ; swap bytes a and b
+00518d88 880c18 MOV byte ptr [EAX + EBX*0x1],CL
+00518d9a 41 INC ECX
+00518d9b 3bc8 CMP ECX,EAX
+00518da1 7cb1 JL 0x00518d54 ; n transpositions <--
+
+The same logic in readable form.
+
+CODE: COPY TO CLIPBOARD
+
+// 0x51e220: naive shuffle
+for i in 0..n { let j = random(n); list.swap(i, j); }
+// 0x686a70 (C runtime rand, seeded with season year + game seed) and 0x518790 (game generator)
+for _ in 0..n { let a = pick(n); let b = pick(n); list.swap(a, b); }
+
+Suggested fix. Use a Fisher-Yates shuffle (for i from n-1 down to 1, swap i with random(i + 1)) in all three places. The draws then change, so match results from the same save differ afterwards.
+Top
+Rudi Assauer
+Reserve Team Player
+Posts: 197
+Joined: Thu Jan 14, 2021 11:55 am
+Has thanked: 152 times
+Been thanked: 105 times
+Contact:
+Contact Rudi Assauer
+Report
+Quote
+Thanks
+
+Post
+ by Rudi Assauer » Fri Nov 27, 2026 9:29 am
+
+CM 01/02 3.9.68: the away section is sized with the visiting club's average attendance
+
+Summary. In the attendance routine 0x85cba0 the away allocation is A = capacity − average × D, clamped to between 5% and 15% of capacity, after which home fans are limited to capacity − A and away fans to A. D ([ESP + 0x30]) is the home side's drawing factor, the same one used for the raw home crowd at 0x85d2ec with the home club's average ([[fixture + 0x1c] + 0x73]). In the away allocation the average is read from [fixture + 0x20], the away club. The home club's average was probably meant.
+
+Effect in the game. Against small visitors 15% of the stadium stays reserved and mostly empty; against big visitors 5%. Big clubs with full demand fill about 99.8% against big visitors, 97.4% on average, sometimes 87% against small ones.
+
+Where. Unpatched cm0102.exe 3.9.68, image base 0x400000; file offset = address minus 0x400000.
+
+raw home crowd with the home club's average: address 0x85d2ec to 0x85d2f2; file offset 0x45d2ec
+away allocation with the away club's average: address 0x85d786 to 0x85d79c; file offset 0x45d786
+clamp to 5% .. 15% of capacity: address 0x85d7a0 to 0x85d7f8; file offset 0x45d7a0
+Original machine code. EDX is the fixture, EDI the stadium capacity.
+
+CODE: COPY TO CLIPBOARD
+
+0085d2ec 8b431c MOV EAX,dword ptr [EBX + 0x1c] ; raw home crowd: home club
+0085d2ef db4073 FILD dword ptr [EAX + 0x73] ; its average attendance
+0085d2f2 dc4c2430 FMUL double ptr [ESP + 0x30] ; * D (home drawing factor)
+0085d786 8b4a20 MOV ECX,dword ptr [EDX + 0x20] ; away allocation: the AWAY club <--
+0085d789 897c2428 MOV dword ptr [ESP + 0x28],EDI
+0085d78d db442428 FILD dword ptr [ESP + 0x28] ; capacity
+0085d791 dd5c2420 FSTP double ptr [ESP + 0x20]
+0085d795 db4173 FILD dword ptr [ECX + 0x73] ; away club's average attendance
+0085d798 dc4c2430 FMUL double ptr [ESP + 0x30] ; * D of the home side
+0085d79c dc6c2420 FSUBR double ptr [ESP + 0x20] ; A = capacity - average * D
+0085d7a0 dd442420 FLD double ptr [ESP + 0x20]
+0085d7a4 dc0d208f9600 FMUL double ptr [0x00968f20] ; capacity * 0.15 (upper bound)
+0085d7c1 dd442420 FLD double ptr [ESP + 0x20]
+0085d7c5 dc0d88789600 FMUL double ptr [0x00967888] ; capacity * 0.05 (lower bound)
+
+The same logic in readable form.
+
+CODE: COPY TO CLIPBOARD
+
+// 0x85d786, own stadium, not neutral
+let away_alloc = (capacity as f64 - fixture.away.avg_attendance as f64 * d_home) // intended: fixture.home
+    .clamp(capacity as f64 * 0.05, capacity as f64 * 0.15) as i32;
+home_fans = home_fans.min(capacity - away_alloc);
+away_fans = away_fans.min(away_alloc);
+
+Suggested fix. Read the average from the home club, [fixture + 0x1c], instead of [fixture + 0x20] at 0x85d786. Because the intent is inferred and not certain, check the resulting attendances before adopting it.
+Top
+Rudi Assauer
+Reserve Team Player
+Posts: 197
+Joined: Thu Jan 14, 2021 11:55 am
+Has thanked: 152 times
+Been thanked: 105 times
+Contact:
+Contact Rudi Assauer
+Report
+Quote
+Thanks
+
+Post
+ by Rudi Assauer » Fri Nov 27, 2026 9:30 am
+
+CM 01/02 3.9.68: the per-spectator extra in gate receipts is always exactly 1.75
+
+Summary. The net gate receipts routine 0x59a5d0 adds an extra amount per spectator of 1 / (random(10) + 2) + 1.75. The division is an integer division (IDIV), so 1 / (2..11) is always 0 and the extra is always 1.75 instead of a value between about 1.83 and 2.25. The random number is still drawn.
+
+Effect in the game. Slightly lower gate receipts than intended (up to 0.50 per spectator).
+
+Where. Unpatched cm0102.exe 3.9.68, image base 0x400000; file offset = address minus 0x400000.
+
+attendance and the integer division: address 0x59a80d to 0x59a843; file offset 0x19a80d
+Original machine code. ECX points to the fixture; [ECX + 0x34] is the attendance.
+
+CODE: COPY TO CLIPBOARD
+
+0059a806 8b4134 MOV EAX,dword ptr [ECX + 0x34] ; attendance
+0059a810 8be8 MOV EBP,EAX
+0059a812 6a0a PUSH 0xa
+0059a814 896c2414 MOV dword ptr [ESP + 0x14],EBP
+0059a81c e89f273700 CALL 0x0090cfc0 ; random(10)
+0059a821 8bc8 MOV ECX,EAX
+0059a823 b801000000 MOV EAX,0x1
+0059a828 99 CDQ
+0059a829 83c102 ADD ECX,0x2
+0059a82c 83c404 ADD ESP,0x4
+0059a82f f7f9 IDIV ECX ; 1 / (random(10) + 2) in integers: 0 <--
+0059a831 89442414 MOV dword ptr [ESP + 0x14],EAX
+0059a835 db442414 FILD dword ptr [ESP + 0x14]
+0059a839 dc05988f9600 FADD double ptr [0x00968f98] ; + 1.75
+0059a83f da4c2410 FIMUL dword ptr [ESP + 0x10] ; * attendance
+0059a843 e8f8ad3a00 CALL 0x00945640 ; __ftol
+
+The same logic in readable form.
+
+CODE: COPY TO CLIPBOARD
+
+// 0x59a80d
+let extra = ((1 / (random(10) + 2)) as f64 + 1.75) * attendance as f64; // integer 1/x is always 0
+let extra = extra as i32;
+
+Suggested fix. Do the division in floating point (1.0 / (random(10) + 2)), for example by loading the random value with FILD and dividing 1.0 by it, before adding 1.75.
+Top
+Rudi Assauer
+Reserve Team Player
+Posts: 197
+Joined: Thu Jan 14, 2021 11:55 am
+Has thanked: 152 times
+Been thanked: 105 times
+Contact:
+Contact Rudi Assauer
+Report
+Quote
+Thanks
+
+Post
+ by Rudi Assauer » Fri Nov 27, 2026 9:31 am
+
+CM 01/02 3.9.68: floodlight failure never postpones a match and only abandons one on a bad pitch
+
+Summary. The weather decision 0x923630 returns a code: bit 0 means postponed before the match, bit 1 abandoned during it. For evening matches (fixture byte +0x3f == 2) it can return floodlight failure, code 0x12, which has bit 1 but not bit 0. The postponement text builder 0x923dd0 has a branch for bit 0x10 ("has been postponed due to flood-light failure", string 0xad4fdc), but the pre-match caller only postpones on bit 0, so that text can never appear. At kick-off, 0x6b7f20 calls 0x923630 again, stores code & 3 in fixture word +0x4d (bits 12 and 13) and, if bit 13 is set, draws an abandon minute; it then cancels the abandonment whenever the pitch code (from 0x923970) is 0, 2 or 4 (Normal, Damp, Dry), whatever the reason was.
+
+Effect in the game. No match is ever postponed for floodlight failure. A floodlight failure only abandons a match when the pitch is not Normal, Damp or Dry, which in practice means winter.
+
+Where. Unpatched cm0102.exe 3.9.68, image base 0x400000; file offset = address minus 0x400000.
+
+floodlight failure returns code 0x12: address 0x92371e to 0x923727; file offset 0x52371e
+pre-match caller postpones only on bit 0: address 0x6b3d20 to 0x6b3d2b; file offset 0x2b3d20
+postponement text for bit 0x10: address 0x923f77; file offset 0x523f77
+kick-off: second weather call, abandon only if pitch is bad: address 0x6b806a to 0x6b80f0; file offset 0x2b806a
+Original machine code. Floodlight failure in 0x923630:
+
+CODE: COPY TO CLIPBOARD
+
+009236ea 807e3f02 CMP byte ptr [ESI + 0x3f],0x2 ; evening match
+00923711 6888130000 PUSH 0x1388 ; 1 in 5000 (1000 or 2500 for some clubs)
+00923716 e8a598feff CALL 0x0090cfc0
+0092371e 85c0 TEST EAX,EAX
+00923720 751f JNZ 0x00923741
+00923724 b012 MOV AL,0x12 ; <-- bit 1 (abandon) but not bit 0 (postpone)
+00923727 c20400 RET 0x4
+
+Pre-match, in 0x6b3c10:
+
+CODE: COPY TO CLIPBOARD
+
+006b3d20 e80bf92600 CALL 0x00923630
+006b3d25 a801 TEST AL,0x1 ; only bit 0 postpones
+006b3d2b 744f JZ 0x006b3d7c
+
+At kick-off, in 0x6b7f20:
+
+CODE: COPY TO CLIPBOARD
+
+006b8055 e816b92600 CALL 0x00923970 ; pitch code
+006b805a 884301 MOV byte ptr [EBX + 0x1],AL
+006b806a e8c1b52600 CALL 0x00923630 ; weather decision, second time
+006b8075 2403 AND AL,0x3
+006b8097 f6c420 TEST AH,0x20 ; abandon bit
+006b809a 744b JZ 0x006b80e7
+006b80c4 888338f60000 MOV byte ptr [EBX + 0xf638],AL ; abandon minute
+006b80ca 8a4301 MOV AL,byte ptr [EBX + 0x1]
+006b80cd 84c0 TEST AL,AL ; Normal
+006b80cf 7408 JZ 0x006b80d9
+006b80d1 3c02 CMP AL,0x2 ; Damp
+006b80d3 7404 JZ 0x006b80d9
+006b80d5 3c04 CMP AL,0x4 ; Dry
+006b80d7 751e JNZ 0x006b80f7
+006b80d9 8b8392470000 MOV EAX,dword ptr [EBX + 0x4792]
+006b80df 6681604dffcf AND word ptr [EAX + 0x4d],0xcfff ; <-- abandonment cancelled, whatever the cause
+006b80f0 c68338f60000ff MOV byte ptr [EBX + 0xf638],0xff
+
+The same logic in readable form.
+
+CODE: COPY TO CLIPBOARD
+
+// 0x9236ea
+if fixture.slot == EVENING && random(odds) == 0 {
+    return 0x12; // abandon bit only; 0x10 "postponed" text never used
+}
+// 0x6b806a
+let code = weather.decide(fixture) & 3;
+fixture.flags_4d = (fixture.flags_4d & 0xcfff) | (code as u16) << 12;
+if fixture.flags_4d & 0x2000 != 0 {
+    engine.abandon_minute = draw_minute();
+    if matches!(pitch, NORMAL | DAMP | DRY) { // applied to every cause, snow or floodlights
+        fixture.flags_4d &= 0xcfff;
+        engine.abandon_minute = 0xff;
+    }
+}
+
+Suggested fix. Apply the pitch test at kick-off only when the abandonment was caused by snow (the full weather code would have to be kept for that, since only code & 3 is stored), so that a floodlight failure abandons the match on any pitch. Whether floodlight failure should also be able to postpone a match beforehand (the text exists) is a design question.
+Top
+Rudi Assauer
+Reserve Team Player
+Posts: 197
+Joined: Thu Jan 14, 2021 11:55 am
+Has thanked: 152 times
+Been thanked: 105 times
+Contact:
+Contact Rudi Assauer
+Report
+Quote
+Thanks
+
+Post
+ by Rudi Assauer » Fri Nov 27, 2026 9:33 am
+
+CM 01/02 3.9.68: end-of-season average attendance: a country factor is applied to the blend in one branch only
+
+Summary. At the end of a season 0x5d6280 updates each club's average attendance (club + 0x73). A country factor M ([ESP + 0x28]) is set at the start: 0.1 for a first group of nations, 0.25 for a second group, 0.5 for one nation, 1.0 otherwise (0x5d62da to 0x5d636e). In the branch for clubs that finish within the position limit at competition + 0xbf (0x5d65d9), the new average is (home average + 4 × old average) × M × 0.2 (0x5d6739). In the mid-table branch (0x5d694c) the same blend is computed without M. M is also used, in both branches, to scale a random bonus, where it looks intended. Applying M to the blend itself looks like a slip.
+
+Effect in the game. None for clubs where M = 1 (England). For a club in a country with M < 1 that finishes in that branch, the average would drop sharply (to a tenth with M = 0.1), down to its minimum. Not observed in a game.
+
+Where. Unpatched cm0102.exe 3.9.68, image base 0x400000; file offset = address minus 0x400000.
+
+country factor M: address 0x5d62da to 0x5d636e; file offset 0x1d62da
+blend with M (position-limit branch): address 0x5d6739 to 0x5d6762; file offset 0x1d6739
+blend without M (mid-table branch): address 0x5d694c to 0x5d6971; file offset 0x1d694c
+Original machine code. EDI is the club's table row (+0x6 home attendance total, +0x5 home games), ESI the club.
+
+CODE: COPY TO CLIPBOARD
+
+005d6342 c744242800000000 MOV dword ptr [ESP + 0x28],0x0
+005d634a c744242c0000d03f MOV dword ptr [ESP + 0x2c],0x3fd00000 ; M = 0.25
+005d6354 c74424289a999999 MOV dword ptr [ESP + 0x28],0x9999999a
+005d635c c744242c9999b93f MOV dword ptr [ESP + 0x2c],0x3fb99999 ; M = 0.1
+005d6338 c744242c0000e03f MOV dword ptr [ESP + 0x2c],0x3fe00000 ; M = 0.5
+005d636e c744242c0000f03f MOV dword ptr [ESP + 0x2c],0x3ff00000 ; M = 1.0
+005d6739 8b4706 MOV EAX,dword ptr [EDI + 0x6]
+005d673c 81e1ff000000 AND ECX,0xff
+005d6742 99 CDQ
+005d6743 f7f9 IDIV ECX ; home average this season
+005d6745 8b4e73 MOV ECX,dword ptr [ESI + 0x73]
+005d6748 8d1488 LEA EDX,[EAX + ECX*0x4] ; + 4 * old average
+005d674b 89542424 MOV dword ptr [ESP + 0x24],EDX
+005d674f db442424 FILD dword ptr [ESP + 0x24]
+005d6753 dc4c2428 FMUL double ptr [ESP + 0x28] ; * M <--
+005d6757 dc0d18899600 FMUL double ptr [0x00968918] ; * 0.2
+005d675d e8deee3600 CALL 0x00945640 ; __ftol
+005d6762 894673 MOV dword ptr [ESI + 0x73],EAX
+005d694c 8b4706 MOV EAX,dword ptr [EDI + 0x6]
+005d694f 81e1ff000000 AND ECX,0xff
+005d6955 99 CDQ
+005d6956 f7f9 IDIV ECX
+005d6958 8b5673 MOV EDX,dword ptr [ESI + 0x73]
+005d695b 8d0490 LEA EAX,[EAX + EDX*0x4]
+005d695e 89442424 MOV dword ptr [ESP + 0x24],EAX
+005d6962 db442424 FILD dword ptr [ESP + 0x24]
+005d6966 dc0d18899600 FMUL double ptr [0x00968918] ; * 0.2, no M
+005d696c e8cfec3600 CALL 0x00945640 ; __ftol
+005d6971 894673 MOV dword ptr [ESI + 0x73],EAX
+
+The same logic in readable form.
+
+CODE: COPY TO CLIPBOARD
+
+// 0x5d6739 (position <= comp.limit_bf, not promoted)
+club.avg_attendance = ((row.home_total / row.home_games + 4 * club.avg_attendance) as f64 * m * 0.2) as i32;
+// 0x5d694c (mid-table)
+club.avg_attendance = ((row.home_total / row.home_games + 4 * club.avg_attendance) as f64 * 0.2) as i32;
+
+Suggested fix. Probably drop the multiplication by M at 0x5d6753, so both branches blend the same way. Confirm first with a season end in a league where M < 1, since the intent is not certain.
+Top
+Rudi Assauer
+Reserve Team Player
+Posts: 197
+Joined: Thu Jan 14, 2021 11:55 am
+Has thanked: 152 times
+Been thanked: 105 times
+Contact:
+Contact Rudi Assauer
+Report
+Quote
+Thanks
+
+Post
+ by Rudi Assauer » Fri Nov 27, 2026 9:34 am
+
+CM 01/02 3.9.68: end-of-season attendance: the "high finish" branch uses the number of play-off places as its limit
+
+Summary. In the end-of-season update 0x5d6280, a club that is not promoted gets a separate branch (bonus and blend) when its final position (table row byte +0x73) is at most the competition byte +0xbf. In the English First, Second and Third Division that byte holds 4, the number of play-off places, not promotion places plus play-off places. In the First Division positions 3 and 4 take this branch while 5 and 6, also play-off places, take the mid-table branch. That the limit was meant differently is an inference.
+
+Effect in the game. Small: clubs finishing just inside the play-offs miss the attendance bonus of this branch.
+
+Where. Unpatched cm0102.exe 3.9.68, image base 0x400000; file offset = address minus 0x400000.
+
+position test against competition + 0xbf: address 0x5d65d9 to 0x5d65f7; file offset 0x1d65d9
+Original machine code. EBX is the competition, EDI the club's table row.
+
+CODE: COPY TO CLIPBOARD
+
+005d65d9 8a83bf000000 MOV AL,byte ptr [EBX + 0xbf] ; limit from the competition
+005d65df 84c0 TEST AL,AL
+005d65e1 0f8483010000 JZ 0x005d676a
+005d65e7 8a4f73 MOV CL,byte ptr [EDI + 0x73] ; final position
+005d65ea 0fbec0 MOVSX EAX,AL
+005d65ed 8bd1 MOV EDX,ECX
+005d65ef 81e2ff000000 AND EDX,0xff
+005d65f5 3bd0 CMP EDX,EAX ; position <= limit? <--
+005d65f7 0f8f6d010000 JG 0x005d676a ; no: other branches
+
+The same logic in readable form.
+
+CODE: COPY TO CLIPBOARD
+
+// 0x5d65d9
+if comp.b_bf != 0 && row.position as i32 <= comp.b_bf as i32 {
+    // "high finish" branch: random bonus from (predicted - final position), then the blend
+} else {
+    // other branches (mid-table ...)
+}
+
+Suggested fix. None suggested yet: first establish what competition + 0xbf means in every league. If it is always the number of play-off places, the limit should probably be promotion places plus that number.
+Top
+Rudi Assauer
+Reserve Team Player
+Posts: 197
+
+[output truncated at 49989 of 77722 characters. Pass a larger max_chars (default 50000) to see more, or use read_page with a ref_id to focus on a smaller section.]

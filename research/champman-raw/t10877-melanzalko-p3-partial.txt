@@ -1,0 +1,1703 @@
+Title: [RELEASED] Miscellaneous CM0102 Patches & Fixes by melanzalko [+ Sharp Fonts, Sorted Attributes & Backgrounds] - Page 3 - champman0102
+URL: https://champman0102.co.uk/viewtopic.php?t=10877&start=60
+Source element: <div>
+---
+[RELEASED] Miscellaneous CM0102 Patches & Fixes by melanzalko [+ Sharp Fonts, Sorted Attributes & Backgrounds]
+Forum rules
+One thread per project. Start your thread title with a status tag - [WIP], [TESTING], [RELEASED] or [ABANDONED]. Files must be linked from an external host. Everything here is unofficial and used at your own risk - always back up first.
+Post Reply
+
+Search
+Advanced search
+80 posts
+Previous
+ 1 2 3 4
+Next
+mirkoferrari
+Hot Prospect for the Future
+Posts: 69
+Joined: Thu Jul 08, 2021 2:04 pm
+Has thanked: 16 times
+Been thanked: 8 times
+Contact:
+Contact mirkoferrari
+Re: Miscellaneous CM0102 Patches & Fixes by melanzalko [+ Sharp Fonts, Sorted Attributes & Backgrounds]
+Report
+Quote
+Thanks
+
+Post
+ by mirkoferrari » Fri Oct 02, 2026 1:53 am
+
+Fodster wrote:
+Fri Oct 02, 2026 12:55 am
+mirkoferrari wrote:
+Fri Oct 02, 2026 12:36 am
+Fodster wrote:
+Thu Oct 01, 2026 9:10 pm
+
+I have seen you ask this in a couple of threads, what actually is "CLZ Leagues Patch (DB 25-26) V5.4' ?
+https://www.coalizaocm.com.br/update-coalizao
+This looks like an update the "coalition" have put together on a different website by using this sites data updates and the structure changes made by the modding legends davdav & Nick in recent patch releases
+
+I hope you have a) permission from Mark, this website owner to advertise here and also to refer to this site as your "partner" on your site and b) that davdav/nick are both aware of your "coalition" website and your references to them there.
+
+Seems to me you are just ripping this sites content, posting it up on your own and taking credit for it... if that's the case that's shocking
+Read more ...
+Sorry, but I never said it was mine; I only asked if it was compatible with this version. In fact, I’m surprised you aren’t aware of this site, given that it’s in the public domain.
+Top
+melanzalko
+Hot Prospect for the Future
+Posts: 50
+Joined: Wed Nov 25, 2020 12:56 am
+Has thanked: 11 times
+Been thanked: 45 times
+Contact:
+Contact melanzalko
+Report
+Quote
+Thanks
+
+Post
+ by melanzalko » Sat Oct 03, 2026 9:19 pm
+
+fairedinkum wrote:
+Thu Oct 01, 2026 5:23 pm
+melanzalko
+
+I have just patched in all your changes and had a look through the game, they are amazing so thank you so much for enhancing and improving the game.
+
+I eagerly look forward to any other stuff you may have in mind going forward.
+
+Thanks again.
+Read more ...
+Thank you. It’s really nice to hear that my patches are useful to someone. All the fixes introduced by the community over the years have made the game really great to play. I just wanted to improve what I felt needed a fix. Maybe I will come up with something more for the game, but it plays really well for me now.
+
+Best regards
+These users thanked the author melanzalko for the post:
+fairedinkum
+Top
+melanzalko
+Hot Prospect for the Future
+Posts: 50
+Joined: Wed Nov 25, 2020 12:56 am
+Has thanked: 11 times
+Been thanked: 45 times
+Contact:
+Contact melanzalko
+Report
+Quote
+Thanks
+
+Post
+ by melanzalko » Sat Oct 03, 2026 9:29 pm
+
+mirkoferrari wrote:
+Thu Oct 01, 2026 8:48 pm
+Is it applicable to this game:CLZ Leagues Patch (DB 25-26) V5.4?
+Thanks for the answer
+I have never heard of this version of the game, but I checked what it is based on and yes, my patches will work with the version you are writing about.
+
+Best regards
+Top
+melanzalko
+Hot Prospect for the Future
+Posts: 50
+Joined: Wed Nov 25, 2020 12:56 am
+Has thanked: 11 times
+Been thanked: 45 times
+Contact:
+Contact melanzalko
+Report
+Quote
+Thanks
+
+Post
+ by melanzalko » Sat Oct 03, 2026 10:06 pm
+
+Pitch condition in Next Match screen (13 Days Forecast Preview)
+
+Pitch Condition appears on the next match screen and just like the weather forecast, the preview becomes available 13 days before the match.
+
+CODE: COPY TO CLIPBOARD
+
+# 1. PITCH
+0x0005E8C3 0F EB
+0x0005E8C4 85 09
+0x0005E8C5 1C 90
+0x0005E8C6 01 90
+0x0005E8C7 00 90
+0x0005E8C8 00 90
+
+# 2. PITCH
+0x0005E8CE 0F EB
+0x0005E8CF 85 04
+0x0005E8D0 11 90
+0x0005E8D1 01 90
+0x0005E8D2 00 90
+0x0005E8D3 00 90
+
+# 3. PITCH
+0x0005E920 06 02
+
+These users thanked the author melanzalko for the post (total 2):
+fairedinkum, milo
+Top
+mirkoferrari
+Hot Prospect for the Future
+Posts: 69
+Joined: Thu Jul 08, 2021 2:04 pm
+Has thanked: 16 times
+Been thanked: 8 times
+Contact:
+Contact mirkoferrari
+Report
+Quote
+Thanks
+
+Post
+ by mirkoferrari » Sun Oct 04, 2026 3:55 pm
+
+melanzalko wrote:
+Sat Oct 03, 2026 9:29 pm
+mirkoferrari wrote:
+Thu Oct 01, 2026 8:48 pm
+Is it applicable to this game:CLZ Leagues Patch (DB 25-26) V5.4?
+Thanks for the answer
+I have never heard of this version of the game, but I checked what it is based on and yes, my patches will work with the version you are writing about.
+
+Best regards
+Read more ...
+It was not my intention to create controversy, I was interested in you knowing this, also because you are doing a huge job
+Top
+mellman
+Youth Team Player
+Posts: 13
+Joined: Wed Oct 07, 2026 12:51 pm
+Been thanked: 1 time
+Contact:
+Contact mellman
+Report
+Quote
+Thanks
+
+Post
+ by mellman » Sat Oct 10, 2026 6:02 pm
+
+Thanks so much for the sorted attributes, that's a real help for me because I am coming to CM0102 after starting in FM08 and never having played the original games, so my brain is programmed to expect them in a certain order.
+Top
+melanzalko
+Hot Prospect for the Future
+Posts: 50
+Joined: Wed Nov 25, 2020 12:56 am
+Has thanked: 11 times
+Been thanked: 45 times
+Contact:
+Contact melanzalko
+Report
+Quote
+Thanks
+
+Post
+ by melanzalko » Fri Oct 16, 2026 7:37 pm
+
+mellman wrote:
+Sat Oct 10, 2026 6:02 pm
+Thanks so much for the sorted attributes, that's a real help for me because I am coming to CM0102 after starting in FM08 and never having played the original games, so my brain is programmed to expect them in a certain order.
+Hi mellman,
+Thank you, and I'm glad it turns out to be useful. Enjoy the game!
+
+Best regards!
+Top
+melanzalko
+Hot Prospect for the Future
+Posts: 50
+Joined: Wed Nov 25, 2020 12:56 am
+Has thanked: 11 times
+Been thanked: 45 times
+Contact:
+Contact melanzalko
+Report
+Quote
+Thanks
+
+Post
+ by melanzalko » Fri Oct 16, 2026 8:14 pm
+
+[Optional] Remove All "PRINT" Buttons From Game Screens
+
+[Update 16.10.2026 - Fixed]
+
+If anyone would like to remove the PRINT buttons from their screens, this patch completely removes the "PRINT" button functionality and visibility from both the Club Screen and the Competitions Screen, cleaning up the user interface.
+
+CODE: COPY TO CLIPBOARD
+
+# ============================================================
+# CLUB SCREEN — REMOVE PRINT BUTTON
+# ============================================================
+
+00056415 0F E9
+00056416 85 91
+00056417 90 02
+00056418 02 00
+00056419 00 00
+0005641A 00 90
+
+# ============================================================
+# COMPETITIONS SCREEN — REMOVE PRINT BUTTON
+# ============================================================
+
+00090219 75 EB
+0009021A 0B 05
+00090220 0F E9
+00090221 84 CC
+00090222 CB 04
+00090223 04 00
+00090225 00 90
+
+These users thanked the author melanzalko for the post (total 2):
+fairedinkum, milo
+Top
+melanzalko
+Hot Prospect for the Future
+Posts: 50
+Joined: Wed Nov 25, 2020 12:56 am
+Has thanked: 11 times
+Been thanked: 45 times
+Contact:
+Contact melanzalko
+Report
+Quote
+Thanks
+
+Post
+ by melanzalko » Fri Oct 16, 2026 8:56 pm
+
+Two Independent Goalkeeper Kit Colors
+
+If anyone would like to change and fully customize the colors of the goalkeeper kits, this universal patch allows you to set two completely independent kit configurations using standard RGB values.
+
+CODE: COPY TO CLIPBOARD
+
+# ============================================================
+# FULL GK PATCH — TWO INDEPENDENT GOALKEEPER KIT CONFIGURATIONS
+# Format: address old_byte new_byte
+#
+# GK KIT 1 — RGB: 165, 255, 0 (Fluo Green)
+# GK KIT 2 — RGB: 255, 166, 0 (Oranje Power)
+# ============================================================
+
+# ============================================================
+# GK KIT 1 — R, G, B
+# ============================================================
+0x499F00 0x00 0xA5
+0x499EFB 0x90 0xFF
+0x499EF7 0x00 0x00
+
+# ============================================================
+# GK KIT 2 — R, G, B
+# ============================================================
+0x6DD263 0x00 0xFF
+0x6DD25E 0x00 0xA6
+0x6DD259 0x00 0x00
+
+# ============================================================
+# CODE CAVE — RGB CONVERSION CODE
+# ============================================================
+0x6DD254 0x00 0x52
+0x6DD255 0x00 0x51
+0x6DD256 0x00 0x6A
+0x6DD257 0x00 0x00
+0x6DD258 0x00 0x68
+0x6DD25A 0x00 0x00
+0x6DD25B 0x00 0x00
+0x6DD25C 0x00 0x00
+0x6DD25D 0x00 0x68
+0x6DD25F 0x00 0x00
+0x6DD260 0x00 0x00
+0x6DD261 0x00 0x00
+0x6DD262 0x00 0x68
+0x6DD264 0x00 0x00
+0x6DD265 0x00 0x00
+0x6DD266 0x00 0x00
+0x6DD267 0x00 0xE8
+0x6DD268 0x00 0x94
+0x6DD269 0x00 0xC5
+0x6DD26A 0x00 0x7F
+0x6DD26B 0x00 0xFF
+0x6DD26C 0x00 0x83
+0x6DD26D 0x00 0xC4
+0x6DD26E 0x00 0x10
+0x6DD26F 0x00 0x59
+0x6DD270 0x00 0x5A
+0x6DD271 0x00 0xE9
+0x6DD272 0x00 0x3D
+0x6DD273 0x00 0x62
+0x6DD274 0x00 0xAB
+0x6DD275 0x00 0xFF
+
+# ============================================================
+# REDIRECT TO CODE CAVE
+# ============================================================
+0x49E4AD 0x66 0xE9
+0x49E4AE 0xA1 0xA2
+0x49E4AF 0xEC 0x9D
+0x49E4B0 0xBD 0x54
+0x49E4B1 0xAE 0x00
+0x49E4B2 0x00 0x90
+
+Below is a complete list of alternative goalkeeper kit colors ready to be inserted into the patch script. All of these presets are accurately based on real-life goalkeeper kits used by top clubs and national teams in international matches, matching the descriptions perfectly.
+
+To change the colors to your liking, simply choose one of the real-life presets from the second list below and copy those specific lines into the corresponding GK KIT 1 and GK KIT 2 blocks at the very beginning of the patch script.
+
+CODE: COPY TO CLIPBOARD
+
+# ============================================================
+# ALTERNATIVE PRESETS (BASED ON REAL-LIFE KITS)
+# ============================================================
+
+============================================================
+1. MINT AQUA (Spain - Adidas)
+============================================================
+# KIT 1
+0x499F00 0xA5 0x66
+0x499EFB 0xFF 0xE5
+0x499EF7 0x00 0xD0
+# KIT 2
+0x6DD263 0x00 0x66
+0x6DD25E 0x00 0xE5
+0x6DD259 0x00 0xD0
+
+============================================================
+2. CORAL FUSION (Germany - Adidas)
+============================================================
+# KIT 1
+0x499F00 0xA5 0xFF
+0x499EFB 0xFF 0x70
+0x499EF7 0x00 0x50
+# KIT 2
+0x6DD263 0x00 0xFF
+0x6DD25E 0x00 0x70
+0x6DD259 0x00 0x50
+
+============================================================
+3. BRIGHT TEAL (Brazil - Nike)
+============================================================
+# KIT 1
+0x499F00 0xA5 0x00
+0x499EFB 0xFF 0xA8
+0x499EF7 0x00 0x99
+# KIT 2
+0x6DD263 0x00 0x00
+0x6DD25E 0x00 0xA8
+0x6DD259 0x00 0x99
+
+============================================================
+4. BOLD PINK (Nigeria - Nike)
+============================================================
+# KIT 1
+0x499F00 0xA5 0xF4
+0x499EFB 0xFF 0x5C
+0x499EF7 0x00 0x93
+# KIT 2
+0x6DD263 0x00 0xF4
+0x6DD25E 0x00 0x5C
+0x6DD259 0x00 0x93
+
+============================================================
+5. DARK RED & GOLD (Italy - Adidas)
+============================================================
+# KIT 1
+0x499F00 0xA5 0x8B
+0x499EFB 0xFF 0x00
+0x499EF7 0x00 0x1F
+# KIT 2
+0x6DD263 0x00 0x8B
+0x6DD25E 0x00 0x00
+0x6DD259 0x00 0x1F
+
+============================================================
+6. REAL MAGENTA (Mexico - Adidas)
+============================================================
+# KIT 1
+0x499F00 0xA5 0xE1
+0x499EFB 0xFF 0x17
+0x499EF7 0x00 0x77
+# KIT 2
+0x6DD263 0x00 0xE1
+0x6DD25E 0x00 0x17
+0x6DD259 0x00 0x77
+
+============================================================
+7. GERMANY HOME GREEN (Germany - Adidas)
+============================================================
+# KIT 1
+0x499F00 0xA5 0x00
+0x499EFB 0xFF 0x90
+0x499EF7 0x00 0x40
+# KIT 2
+0x6DD263 0x00 0x00
+0x6DD25E 0x00 0x90
+0x6DD259 0x00 0x40
+
+============================================================
+8. KOBE BLUE (FC Barcelona - Nike)
+============================================================
+# KIT 1
+0x499F00 0xA5 0x10
+0x499EFB 0xFF 0x40
+0x499EF7 0x00 0xC0
+# KIT 2
+0x6DD263 0x00 0x10
+0x6DD25E 0x00 0x40
+0x6DD259 0x00 0xC0
+
+============================================================
+9. VOLT SELEDYN (England / Brazil - Nike)
+============================================================
+# KIT 1
+0x499F00 0xA5 0xCE
+0x499EFB 0xFF 0xFF
+0x499EF7 0x00 0x00
+# KIT 2
+0x6DD263 0x00 0xCE
+0x6DD25E 0x00 0xFF
+0x6DD259 0x00 0x00
+
+============================================================
+10. ORANJE POWER (Netherlands - Nike)
+============================================================
+# KIT 1
+0x499F00 0xA5 0xFF
+0x499EFB 0xFF 0x66
+0x499EF7 0x00 0x00
+# KIT 2
+0x6DD263 0x00 0xFF
+0x6DD25E 0x00 0x66
+0x6DD259 0x00 0x00
+
+============================================================
+11. SIGNAL GREEN (Germany - Adidas)
+============================================================
+# KIT 1
+0x499F00 0xA5 0x00
+0x499EFB 0xFF 0xFF
+0x499EF7 0x00 0x33
+# KIT 2
+0x6DD263 0x00 0x00
+0x6DD25E 0x00 0xFF
+0x6DD259 0x00 0x33
+
+============================================================
+12. SONIC YELLOW (Chelsea / PSG - Nike)
+============================================================
+# KIT 1
+0x499F00 0xA5 0xF3
+0x499EFB 0xFF 0xED
+0x499EF7 0x00 0x00
+# KIT 2
+0x6DD263 0x00 0xF3
+0x6DD25E 0x00 0xED
+0x6DD259 0x00 0x00
+
+============================================================
+13. RETRO SHOCK PINK (Adidas Retro Style)
+============================================================
+# KIT 1
+0x499F00 0xA5 0xFF
+0x499EFB 0xFF 0x10
+0x499EF7 0x00 0x7F
+# KIT 2
+0x6DD263 0x00 0xFF
+0x6DD25E 0x00 0x10
+0x6DD259 0x00 0x7F
+
+============================================================
+14. PULSE BLUE (Argentina - Adidas)
+============================================================
+# KIT 1
+0x499F00 0xA5 0x46
+0x499EFB 0xFF 0x82
+0x499EF7 0x00 0xB4
+# KIT 2
+0x6DD263 0x00 0x46
+0x6DD25E 0x00 0x82
+0x6DD259 0x00 0xB4
+
+Upgraded Version (v2): Looking for dynamic goalkeeper kits with 2 independent colour palettes (so they don't clash with outfield teams)? Grab the new patch here: Dynamic Goalkeeper Kit Colours
+Last edited by melanzalko on Sat Nov 28, 2026 6:19 pm, edited 1 time in total.
+These users thanked the author melanzalko for the post:
+Fodster
+Top
+Here2Win79
+Technical Support Team
+Posts: 5290
+Joined: Fri Dec 11, 2020 5:24 pm
+Has thanked: 2377 times
+Been thanked: 2921 times
+Contact:
+Contact Here2Win79
+Report
+Quote
+Thanks
+
+Post
+ by Here2Win79 » Wed Oct 21, 2026 1:33 am
+
+This thread has been moved to the Workshop area of the website and the title has been slightly changed to reflect that sub forum’s standards. If you disagree in any way please let me know.
+Top
+melanzalko
+Hot Prospect for the Future
+Posts: 50
+Joined: Wed Nov 25, 2020 12:56 am
+Has thanked: 11 times
+Been thanked: 45 times
+Contact:
+Contact melanzalko
+Report
+Quote
+Thanks
+
+Post
+ by melanzalko » Fri Nov 27, 2026 4:43 pm
+
+Menu Buttons Remove Borders
+
+Here is a small cosmetic patch that removes the borders around buttons and text input fields on the Main Menu, its submenus, and the "Enter Name" screen.
+
+CODE: COPY TO CLIPBOARD
+
+  # === REMOVE BORDERS ON MAIN MENU AND SUBMENUS ===
+001ED5D0 22 02 # Main menu: inactive buttons
+001ED5F1 22 02 # Main menu: active buttons
+0018FBFD 22 02 # Submenu (Quick Start / Restore / Delete): save game list
+0018FC51 22 02 # Submenu (Quick Start / Restore / Delete): empty rows
+
+# === REMOVE BORDERS ON "ENTER NAME" SCREEN ===
+0042101F 22 02 # Field: First Name
+00421114 22 02 # Field: Second Name
+0042120F 22 02 # Field: Password (Optional)
+00421313 22 02 # Field: Re-Type
+These users thanked the author melanzalko for the post (total 2):
+milo, vaha00013
+Top
+melanzalko
+Hot Prospect for the Future
+Posts: 50
+Joined: Wed Nov 25, 2020 12:56 am
+Has thanked: 11 times
+Been thanked: 45 times
+Contact:
+Contact melanzalko
+Report
+Quote
+Thanks
+
+Post
+ by melanzalko » Fri Nov 27, 2026 5:36 pm
+
+Menu Banners Color Changer
+
+Here is a patch that allows you to easily change the background color of all main menu and setup screen banners (Main Menu, Select Leagues, Enter Name, Select Nationality, Select Team, Quick Start, Restore/Delete Game, Game Settings, Network Play, Hall of Fame, Credits, and Web Sites).
+
+Instead of editing dozens of offsets manually, everything points to a single address in the Code Cave
+—you only need to edit the first two lines (`XX` and `YY`) to pick your desired color!
+
+1. Choose a color from the cheat sheet below and replace `0C` (XX) and `38` (YY) in the first two lines.
+2. By default, the color is set to Dark Purple (#3C0060).
+
+Note: If you don't want to change the background color under the header on the Game Settings screen, simply delete the last section at the very bottom of the patch (`# 5. "Game Settings" Header`).
+
+CODE: COPY TO CLIPBOARD
+
+# ==============================================================================
+# CODE CAVE: CENTRAL MENU BANNERS COLOR CHANGER (EDIT ONLY THESE 2 LINES!)
+# Apply to a clean cm0102.exe. Default color: Dark Purple (0C / 38)
+# ==============================================================================
+
+0057FF00 00 0C # <--- ENTER FIRST COLOR BYTE HERE (XX)
+0057FF01 00 38 # <--- ENTER SECOND COLOR BYTE HERE (YY)
+
+# ==============================================================================
+# COLOR CHEAT SHEET (XX = first byte | YY = second byte)
+# ==============================================================================
+
+# --- DARK, BLACK & GREY ---
+# Pure Black (#000000) -> XX = 00 | YY = 00
+# Charcoal / Anthracite (#18181C) -> XX = 63 | YY = 18
+# Dark Graphite (#212021) -> XX = 04 | YY = 21
+# Dark Slate (#2A3439) -> XX = A7 | YY = 29
+# Steel Grey (#404850) -> XX = 4A | YY = 42
+# Silver / Light Grey (#A0A8B0) -> XX = 56 | YY = A5
+
+# --- NAVY, BLUES & TEALS ---
+# CM Navy - Sidebar (#00007B) -> XX = 0F | YY = 00
+# Deep Navy / Midnight (#0A1441) -> XX = A8 | YY = 08
+# Inter / Atalanta Navy (#001C5A) -> XX = EB | YY = 00
+# Royal Blue (#002C9C) -> XX = 73 | YY = 01
+# Chelsea / Everton Blue (#0046AF) -> XX = 35 | YY = 02
+# Man City / Lazio Sky Blue (#60A8E0) -> XX = 5C | YY = 65
+# Dark Teal / Sea (#004D5A) -> XX = 6B | YY = 02
+# Cyan / Teal (#00788C) -> XX = D1 | YY = 03
+
+# --- PITCH GREENS & CLUB COLORS ---
+# Dark Pitch Green (#004D00) -> XX = 60 | YY = 02
+# Celtic / Sporting Green (#00732D) -> XX = 85 | YY = 03
+# Emerald Green (#006942) -> XX = 48 | YY = 03
+# Dark Forest / Betis (#0B4220) -> XX = 04 | YY = 0A
+# Dark Olive (#3C4B19) -> XX = 43 | YY = 3A
+
+# --- PURPLES, PINKS, MAGENTAS & MAROONS ---
+# Dark Purple / Plum (#3C0060) -> XX = 0C | YY = 38
+# Deep Purple / Fiorentina (#4B0082) -> XX = 10 | YY = 48
+# Light Purple / Lavender (#6A1B9A) -> XX = D3 | YY = 68
+# Purple / Eggplant (#5F0F41) -> XX = 68 | YY = 58
+# Dark Purple-Pink (#680848) -> XX = 49 | YY = 68
+# Plum Pink / Magenta (#881060) -> XX = 8C | YY = 88
+# Orchid / Violet-Pink (#9E1B78) -> XX = CF | YY = 98
+# Heather Pink (#B83890) -> XX = D2 | YY = B9
+# Fuchsia / Magenta (#D81888) -> XX = D1 | YY = D8
+# Neon Pink / Inter Miami (#F048A0) -> XX = 54 | YY = F2
+# Maroon Barcelona / Roma (#730023) -> XX = 04 | YY = 70
+# Dark Maroon / West Ham (#800000) -> XX = 00 | YY = 80
+
+# --- REDS & ORANGES ---
+# Dark Red / Cherry (#680000) -> XX = 00 | YY = 68
+# Crimson (#A80018) -> XX = 03 | YY = A8
+# Arsenal / Liverpool Red (#B40010) -> XX = 02 | YY = B0
+# Man Utd / Bayern Red (#DA0000) -> XX = 00 | YY = D8
+# Scarlet (#E01800) -> XX = C0 | YY = E0
+# Pure Bright Red (#FF0000) -> XX = 00 | YY = F8
+# Burnt Orange - Dark (#9E3400) -> XX = A0 | YY = 99
+# Dark Orange / Rust (#AF3C00) -> XX = E0 | YY = A9
+# Copper Orange (#C84600) -> XX = 20 | YY = CA
+# Deep Orange / Wolves (#E06000) -> XX = 00 | YY = E3
+# Netherlands / Valencia Orange (#EB6400) -> XX = 20 | YY = EB
+# Classic Orange (#F87800) -> XX = C0 | YY = FB
+# Light Orange / Tangerine (#FF9618) -> XX = A3 | YY = FC
+
+# --- BROWNS ---
+# Dark Chocolate (#2C1608) -> XX = A1 | YY = 28
+# Dark Coffee / Espresso (#3E1F0B) -> XX = E1 | YY = 38
+# Chestnut / Mahogany (#5C2410) -> XX = 22 | YY = 59
+# Chocolate Brown / St. Pauli (#643818) -> XX = C3 | YY = 61
+# Dark Brown / Copper (#693000) -> XX = 80 | YY = 69
+# Hazel / Copper Brown (#82481E) -> XX = 43 | YY = 82
+# Light Brown / Caramel (#A66828) -> XX = 45 | YY = A3
+
+# --- YELLOWS & GOLDS ---
+# Pure Yellow / Canary (#FFFF00) -> XX = E0 | YY = FF
+# Sunny Yellow / Borussia (#F7D700) -> XX = A0 | YY = F6
+# Championship Gold (#FFD700) -> XX = A0 | YY = FE
+# Golden Yellow / Villarreal (#E6B800) -> XX = C0 | YY = E5
+# Dark Yellow / Amber (#C89600) -> XX = A0 | YY = CC
+# Old Gold / Mustard (#B99114) -> XX = 82 | YY = BC
+# Ochre / Honey (#A87800) -> XX = C0 | YY = AB
+
+# ==============================================================================
+# DO NOT EDIT BELOW THIS LINE (CODE CAVE + ALL SCREEN REDIRECTIONS)
+# ==============================================================================
+
+# --- Helper routine in Code Cave for Quick Start / Restore / Delete (VA 0097FF10) ---
+0057FF10 00 58 # POP EAX (return address)
+0057FF11 00 0F # MOVZX EBX, WORD PTR DS:[0097FF00]
+0057FF12 00 B7
+0057FF13 00 1D
+0057FF14 00 00
+0057FF15 00 FF
+0057FF16 00 97
+0057FF17 00 00
+0057FF18 00 56 # PUSH ESI
+0057FF19 00 55 # PUSH EBP
+0057FF1A 00 53 # PUSH EBX (color from Code Cave)
+0057FF1B 00 B9 # MOV ECX, 00B74450
+0057FF1C 00 50
+0057FF1D 00 44
+0057FF1E 00 B7
+0057FF1F 00 00
+0057FF20 00 50 # PUSH EAX (return address)
+0057FF21 00 C3 # RET
+
+# 1. Main Menu ("Championship Manager 2001/02") -> [0097FF00]
+0041BB1D A8 00
+0041BB1E 31 FF
+0041BB1F AE 97
+
+# 2. Quick Start Game, Restore Saved Game, Delete Saved Game -> CALL 0097FF10 (VA 0058F8B6)
+0018F8B6 56 E8 # CALL rel32 (0097FF10 - 0058F8BB = 003F0655)
+0018F8B7 55 55 # rel32 byte 1
+0018F8B8 53 06 # rel32 byte 2
+0018F8B9 B9 3F # rel32 byte 3
+0018F8BA 50 00 # rel32 byte 4
+0018F8BB 44 90 # NOP
+0018F8BC B7 90 # NOP
+0018F8BD 00 90 # NOP
+
+# 3. Start New Game ("Select Leagues") -> [0097FF00]
+0041D0D6 A8 00
+0041D0D7 31 FF
+0041D0D8 AE 97
+
+# 4. Manager Setup (Enter Name, Select Nationality), Select Team, Network Play, Hall of Fame, Credits, Web Sites
+0041E935 A8 00
+0041E936 31 FF
+0041E937 AE 97
+
+0041EE2F A8 00
+0041EE30 31 FF
+0041EE31 AE 97
+
+0041F1EF A8 00
+0041F1F0 31 FF
+0041F1F1 AE 97
+
+0041F7B9 A8 00
+0041F7BA 31 FF
+0041F7BB AE 97
+
+0041F7F8 A8 00
+0041F7F9 31 FF
+0041F7FA AE 97
+
+0041F952 A8 00
+0041F953 31 FF
+0041F954 AE 97
+
+0041FF49 A8 00
+0041FF4A 31 FF
+0041FF4B AE 97
+
+# Enter Name (VA 00820FB7: MOV DX, [0097FF00])
+00420FBA A8 00
+00420FBB 31 FF
+00420FBC AE 97
+
+# Select Nationality (VA 00821AD0: MOV AX, [0097FF00])
+00421AD2 A8 00
+00421AD3 31 FF
+00421AD4 AE 97
+
+# Select Team (VA 008222B2: MOV CX, [0097FF00])
+004222B5 A8 00
+004222B6 31 FF
+004222B7 AE 97
+
+# Network Play / Submenus
+00422AF4 A8 00
+00422AF5 31 FF
+00422AF6 AE 97
+
+00422D73 A8 00
+00422D74 31 FF
+00422D75 AE 97
+
+00422E06 A8 00
+00422E07 31 FF
+00422E08 AE 97
+
+00422EFC A8 00
+00422EFD 31 FF
+00422EFE AE 97
+
+00423208 A8 00
+00423209 31 FF
+0042320A AE 97
+
+00423455 A8 00
+00423456 31 FF
+00423457 AE 97
+
+0042376A A8 00
+0042376B 31 FF
+0042376C AE 97
+
+# Hall of Fame (VA 00825D9B: MOV CX, [0097FF00])
+00425D9E A8 00
+00425D9F 31 FF
+00425DA0 AE 97
+
+00426940 A8 00
+00426941 31 FF
+00426942 AE 97
+
+00426AD9 A8 00
+00426ADA 31 FF
+00426ADB AE 97
+
+00426D58 A8 00
+00426D59 31 FF
+00426D5A AE 97
+
+# Game Credits & Web Sites (VA 0083959E: MOV AX, [0097FF00])
+004395A0 A8 00
+004395A1 31 FF
+004395A2 AE 97
+
+# 5. "Game Settings" Header -> [0097FF00] (Delete these 3 lines if you want to keep the default background under the Game Settings header)
+00423B17 EA 00
+00423B18 BD FF
+00423B19 AE 97
+
+Companion Patch: Need to change the banner font color as well (e.g. dark text on a bright banner)? Grab it here: Menu Banners Font Color Changer
+Last edited by melanzalko on Sat Nov 28, 2026 5:31 pm, edited 3 times in total.
+These users thanked the author melanzalko for the post (total 3):
+milo, joekeeno85, vaha00013
+Top
+melanzalko
+Hot Prospect for the Future
+Posts: 50
+Joined: Wed Nov 25, 2020 12:56 am
+Has thanked: 11 times
+Been thanked: 45 times
+Contact:
+Contact melanzalko
+Report
+Quote
+Thanks
+
+Post
+ by melanzalko » Fri Nov 27, 2026 11:18 pm
+
+Game Settings screen Customization
+
+Here is a complete patch pack that lets you customize the entire Game Settings screen in CM 01/02. Everything is controlled from the top lines of each section using the color cheat sheet below.
+
+1. Game Settings Window Background Color
+
+CODE: COPY TO CLIPBOARD
+
+# ==============================================================================
+# "Game Settings" WINDOW BACKGROUND COLOR (EDIT ONLY THESE 3 BYTES: R, G, B)
+#
+# HOW TO CHOOSE ANY COLOR (16 MILLION COLORS AVAILABLE!):
+# 1. Search "color picker" on Google (or use any online HTML color picker).
+# 2. Pick any color you like and copy its 6-digit HEX code (e.g. #1A2B3C).
+# 3. Split those 6 characters into 3 pairs and enter them below:
+# - First 2 characters (1A) -> R (Red)
+# - Middle 2 characters (2B) -> G (Green)
+# - Last 2 characters (3C) -> B (Blue)
+#
+# Default set below: Dark Grey (#282828 -> R=28, G=28, B=28)
+# ==============================================================================
+
+00423AB9 00 28 # <--- R (Red) - first 2 characters of HEX code
+00423AB5 38 28 # <--- G (Green) - middle 2 characters of HEX code
+00423AB0 00 28 # <--- B (Blue) - last 2 characters of HEX code
+2. "Game Settings" Header Background Color
+
+CODE: COPY TO CLIPBOARD
+
+# === "Game Settings" HEADER BACKGROUND ===
+# Default: Purple RGB (60, 0, 96) -> XX = 0C | YY = 38
+00423B16 A1 B8
+00423B17 EA 0C # <--- ENTER FIRST COLOR BYTE HERE (XX)
+00423B18 BD 38 # <--- SECOND COLOR BYTE HERE (YY)
+00423B19 AE 90
+00423B1A 00 90
+3. "◄" Arrow Buttons Color
+
+CODE: COPY TO CLIPBOARD
+
+# ==============================================================================
+# CENTRAL COLOR CHANGER FOR THE 4 "◄" BUTTONS IN GAME SETTINGS
+# (Language, Currency, Fonts, Auto Save) - EDIT ONLY THESE 2 LINES!
+# ==============================================================================
+0057FF02 00 D3 # <--- FIRST COLOR BYTE FOR "◄" BUTTONS (XX)
+0057FF03 00 68 # <--- SECOND COLOR BYTE FOR "◄" BUTTONS (YY)
+
+# --- REDIRECT ALL 4 "◄" BUTTONS TO [0097FF02] (DO NOT EDIT BELOW!) ---
+00423D9F EA 02
+00423DA0 BD FF
+00423DA1 AE 97
+
+00423E01 EA 02
+00423E02 BD FF
+00423E03 AE 97
+
+00423F9D EA 02
+00423F9E BD FF
+00423F9F AE 97
+
+00424008 EA 02
+00424009 BD FF
+0042400A AE 97
+
+00424137 EA 02
+00424138 BD FF
+00424139 AE 97
+
+00424D1D EA 02
+00424D1E BD FF
+00424D1F AE 97
+
+00424D87 EA 02
+00424D88 BD FF
+00424D89 AE 97
+Color Cheat Sheet (XX = first byte | YY = second byte)
+
+CODE: COPY TO CLIPBOARD
+
+# --- DARK, BLACK & GREYS ---
+# Pure Black (#000000) -> XX = 00 | YY = 00
+# Charcoal / Anthracite (#18181C) -> XX = 63 | YY = 18
+# Dark Graphite (#212021) -> XX = 04 | YY = 21
+# Dark Slate (#2A3439) -> XX = A7 | YY = 29
+# Steel Grey (#404850) -> XX = 4A | YY = 42
+# Silver / Light Grey (#A0A8B0) -> XX = 56 | YY = A5
+# Pure White (#FFFFFF) -> XX = FF | YY = FF
+
+# --- NAVY, BLUES & TEALS ---
+# CM Navy - Sidebar (#00007B) -> XX = 0F | YY = 00
+# Deep Navy / Midnight (#0A1441) -> XX = A8 | YY = 08
+# Inter / Atalanta Navy (#001C5A) -> XX = EB | YY = 00
+# Royal Blue (#002C9C) -> XX = 73 | YY = 01
+# Chelsea / Everton Blue (#0046AF) -> XX = 35 | YY = 02
+# Man City / Lazio Sky Blue (#60A8E0) -> XX = 5C | YY = 65
+# Dark Teal / Sea (#004D5A) -> XX = 6B | YY = 02
+# Cyan / Teal (#00788C) -> XX = D1 | YY = 03
+
+# --- PITCH GREENS & CLUB COLORS ---
+# Dark Pitch Green (#004D00) -> XX = 60 | YY = 02
+# Celtic / Sporting Green (#00732D) -> XX = 85 | YY = 03
+# Emerald Green (#006942) -> XX = 48 | YY = 03
+# Dark Forest / Betis (#0B4220) -> XX = 04 | YY = 0A
+# Dark Olive (#3C4B19) -> XX = 43 | YY = 3A
+
+# --- PURPLES, PINKS, MAGENTAS & MAROONS ---
+# Dark Purple / Plum (#3C0060) -> XX = 0C | YY = 38
+# Deep Purple / Fiorentina (#4B0082) -> XX = 10 | YY = 48
+# Light Purple / Lavender (#6A1B9A) -> XX = D3 | YY = 68
+# Purple / Eggplant (#5F0F41) -> XX = 68 | YY = 58
+# Dark Purple-Pink (#680848) -> XX = 49 | YY = 68
+# Plum Pink / Magenta (#881060) -> XX = 8C | YY = 88
+# Orchid / Violet-Pink (#9E1B78) -> XX = CF | YY = 98
+# Heather Pink (#B83890) -> XX = D2 | YY = B9
+# Fuchsia / Magenta (#D81888) -> XX = D1 | YY = D8
+# Neon Pink / Inter Miami (#F048A0) -> XX = 54 | YY = F2
+# Maroon Barcelona / Roma (#730023) -> XX = 04 | YY = 70
+# Dark Maroon / West Ham (#800000) -> XX = 00 | YY = 80
+
+# --- REDS & ORANGES ---
+# Dark Red / Cherry (#680000) -> XX = 00 | YY = 68
+# Crimson (#A80018) -> XX = 03 | YY = A8
+# Arsenal / Liverpool Red (#B40010) -> XX = 02 | YY = B0
+# Man Utd / Bayern Red (#DA0000) -> XX = 00 | YY = D8
+# Scarlet (#E01800) -> XX = C0 | YY = E0
+# Pure Bright Red (#FF0000) -> XX = 00 | YY = F8
+# Burnt Orange - Dark (#9E3400) -> XX = A0 | YY = 99
+# Dark Orange / Rust (#AF3C00) -> XX = E0 | YY = A9
+# Copper Orange (#C84600) -> XX = 20 | YY = CA
+# Deep Orange / Wolves (#E06000) -> XX = 00 | YY = E3
+# Netherlands / Valencia Orange (#EB6400) -> XX = 20 | YY = EB
+# Classic Orange (#F87800) -> XX = C0 | YY = FB
+# Light Orange / Tangerine (#FF9618) -> XX = A3 | YY = FC
+
+# --- BROWNS ---
+# Dark Chocolate (#2C1608) -> XX = A1 | YY = 28
+# Dark Coffee / Espresso (#3E1F0B) -> XX = E1 | YY = 38
+# Chestnut / Mahogany (#5C2410) -> XX = 22 | YY = 59
+# Chocolate Brown / St. Pauli (#643818) -> XX = C3 | YY = 61
+# Dark Brown / Copper (#693000) -> XX = 80 | YY = 69
+# Hazel / Copper Brown (#82481E) -> XX = 43 | YY = 82
+# Light Brown / Caramel (#A66828) -> XX = 45 | YY = A3
+
+# --- YELLOWS & GOLDS ---
+# Pure Yellow / Canary (#FFFF00) -> XX = E0 | YY = FF
+# Sunny Yellow / Borussia (#F7D700) -> XX = A0 | YY = F6
+# Championship Gold (#FFD700) -> XX = A0 | YY = FE
+# Golden Yellow / Villarreal (#E6B800) -> XX = C0 | YY = E5
+# Dark Yellow / Amber (#C89600) -> XX = A0 | YY = CC
+# Old Gold / Mustard (#B99114) -> XX = 82 | YY = BC
+# Ochre / Honey (#A87800) -> XX = C0 | YY = AB
+4. Game Settings Pitch & Lines Color (Tactics Pitch Remains Original Green!)
+
+CODE: COPY TO CLIPBOARD
+
+# ==============================================================================
+# CENTRAL PITCH & LINES COLOR CHANGER IN "Game Settings"
+# (Your in-game Tactics screen remains 100% ORIGINAL GREEN & VERTICAL!)
+# ==============================================================================
+0057FF04 00 86 # <--- Lighter grass stripe in Game Settings (#323232) - XX
+0057FF05 00 31 # <--- Lighter grass stripe in Game Settings (#323232) - YY
+
+0057FF06 00 45 # <--- Darker grass stripe in Game Settings (#2A2A2A) - XX
+0057FF07 00 29 # <--- Darker grass stripe in Game Settings (#2A2A2A) - YY
+
+0057FF08 00 08 # <--- Pitch lines in Game Settings (#444444) - XX
+0057FF09 00 42 # <--- Pitch lines in Game Settings (#444444) - YY
+
+# ==============================================================================
+# CODE CAVE ROUTINES (VA 0097FF30 - 0097FF8D) - DO NOT EDIT BELOW!
+# ==============================================================================
+0057FF30 00 66 # MOV AX, WORD PTR DS:[0097FF04]
+0057FF31 00 A1
+0057FF32 00 04
+0057FF33 00 FF
+0057FF34 00 97
+0057FF35 00 00
+0057FF36 00 66 # MOV WORD PTR DS:[00DE1F34], AX
+0057FF37 00 A3
+0057FF38 00 34
+0057FF39 00 1F
+0057FF3A 00 DE
+0057FF3B 00 00
+0057FF3C 00 66 # MOV AX, WORD PTR DS:[0097FF06]
+0057FF3D 00 A1
+0057FF3E 00 06
+0057FF3F 00 FF
+0057FF40 00 97
+0057FF41 00 00
+0057FF42 00 66 # MOV WORD PTR DS:[00DE1E24], AX
+0057FF43 00 A3
+0057FF44 00 24
+0057FF45 00 1E
+0057FF46 00 DE
+0057FF47 00 00
+0057FF48 00 C6 # MOV BYTE PTR DS:[00DE1E20], 3
+0057FF49 00 05
+0057FF4A 00 20
+0057FF4B 00 1E
+0057FF4C 00 DE
+0057FF4D 00 00
+0057FF4E 00 03
+0057FF4F 00 C6 # MOV BYTE PTR DS:[00DE1FF8], 1
+0057FF50 00 05
+0057FF51 00 F8
+0057FF52 00 1F
+0057FF53 00 DE
+0057FF54 00 00
+0057FF55 00 01
+0057FF56 00 E9 # JMP 008AC600
+0057FF57 00 A5
+0057FF58 00 C6
+0057FF59 00 F2
+0057FF5A 00 FF
+
+0057FF5C 00 58 # POP EAX
+0057FF5D 00 83 # ADD ESP, 2C
+0057FF5E 00 C4
+0057FF5F 00 2C
+0057FF60 00 83 # ADD EBP, 5
+0057FF61 00 C5
+0057FF62 00 05
+0057FF63 00 C6 # MOV BYTE PTR DS:[00DE1E20], 0
+0057FF64 00 05
+0057FF65 00 20
+0057FF66 00 1E
+0057FF67 00 DE
+0057FF68 00 00
+0057FF69 00 00
+0057FF6A 00 C6 # MOV BYTE PTR DS:[00DE1FF8], 0
+0057FF6B 00 05
+0057FF6C 00 F8
+0057FF6D 00 1F
+0057FF6E 00 DE
+0057FF6F 00 00
+0057FF70 00 00
+0057FF71 00 FF # JMP EAX
+0057FF72 00 E0
+
+0057FF74 00 8B # MOV EDI, EAX
+0057FF75 00 F8
+0057FF76 00 8B # MOV EAX, DWORD PTR SS:[ESP+0x00000080]
+0057FF77 00 84
+0057FF78 00 24
+0057FF79 00 80
+0057FF7A 00 00
+0057FF7B 00 00
+0057FF7C 00 00
+0057FF7D 00 80 # CMP BYTE PTR DS:[00DE1FF8], 1
+0057FF7E 00 3D
+0057FF7F 00 F8
+0057FF80 00 1F
+0057FF81 00 DE
+0057FF82 00 00
+0057FF83 00 01
+0057FF84 00 75 # JNZ +7
+0057FF85 00 07
+0057FF86 00 0F # MOVZX EDI, WORD PTR DS:[0097FF08]
+0057FF87 00 B7
+0057FF88 00 3D
+0057FF89 00 08
+0057FF8A 00 FF
+0057FF8B 00 97
+0057FF8C 00 00
+0057FF8D 00 C3 # RET
+
+# --- HOOK PITCH & LINES IN GAME SETTINGS ---
+00423CEB E8 E8
+00423CEC 10 40
+00423CED 89 C2
+00423CEE 08 15
+00423CEF 00 00
+
+00423CF0 83 E8
+00423CF1 C4 67
+00423CF2 2C C2
+00423CF3 83 15
+00423CF4 C5 00
+00423CF5 05 90
+
+004AC675 8B E8
+004AC676 F8 FA
+004AC677 8B 38
+004AC678 44 0D
+004AC679 24 00
+004AC67A 7C 90
+5. Game Settings Options Font Color Changer (Replaces Default Green Text)
+
+CODE: COPY TO CLIPBOARD
+
+# ==============================================================================
+# CODE CAVE: CENTRAL GAME SETTINGS OPTIONS FONT COLOR CHANGER
+# (EDIT ONLY THESE 2 LINES! Default: Light Orange / Tangerine - A3 / FC)
+# ==============================================================================
+0057FF0A 00 A3 # <--- ENTER FIRST COLOR BYTE HERE (XX)
+0057FF0B 00 FC # <--- ENTER SECOND COLOR BYTE HERE (YY)
+
+# --- REDIRECT ALL 33 OPTIONS TO [0097FF0A] (DO NOT EDIT BELOW!) ---
+# 1. WAGES (Weekly, Monthly, Yearly)
+00424487 C4 0A
+00424488 6E FF
+00424489 DD 97
+
+004244F6 C4 0A
+004244F7 6E FF
+004244F8 DD 97
+
+00424565 C4 0A
+00424566 6E FF
+00424567 DD 97
+
+# 2. SCREEN MODE (Full, Windowed)
+0042460B C4 0A
+0042460C 6E FF
+0042460D DD 97
+
+00424674 C4 0A
+00424675 6E FF
+00424676 DD 97
+
+# 3. BACKGROUND CHANGES (On, Off)
+00424717 C4 0A
+00424718 6E FF
+00424719 DD 97
+
+00424785 C4 0A
+00424786 6E FF
+00424787 DD 97
+
+# 4. SOUND (On, Off)
+00424828 C4 0A
+00424829 6E FF
+0042482A DD 97
+
+0042489A C4 0A
+0042489B 6E FF
+0042489C DD 97
+
+# 5. DATABASE (Normal, Minimum, Maximum)
+00424952 C4 0A
+00424953 6E FF
+00424954 DD 97
+
+0042497A C4 0A
+0042497B 6E FF
+0042497C DD 97
+
+004249E0 C4 0A
+004249E1 6E FF
+004249E2 DD 97
+
+00424A08 C4 0A
+00424A09 6E FF
+00424A0A DD 97
+
+00424A69 C4 0A
+00424A6A 6E FF
+00424A6B DD 97
+
+00424A91 C4 0A
+00424A92 6E FF
+00424A93 DD 97
+
+# 6. MATCHES STORED (10000, 5000, 20000)
+00424B28 C4 0A
+00424B29 6E FF
+00424B2A DD 97
+
+00424B54 C4 0A
+00424B55 6E FF
+00424B56 DD 97
+
+00424BB5 C4 0A
+00424BB6 6E FF
+00424BB7 DD 97
+
+00424BE1 C4 0A
+00424BE2 6E FF
+00424BE3 DD 97
+
+00424C42 C4 0A
+00424C43 6E FF
+00424C44 DD 97
+
+00424C6E C4 0A
+00424C6F 6E FF
+00424C70 DD 97
+
+# 7. SAVE COMPRESSED (Yes, No)
+00425321 C4 0A
+00425322 6E FF
+00425323 DD 97
+
+00425392 C4 0A
+00425393 6E FF
+00425394 DD 97
+
+# 8. SAVE SAFELY (Yes, No)
+00425455 C4 0A
+00425456 6E FF
+00425457 DD 97
+
+004254F0 C4 0A
+004254F1 6E FF
+004254F2 DD 97
+
+# 9. FLASHING TEXT (Off, On)
+004255DA C4 0A
+004255DB 6E FF
+004255DC DD 97
+
+00425651 C4 0A
+00425652 6E FF
+00425653 DD 97
+
+# 10. BACKGROUND MATCHES (Normal, Off, High)
+004256FA C4 0A
+004256FB 6E FF
+004256FC DD 97
+
+0042576E C4 0A
+0042576F 6E FF
+00425770 DD 97
+
+004257E2 C4 0A
+004257E3 6E FF
+004257E4 DD 97
+
+# 11. PRINT TO (Printer, File, Both)
+00425886 C4 0A
+00425887 6E FF
+00425888 DD 97
+
+004258F5 C4 0A
+004258F6 6E FF
+004258F7 DD 97
+
+0042596D C4 0A
+0042596E 6E FF
+0042596F DD 97
+
+These users thanked the author melanzalko for the post:
+vaha00013
+Top
+Alan_v2
+First Team Player
+Posts: 1164
+Joined: Sat Nov 27, 2021 5:44 pm
+Has thanked: 107 times
+Been thanked: 945 times
+Report
+Quote
+Thanks
+
+Post
+ by Alan_v2 » Fri Nov 27, 2026 11:50 pm
+
+Some interesting ideas here. I have a few comments:
+
+The goalkeeper kit colours. I set it to yellow, and the goalkeeper was wearing yellow even in a yellow team (Nantes). I know in the original game the default colour for goalkeepers is green, and if they play on a green team they will wear yellow. Ultimately, a practical use for this patch would be to have 4 different colours for goalkeepers, so that they never clash with their own team, the opponent team or each other. Perhaps that is too much to ask though (the original game would still have a green goalkeeper playing against a green team).
+
+The menu banners really do give a very basic lease of life to the game. With lighter colours, however, it would be preferable to be able to change the text colour to something darker. Are you able to identify and share the offsets to change the header font colour?
+Top
+Azmaster87
+Backup Player
+Posts: 291
+Joined: Fri Nov 27, 2020 9:11 pm
+Has thanked: 26 times
+Been thanked: 69 times
+Contact:
+Contact Azmaster87
+Report
+Quote
+Thanks
+
+Post
+ by Azmaster87 » Sat Nov 28, 2026 11:46 am
+
+Could you create a patch that adds CA and PA to the player screen?
+
+I think put it in the Contract tab so you don’t have to mess moving any of the attribute as some people have 4th column, but seeing those CA and PA numbers under contracts might help justify why they earn what they do
+Top
+Azmaster87
+Backup Player
+Posts: 291
+Joined: Fri Nov 27, 2020 9:11 pm
+Has thanked: 26 times
+Been thanked: 69 times
+Contact:
+Contact Azmaster87
+Report
+Quote
+Thanks
+
+Post
+ by Azmaster87 » Sat Nov 28, 2026 4:22 pm
+
+Could you create a patch that when you click on another Teams Tactics screen it shows the Stadium background from pics.cfg if it is configured for that club.
+
+When you click on Next Match it shows the stadium for the Home team of the next match
+
+When you click on Finances & Info it shows the stadium for that club.
+Top
+melanzalko
+Hot Prospect for the Future
+Posts: 50
+Joined: Wed Nov 25, 2020 12:56 am
+Has thanked: 11 times
+Been thanked: 45 times
+Contact:
+Contact melanzalko
+Report
+Quote
+Thanks
+
+Post
+ by melanzalko » Sat Nov 28, 2026 4:50 pm
+
+Alan_v2 wrote:
+Fri Nov 27, 2026 11:50 pm
+Some interesting ideas here. I have a few comments:
+
+The goalkeeper kit colours. I set it to yellow, and the goalkeeper was wearing yellow even in a yellow team (Nantes). I know in the original game the default colour for goalkeepers is green, and if they play on a green team they will wear yellow. Ultimately, a practical use for this patch would be to have 4 different colours for goalkeepers, so that they never clash with their own team, the opponent team or each other. Perhaps that is too much to ask though (the original game would still have a green goalkeeper playing against a green team).
+
+The menu banners really do give a very basic lease of life to the game. With lighter colours, however, it would be preferable to be able to change the text colour to something darker. Are you able to identify and share the offsets to change the header font colour?
+Read more ...
+Hi Alan_v2, thanks for the feedback and great suggestions!
+
+Regarding the goalkeeper kit colours – you're completely right, my previous patch was just a simple colour swap without changing the original game logic. Since I ran into the exact same issue as you did with Nantes, I've actually already created a new patch that introduces two palettes assigned to clubs based on even/odd ID numbers and shirt colour groups so they don't clash with each other. I'll be releasing it very soon!
+
+As for the header font colour in the main menu – that's a really good idea. Bright banner colours definitely make the default white text hard to read, so I'll look into those offsets and release a matching font colour patch soon as well.
+These users thanked the author melanzalko for the post:
+Alan_v2
+Top
+melanzalko
+Hot Prospect for the Future
+Posts: 50
+Joined: Wed Nov 25, 2020 12:56 am
+Has thanked: 11 times
+Been thanked: 45 times
+Contact:
+Contact melanzalko
+Report
+Quote
+Thanks
+
+Post
+ by melanzalko » Sat Nov 28, 2026 5:24 pm
+
+Menu Banners Font Color Changer
+
+Following Alan_v2's suggestion, here is a companion patch that lets you easily change the text color of all main menu and setup screen banners (Main Menu, Select Leagues, Enter Name, Select Nationality, Select Team, Quick Start, Restore/Delete Game, Game Settings, Network Play, Hall of Fame, Credits, and Web Sites) – perfect when using lighter banner backgrounds
+
+Instead of editing dozens of offsets manually, everything points to a single address in the Code Cave
+
+you only need to edit the first two lines (`XX` and `YY`) to pick your desired font color
+
+1. Choose a color from the cheat sheet below and replace `04` (`XX`) and `21` (`YY`) in the first two lines.
+2. By default, the font color is set to Dark Graphite (#212021).
+
+Note: If you don't want to change the font color of the header on the Game Settings screen, simply delete section `# 5. "Game Settings" Header` near the bottom of the patch.
+
+CODE: COPY TO CLIPBOARD
+
+# ==============================================================================
+# CODE CAVE: CENTRAL MENU BANNERS FONT COLOR CHANGER (EDIT ONLY THESE 2 LINES!)
+# Apply to a clean cm0102.exe. Default color: Dark Graphite (04 / 21)
+# ==============================================================================
+
+0057FFCE 00 04 # <--- ENTER FIRST COLOR BYTE HERE (XX)
+0057FFCF 00 21 # <--- ENTER SECOND COLOR BYTE HERE (YY)
+
+# ==============================================================================
+# COLOR CHEAT SHEET (XX = first byte | YY = second byte)
+# ==============================================================================
+
+# --- DARK, BLACK & GREY ---
+# Pure Black (#000000) -> XX = 00 | YY = 00
+# Carbon / Anthracite (#18181C) -> XX = 63 | YY = 18
+# Dark Graphite (#212021) -> XX = 04 | YY = 21
+# Dark Slate (#2A3439) -> XX = A7 | YY = 29
+# Steel Grey (#404850) -> XX = 4A | YY = 42
+# Silver / Light Grey (#A0A8B0) -> XX = 56 | YY = A5
+# Pure White (#FFFFFF) -> XX = FF | YY = FF
+
+# --- NAVY, BLUE & TEAL ---
+# CM Navy - Sidebar (#00007B) -> XX = 0F | YY = 00
+# Deep Navy / Night (#0A1441) -> XX = A8 | YY = 08
+# Inter / Atalanta Navy (#001C5A) -> XX = EB | YY = 00
+# Royal Blue (#002C9C) -> XX = 73 | YY = 01
+# Chelsea / Everton Blue (#0046AF) -> XX = 35 | YY = 02
+# Man City / Lazio Sky Blue (#60A8E0) -> XX = 5C | YY = 65
+# Dark Teal / Sea (#004D5A) -> XX = 6B | YY = 02
+# Cyan / Teal (#00788C) -> XX = D1 | YY = 03
+
+# --- TURF GREEN & CLUB SHADES ---
+# Dark Turf Green (#004D00) -> XX = 60 | YY = 02
+# Celtic / Sporting Green (#00732D) -> XX = 85 | YY = 03
+# Emerald (#006942) -> XX = 48 | YY = 03
+# Dark Forest / Betis (#0B4220) -> XX = 04 | YY = 0A
+# Dark Olive (#3C4B19) -> XX = 43 | YY = 3A
+
+# --- PURPLE, PINK, MAGENTA & CLARET ---
+# Dark Purple / Plum (#3C0060) -> XX = 0C | YY = 38
+# Deep Purple / Fiorentina (#4B0082) -> XX = 10 | YY = 48
+# Light Purple / Lavender (#6A1B9A) -> XX = D3 | YY = 68
+# Aubergine / Eggplant (#5F0F41) -> XX = 68 | YY = 58
+# Dark Purple-Pink (#680848) -> XX = 49 | YY = 68
+# Plum Pink / Purple (#881060) -> XX = 8C | YY = 88
+# Orchid / Violet-Pink (#9E1B78) -> XX = CF | YY = 98
+# Heather Pink (#B83890) -> XX = D2 | YY = B9
+# Fuchsia / Magenta (#D81888) -> XX = D1 | YY = D8
+# Neon Pink / Inter Miami (#F048A0) -> XX = 54 | YY = F2
+# Barcelona / Roma Maroon (#730023) -> XX = 04 | YY = 70
+# Dark Claret / West Ham (#800000) -> XX = 00 | YY = 80
+
+# --- RED & ORANGE ---
+# Dark Red / Cherry (#680000) -> XX = 00 | YY = 68
+# Crimson (#A80018) -> XX = 03 | YY = A8
+# Arsenal / Liverpool Red (#B40010) -> XX = 02 | YY = B0
+# Man Utd / Bayern Red (#DA0000) -> XX = 00 | YY = D8
+# Scarlet (#E01800) -> XX = C0 | YY = E0
+# Pure Bright Red (#FF0000) -> XX = 00 | YY = F8
+# Dark Burnt Orange (#9E3400) -> XX = A0 | YY = 99
+# Dark Orange / Rust (#AF3C00) -> XX = E0 | YY = A9
+# Copper Orange (#C84600) -> XX = 20 | YY = CA
+# Deep Orange / Wolves (#E06000) -> XX = 00 | YY = E3
+# Netherlands / Valencia Orange (#EB6400) -> XX = 20 | YY = EB
+# Classic Orange (#F87800) -> XX = C0 | YY = FB
+# Light Orange / Tangerine (#FF9618) -> XX = A3 | YY = FC
+
+# --- BROWN ---
+# Very Dark Chocolate (#2C1608) -> XX = A1 | YY = 28
+# Dark Coffee / Espresso (#3E1F0B) -> XX = E1 | YY = 38
+# Chestnut / Mahogany (#5C2410) -> XX = 22 | YY = 59
+# St. Pauli Chocolate Brown (#643818) -> XX = C3 | YY = 61
+# Dark Brown / Copper (#693000) -> XX = 80 | YY = 69
+# Hazelnut / Copper Brown (#82481E) -> XX = 43 | YY = 82
+# Light Brown / Caramel (#A66828) -> XX = 45 | YY = A3
+
+# --- YELLOW & GOLD ---
+# Pure Yellow / Canary (#FFFF00) -> XX = E0 | YY = FF
+# Sun Yellow / Borussia (#F7D700) -> XX = A0 | YY = F6
+# Championship Gold (#FFD700) -> XX = A0 | YY = FE
+# Golden Yellow / Villarreal (#E6B800) -> XX = C0 | YY = E5
+# Dark Yellow / Amber (#C89600) -> XX = A0 | YY = CC
+# Old Gold / Mustard (#B99114) -> XX = 82 | YY = BC
+# Ochre / Honey (#A87800) -> XX = C0 | YY = AB
+
+# ==============================================================================
+# DO NOT EDIT BELOW THIS LINE (CODE CAVE + ALL SCREEN REDIRECTIONS)
+# ==============================================================================
+
+# --- Helper procedure in Code Cave for Quick Start / Restore / Delete (VA 0097FFBB) ---
+0057FFBB 00 0F
+0057FFBC 00 B7
+0057FFBD 00 05
+0057FFBE 00 CE
+0057FFBF 00 FF
+0057FFC0 00 97
+0057FFC1 00 00
+0057FFC2 00 C2
+0057FFC3 00 04
+0057FFC4 00 00
+
+# 1. Main Menu ("Championship Manager 2001/02") -> [0097FFCE]
+0041BB16 84 CE
+0041BB17 31 FF
+0041BB18 AE 97
+
+# 2. Quick Start Game, Restore Saved Game, Delete Saved Game -> CALL 0097FFBB (VA 0058F85C)
+0018F85C E8 E8
+0018F85D AF 5A
+0018F85E F7 07
+0018F85F 26 3F
+0018F860 00 00
+
+# 3. Start New Game ("Select Leagues") -> [0097FFCE]
+0041D0CF 84 CE
+0041D0D0 31 FF
+0041D0D1 AE 97
+
+# 4. Manager Setup (Enter Name, Select Nationality), Network Play, Hall of Fame, Web Sites
+0041E92E 84 CE
+0041E92F 31 FF
+0041E930 AE 97
+
+0041EE28 84 CE
+0041EE29 31 FF
+0041EE2A AE 97
+
+0041F1E8 84 CE
+0041F1E9 31 FF
+0041F1EA AE 97
+
+0041F7B3 84 CE
+0041F7B4 31 FF
+0041F7B5 AE 97
+
+0041F7F1 84 CE
+0041F7F2 31 FF
+0041F7F3 AE 97
+
+0041F94B 84 CE
+0041F94C 31 FF
+0041F94D AE 97
+
+0041FF42 84 CE
+0041FF43 31 FF
+0041FF44 AE 97
+
+# Enter Name -> [0097FFCE]
+00420FB3 84 CE
+00420FB4 31 FF
+00420FB5 AE 97
+
+# Select Nationality -> [0097FFCE]
+00421ACC 84 CE
+00421ACD 31 FF
+00421ACE AE 97
+
+# Network Play / Submenus -> [0097FFCE]
+00422AED 84 CE
+00422AEE 31 FF
+00422AEF AE 97
+
+00422DFF 84 CE
+00422E00 31 FF
+00422E01 AE 97
+
+00422EF5 84 CE
+00422EF6 31 FF
+00422EF7 AE 97
+
+00423201 84 CE
+00423202 31 FF
+00423203 AE 97
+
+0042344E 84 CE
+0042344F 31 FF
+00423450 AE 97
+
+00423763 84 CE
+00423764 31 FF
+00423765 AE 97
+
+# Hall of Fame -> [0097FFCE]
+00425D97 84 CE
+00425D98 31 FF
+00425D99 AE 97
+
+00426946 84 CE
+00426947 31 FF
+00426948 AE 97
+
+00426AD2 84 CE
+00426AD3 31 FF
+00426AD4 AE 97
+
+00426D51 84 CE
+00426D52 31 FF
+00426D53 AE 97
+
+# Web Sites -> [0097FFCE]
+00439598 84 CE
+00439599 31 FF
+0043959A AE 97
+
+# 5. "Game Settings" Header -> [0097FFCE]
+00423B11 84 CE
+00423B12 31 FF
+00423B13 AE 97
+
+# 6. Select Team (VA 008222AC: MOV AX, [0097FFCE])
+004222AE 84 CE
+004222AF 31 FF
+004222B0 AE 97
+
+Companion Patch: Looking to change the banner background color as well? Grab the main patch here: Menu Banners Color Changer
+These users thanked the author melanzalko for the post (total 2):
+Alan_v2, vaha00013
+Top
+melanzalko
+Hot Prospect for the Future
+Posts: 50
+Joined: Wed Nov 25, 2020 12:56 am
+Has thanked: 11 times
+Been thanked: 45 times
+Contact:
+Contact melanzalko
+Report
+Quote
+Thanks
+
+Post
+ by melanzalko » Sat Nov 28, 2026 5:43 pm
+
+Dynamic Goalkeeper Kit Colours
+
+Here is my new goalkeeper kit colour patch for Championship Manager 01/02
+
+In the original game, goalkeepers are hardcoded to wear green (or yellow if one of the outfield teams plays in green). This patch unlocks 2 independent colour palettes (10 slots each) and assigns them dynamically based on club IDs and outfield shirt colour groups, so goalkeeper kits look varied and don't clash with outfield players.
+
+Note on colour distribution: Some shades appear more than once across the slots intentionally – since certain outfield kit colour groups occur less frequently in the database, duplicating those goalkeeper colours increases the chance of seeing them in actual matches. Of course, you can freely customize any slot in both palettes.
+
+1. Choose your desired colours from the cheat sheet below and replace the XX and YY values in Palette 1 (006DD500 – 006DD513) or Palette 2 (006DD514 – 006DD527).
+2. Save the text as a .patch file and apply it using Nick's CM0102Patcher 2.31 (Tools -> Apply Patch).
+
+Important Note (if applying to a completely clean cm0102.exe):
+Before using Tools -> Apply Patch, open your clean cm0102.exe in Nick's Patcher and simply click "Apply" on the main tab once (you don't even need to tick any options, unless you want to) so the .nick Code Cave section is created in the executable. (If you already have other Nick's Patcher mods applied, you can skip this step).
+
+CODE: COPY TO CLIPBOARD
+
+# ==============================================================================
+# CODE CAVE: CUSTOM GOALKEEPER KIT COLOURS (CHAMPIONSHIP MANAGER 01/02)
+# Apply via Nick's CM0102Patcher 2.31 (on a clean .exe, click "Apply" first!)
+# Original game hardcodes green (or yellow if an outfield team wears green).
+# This patch unlocks 2 independent palettes of 10 colours each (XX = 1st byte, YY = 2nd byte).
+# ==============================================================================
+
+# ==============================================================================
+# PALETTE 1 – GOALKEEPER KIT COLOURS (EDIT BELOW: XX and YY)
+# Range: 006DD500 – 006DD513
+# ==============================================================================
+
+# PALETTE 1 – COLOUR 01 – Pink / Raspberry
+006DD500 00 F2 # <--- XX (first byte)
+006DD501 00 F2 # <--- YY (second byte)
+
+# PALETTE 1 – COLOUR 02 – Bright Green
+006DD502 00 E6 # <--- XX
+006DD503 00 07 # <--- YY
+
+# PALETTE 1 – COLOUR 03 – Orange
+006DD504 00 20 # <--- XX
+006DD505 00 FB # <--- YY
+
+# PALETTE 1 – COLOUR 04 – Dark Red
+006DD506 00 00 # <--- XX
+006DD507 00 C0 # <--- YY
+
+
+[output truncated at 49999 of 66066 characters. Pass a larger max_chars (default 50000) to see more, or use read_page with a ref_id to focus on a smaller section.]

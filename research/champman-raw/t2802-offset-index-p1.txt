@@ -1,0 +1,1705 @@
+Title: [DOCUMENTATION] Offset Index : Decoding OllyDbg - champman0102
+URL: https://champman0102.co.uk/viewtopic.php?t=2802
+Source element: <div>
+---
+[DOCUMENTATION] Offset Index : Decoding OllyDbg
+Post Reply
+
+Search
+Advanced search
+28 posts 1 2
+Next
+Xeno
+Patch Team
+Posts: 2514
+Joined: Wed Nov 25, 2020 7:01 am
+Has thanked: 256 times
+Been thanked: 885 times
+Contact:
+Contact Xeno
+[DOCUMENTATION] Offset Index : Decoding OllyDbg
+Report
+Quote
+Thanks
+
+Post
+ by Xeno » Wed Mar 31, 2021 4:35 pm
+
+Offset Index : Decoding Olly is being updated when any more findings. This documentation post is open for coders/patchers to edit when new info is added. (Last updated on 16.02.2023)
+Currently updated from all offset threads . Thanks to great work done by John Locke, Tapani, Saturn and all contributors .
+
+CODE: COPY TO CLIPBOARD
+
+[AE234C] = Number of continents
+[AE2350] = Number of nations
+[AE2354] = Number of cities
+[AE2358] = Number of stadiums
+[AE235C] = Total number of clubs ( the number of domestic teams + (the number nations x 2) )
+[AE2360] = ?
+[AE2364] = Number of staff
+[AE2368] = ?
+[AE236C] = number of players
+[AE2370] = number of staff preferences
+[AE2374] = number of staff histories
+[AE2378] = Number of club competitions
+[AE237C] = Number of club competition hostories
+...
+[AE2390] = Number of officials
+[AE2394] = Number of colours
+...
+[AE23A4] = stores the memory address where the first continent is stored.
+[AE23A8] = ?
+[AE23AC] = ?
+[AE23B0] = Stores the memory address where the first stadium is stored.
+[AE23B4] = Stores the memory address where the first club is stored.
+[AE23B8] = Stores the memory address where the first national team is stored.
+[AE23BC] = Stores the memory address where the first person is stored.
+[AE23C0] = Stores the memory address where the first non player is stored.
+[AE23C4] = Stores the memory address where the first player is stored.
+[AE23C8] = Stores the memory address where the first staff preferences is stored.
+[AE23CC] = Stores the memory address where the first staff history is stored.
+[AE23D0] = Stores the memory address where the first club competition is stored.
+[AE23D4] = Stores the memory address where the first club competition history is stored.
+...
+[AE23E8] = Stores the memory address where the first official is stored
+[AE23EC] = Stores the memory address where the first colour is stored
+...
+[AE2C90] = Current day (of year)(?)
+[AE2C92] = Current year
+...
+[DE4400] = Handle created by the the HeapCreate function when the game starts and later used by other Heap related functions (HeapAlloc, HeapFree etc.)
+[00DE4404] equals 1 if the game successfully defined the version of Windows
+...
+[DE1F58] = Address of the UEFA Country Rankings.
+
++0 : Match squad restrictions: Foreign players qty (Croatia & South Korea)if used as [EDX] in league rules cpp
++1 : Match squad restrictions: Foreign players, no any restrictions if used as [EDX+1] in league rules cpp, Does not show if player is foreign in squad screen
++2 : Match squad restrictions: Foreign players qty if used as [EDX+2] in league rules cpp
++3 : Match squad restrictions: Foreign Non-EU players qty (Portugal)if used as [EDX+3] in league rules cpp
++4 : person.firstName (4*),
+     league.clubComp (4*),
+     city.name (26 t),
+     club.longName (51 t),
+     nation.longName (51 t),
+     clubcomp.longName (51 t),
+     nonPlayer.currentAbility (2),
+     player.squadNumber (1),
+     contract.club (4*),
+     stadium.name (51 t),
+     official.firstName (4*),
+     staffHistory.person (4*),
+     continent.name (26 t),
+     preferences.likedClubOne (4*)
++5 : player.currentAbility (2)
+     Match squad restrictions: Foreign Non-EU players qty if used as [EDX+5] in league rules cpp, Shows if player is foreign in squad screen
++6 : nonPlayer.potentialAbility (2)
++7 : player.potentialAbility (2)
+     Cup Round name
++8 : nonPlayer.homeRep (2),
+     person.secondName (4*),
+     official.secondName (4*),
+     staffHistory.season (2),
+     preferences.likedClubTwo (4*)
+     finances.club (4)
+     transfer.club.id
++9 : player.homeRep (2)
+     Cup Round number
++a : nonPlayer.currentRep (2),
+     staffHistory.club (4*)
++b : player.currentRep (2)
+     Cup Round draw type
++c : nonPlayer.worldRep (2),
+     contract.weeklyWage (4),
+     person.commonName (4*),
+     official.dateOfBirth (8),
+     preferences.likedClubThree (4*)
+     transfer.person.id
++d : player.worldRep (2)
+     Cup Game 1 tiebreak
++e : nonPlayer.attacking (1),
+     staffHistory.onLoan (1)
++f : nonPlayer.business (1),
+     player.goalkeeper (1),
+     staffHistory.appearances (1)
+     Cup Game 2 tiebreak
++10: nonPlayer.coaching (1),
+     player.sweeper (1),
+     contract.goalBonus (4),
+     person.dayOfYearBorn (2),
+     staffHistory.goalsScored (1),
+     preferences.dislikedClubOne (4*)
++11: nonPlayer.coachingGK (1),
+     player.defender (1)
+     Cup Game 3 tiebreak
++12: person.yearBorn (2),
+     nonPlayer.coachingTechnique (1),
+     player.defMid (1)
+     Club squad restrictions: Foreign Non-EU players qty in league rules cpp
++13: nonPlayer.directness (1),
+     player.midfielder (1)
+     Club squad restrictions: Foreign players qty in league rules cpp
++14: nonPlayer.discipline (1),
+     player.attMidfielder (1),
+     contract.assistBonus (4),
+     official.yearOfBirth (2),
+     preferences.dislikedClubTwo (4*)
+     league.addressOfTheListOfTheParticipatingTeams (4)
++15: nonPlayer.freeRoles (1),
+     player.striker (1)
++16: nonPlayer.interference (1),
+     player.wingBack (1),
+     official.nationality (4*)
++17: nonPlayer.judgingCA (1),
+     player.rightSide (1)
+     Cup??? value can change within competitions from round to round, but noticed that it's always 0A for international competitions.
++18: person.age(2),
+     nonPlayer.judgingPA (1),
+     player.leftSide (1),
+     contract.cleanSheetBonus (4),
+     preferences.dislikedClubThree (4*)
+     Cup Total teams in round
++19: nonPlayer.manManagement (1),
+     player.centre (1)
++1a: person.nationality (4*),
+     nonPlayer.marking (1),
+     player.freeRole (1),
+     official.city (4*)
+     Cup Ties
++1b: nonPlayer.motivating (1),
+     player.acceleration (1)
++1c: league.promoteToDivision (4*),
+     nonPlayer.offside (1),
+     player.aggression (1),
+     contract.nonPromotionClause (1),
+     preferences.likedStaffOne (4*)
+     Cup New teams entering round
++1d: nonPlayer.patience (1),
+     player.agility (1),
+     contract.minimumFeeClause (1)
++1e: person.2ndNationality (4*),
+     nonPlayer.physio (1),
+     player.anticipation (1),
+     contract.nonPlayingClause (1),
+     official.currentAbility (2),
+     continent.nameGender (1)
+     city.nameGender (1)
+     Cup Total teams already entered into cup
++1f: city.nation (4*),
+     nonPlayer.pressing (1),
+     player.balance (1),
+     contract.relegationClause (1),
+     continent.tla (4 t)
++20: league.relegateToDivision (4*),
+     nonPlayer.resources (1),
+     player.bravery (1),
+     contract.managerJobClause (1),
+     official.potentialAbility (2),
+     clubFinances.playersBoughtLastMonth (4),
+     preferences.likedStaffTwo (4*)
+     Cup Round Replays
++21: nonPlayer.tactics (1),
+     player.consistency (1),
+     contract.releaseFee (4)
+     Cup Round Legs
++22: person.caps (1),
+     nonPlayer.youngsters (1),
+     player.corners (1),
+     official.reputation (2)
+     Cup Days between legs or replays
++23: city.latitude (8 f),
+     person.goals (1),
+     player.crossing (1),
+     nonPlayer.faveGoalkeeper (4*),
+     continent.demonym (26 t)
++24: person.nationEmployedBy (4*),
+     player.decisions (1),
+     official.allowingFlow (1),
+     preferences.likedStaffThree (4*)
++25: player.dirtiness (1),
+     contract.startDate (8),
+     official.discipline (1)
++26: player.dribbling (1),
+     official.importantMatches (1)
++27: player.finishing (1),
+     nonPlayer.faveSweeper (4*),
+     official.pressure (1)
++28: person.jobWithNation (1),
+     player.flair (1),
+     official.refereeing (1),
+     clubFinances.playersSoldLastMonth (4),
+     preferences.dislikedStaffOne (4*)
++29: person.jobWithNationStartDate (8),
+     player.freeKicks (1),
+     official.runningTheLine (1)
++2a: player.handling (1),
+     official.timeKeeping (1)
++2b: city.longitude (8 f),
+     player.heading (1),
+     nonPlayer.faveDefender (4*)
++2c: player.importantMatches (1),
+     preferences.dislikedStaffTwo (4*)
+     competition group qty
++2d: player.injuryProneness (1),
+     contract.endDate (8)
++2e: player.jumping (1)
++2f: player.leadership (1),
+     nonPlayer.faveDefMidfielder (4*)
++30: player.leftFoot (1),
+     clubFinances.otherCostsLastMonth (4),
+     prefences.dislikedStaffThree (4*)
++31: person.jobWithNationEndDate (8),
+     player.longShots (1)
++32: player.marking (1)
++33: city.attraction (1),
+     player.offTheBall (1),
+     nonPlayer.faveMidfielder (4*),
+     name.nameId (4)
++34: city.weather (4),
+     player.naturalFitness (1),
+     clubFinances.interestPaidLastMonth (4)
+     match attendance
++35: player.oneOnOnes (1),
+     contract.type (1?)
++36: player.pace (1)
++37: player.passing (1),
+     stadium.nameGender (1),
+     nonPlayer.faveAttMidfielder (4*),
+     club.longNameGender (1),
+     name.nation (4*)
++38: club.shortName (26 t),
+     stadium.city (4*),
+     nation.shortName (26 t),
+     clubcomp.shortName (26 t),
+     player.penalties (1),
+     clubFinances.leagueFinesLastMonth (4)
++39: person.club (4*),
+     player.positioning (1)
++3a: player.reflexes (1)
+     ???league??? type?????????????????
++3b: player.rightFoot (1),
+     nonPlayer.faveAttacker (4*),
+     name.count (1)
++3c: league.numberOfRounds (2),
+     player.stamina (1),
+     stadium.capacity (4),
+     clubFinances.groundMaintenanceLastMonth (4)
++3d: person.job (1),
+     player.strength (1),
+     continent.federationLongName (51 t)
++3e: person.clubStartDate (8),
+     league.numerOfTeams (2),
+     player.tackling (1)
++3f: player.teamWork (1),
+     nonPlayer.faveWingBack (4*)
++40: player.technique (1),
+     stadium.seating (4),
+     person.clubStartYear (2),
+     clubFinances.wagesLastMonth (4)
++41: player.throwIns (1)
++42: player.versatility (1),
+     person.clubStartDateIsLeapYear (4)
+     competition type , 1=club domestic, 2=club international, 4=nation international
++43: player.creativity (1),
+     nonPlayer.formation (1)
++44: player.workrate (1),
+     stadium.expansionCapacity (4),
+     clubFinances.dividendsLastMonth (4)
++45: player.morale (1)
++46: person.clubEndDate (8)
++48: stadium.nearbyStadium (4*),
+     clubFinances.bonusesLastMonth (4)
++49: league.numberOfSubsNamed (1)
++4a: league.numberOfSubsUsed (1)
++4c: stadium.isCovered (1),
+     clubFinances.signOnFeesLastMonth (4)
++4d: stadium.underSoilHeated (1)
++4e: person.wage (4)
++50: clubFinances.gateReceiptsLastMonth (4)
+     competition's suspension ID
++52: person.value (4),
+     club.shortNameGender (1)
++53: club.nation (4*),
+     clubcomp.abbreviation (4 t),
+     nation.tla (4 t)
++54: clubFinances.otherIncomeLastMonth (4)
++56: person.adaptability (1)
++57: club.division (4*),
+     person.ambition (1),
+     clubcomp.scope (1),
+     nation.demonym (26 t)
++58: person.determination (1),
+     clubcomp.selected (1),
+     clubFinances.prizeMoneyLastMonth (4)
++59: person.loyalty (1),
+     clubcomp.continent (4*)
++5a: person.pressure (1)
++5b: club.lastDivision (4*),
+     person.professionalism (1)
++5c: person.sportsmanship (1),
+     clubFinances.seasonTicketLastMonth (4)
+     Cup Prize money for reaching round
++5d: person.temperament (1),
+     clubcomp.nation (4*)
++5e: person.squad (1)
++5f: person.classification (1),
+     club.lastPosition (1)
++60: person.clubValuation (1),
+     club.reserveDivision (4*),
+     clubFinances.interestEarnedLastMonth (4)
+     Cup Prize money for winning this round
++61: person.player (4*),
+     clubcomp.foregroundColour (4*)
++64: club.proStatus (1),
+     clubFinances.investmentLastMonth (4)
+     Cup Prize money for losing this round
++65: club.bankBalance (4),
+     person.preferences (4*),
+     clubcomp.backgroundColour (4*)
++68: clubFinances.tvRevenueLastMonth (4)
++69: club.stadium (4*),
+     person.nonPlayer (4*),
+     clubcomp.reputation (2)
++6c: clubFinances.merchandisingLastMonth (4)
++6d: club.ownsStadium (1),
+     person.euroRegistered (1)
++6e: club.reserveStadium (4*)
++70: continent.federationLongNameGender (1),
+     clubFinances.playersBoughtThisMonth (4)
++71: nation.continent (4*),
+     continent.federationShortName (26 t)
++72: club.homeMatchDay (1)
++73: club.averageAttendance (4)
++74: clubFinances.unknown (4)
++75: nation.region (1)
++76: nation.actualRegion (1)
++77: nation.languageOne (1),
+     club.minimumAttendance (4)
++78: nation.languageTwo (1),
+     clubFinances.playersSoldThisMonth (4)
++79: nation.languageThree (1)
++7a: nation.capital (4*)
++7b: club.maximumAttendance (4)
++7c: clubFinances.unknown (4)
++7e: nation.developedState (1)
++7f: club.trainingFacilities (1),
+     nation.eecMember (1)
++80: club.reputation (2),
+     nation.stadium (4*),
+     clubFinances.otherCostsThisMonth (4)
++82: club.plc (1)
++83: club.homeKitForeground (4*)
++84: nation.gameImportance (1),
+     clubFinances.interestPaidThisMonth (4)
++85: nation.leagueStandard (1)
++86: nation.clubCount (2)
++87: club.homeKitBackground (4*)
++88: nation.staffCount (4),
+     clubFinances.leagueFinesThisMonth (4)
++8b: club.awayKitForeground (4*),
+     continent.federationShortNameGender (1)
++8c: nation.seasonUpdateDay (2),
+     continent.regionalStrength (?),
+     clubFinances.groundMaintenanceThisMonth (4)
++8e: nation.reputation (2)
++8f: club.awayKitBackground (4*)
++90: clubFinances.wagesThisMonth (4)
++93: club.thirdKitForeground (4*)
++94: clubFinances.dividendsThisMonth (4)
++97: club.thirdKitBackground (4*)
++98: clubFinances.bonusesThisMonth (4)
++9b: club.likedStaffOne (4*)
++9c: clubFinances.signOnFeesThisMonth (4)
++9f: club.likedStaffTwo (4*)
++a0: clubFinances.gateReceiptsThisMonth (4)
++a3: club.likedStaffThree (4*)
++a4: clubFinances.otherIncomeThisMonth (4)
++a7: club.dislikedStaffOne (4*)
++a8: clubFinances.prizeMoneyThisMonth (4)
++a9: ???league??? possibly related with promotion/relegation play-offs
++ab: club.dislikedStaffTwo (4*)
++ac: clubFinances.seasonTicketsThisMonth (4)
++af: club.dislikedStaffThree (4*)
++b0: clubFinances.interestEarnedThisMonth (4)
++b3: club.rivalClubOne (4*)
++b4: clubFinances.investmentThisMonth (4)
++b7: club.rivalClubTwo (4*)
++b8: clubFinances.tvRevenueThisMonth (4)
++ba: ???league??? possibly related with promotion/relegation play-offs
++bb: club.rivalClubThree (4*)
++bc: clubFinances.merchandisingThisMonth (4)
++be: league.promotion.auto.places (1)
++bf: club.chairman (4*)
+     league.promotion.playoff.places (1)
++c0: clubFinances.playersBoughtLastYear (4)
+     clubFinances.players.bought.last.year (4)
+     league.relegation.playoff.places (1)
++c1: league.relegation.auto.places (1)
++c2: league.points.for.win (1)
++c3: club.directorOne (4*)
+     league.points.for.draw (1)
++c4: clubFinances.unknown (4)
+     ???league???
++c5: first point tiebreaker.league
++c6: second point tiebreaker.league
++c7: club.directorTwo (4*)
+     third point tiebreaker.league
++c8: clubFinances.playersSoldLastYear (4)
++cb: club.directorThree (4*)
++cc: clubFinances.unknown (4)
++cf: club.manager (4*)
++d0: clubFinances.otherExpenditureLastYear (4)
++d3: club.assistantManager (4*)
++d4: clubFinances.interestPaidLastYear (4)
++d7: club.squad (4* x 50)
++d8: clubFinances.leagueFinesLastYear (4)
++dc: clubFinances.groundMaintenanceLastYear (4)
++e0: clubFinances.wagesLastYear (4)
++e2: league.stadiumCapacityRequired (2)
++e4: league.seatingCapacityRequired (2),
+     clubFinances.dividendsLastYear (4)
++e8: clubFinances.bonusesLastYear (4)
++ec: clubFinances.signOnFeesLastYear (4)
++ee: ???league??? possibly related with promotion/relegation play-offs
++ef: ???league??? possibly related with promotion/relegation play-offs
++f0: clubFinances.gateReceiptsLastYear (4)
+     ???league??? possibly related with promotion/relegation play-offs
++f1: ???league??? possibly related with promotion/relegation play-offs
++f4: clubFinances.otherIncomeLastYear (4)
++f8: clubFinances.prizeMoneyLastYear (4)
++fc: clubFinances.seasonTicketsLastYear (4)
++100: clubFinances.interestEarnedLastYear (4)
++104: clubFinances.InvestmentLastYear (4)
++108: clubFinances.tvRevenueLastYear (4)
++10c: clubFinances.merchandisingLastYear (4)
++110: nation.rivalOne (4*),
+      clubFinances.playersBoughtThisYear (4)
++114: nation.rivalTwo (4*),
+      clubFinances.unknown (4)
++118: nation.rivalThree (4*),
+      clubFinances.playersSoldThisYear (4)
++11c: nation.selected (1),
+      clubFinances.unknown (4)
++120: clubFinances.otherCostsThisYear (4)
++124: clubFinances.interestPaidThisYear (4)
++128: clubFinances.leagueFinesThisYear (4)
++12c: clubFinances.groundMaintenanceThisYear (4)
++130: clubFinances.wagesPaidThisYear (4)
++134: clubFinances.dividendsPaidThisYear (4)
++138: clubFinances.bonusesPaidThisYear (4)
++13c: clubFinances.signOnFeesThisYear (4)
++140: clubFinances.gateReceiptsThisYear (4)
++144: clubFinances.otherIncomeThisYear (4)
++148: clubFinances.prizeMoneyThisYear (4)
++14c: clubFinances.seasonTicketsThisYear (4)
++150: clubFinances.interestEarnedThisYear (4)
++154: clubFinances.investmentThisYear (4)
++158: clubFinances.tvRevenueThisYear (4)
++15c: clubFinances.merchandisingThisYear (4)
++19f: club.coaches (4* x 5)
++1b3: club.scouts (4* x 7)
++1cf: club.physios (4* x 3)
++1db: club.euroComp (4*)
++1df: club.euroSeed (1)
++1e0: club.matchSquad (4* x 20)
++230: club.tactics (4, 4, 4, 4)
++240: club.currentTactics (4)
++244: club.hasLinkedClub (1)
+
+– First value is the offset from the start of each object that this information is stored.
+– Value in brackets is the number of bytes used
+– t = text, f = floating point, * signifies that the value will be a pointer at run time but a simple integer in the data.
+C header
+
+CODE: COPY TO CLIPBOARD
+
+//----------------------------------------------------------------------------
+// Project: Championship Manager 3 Program (and subsequent updates)
+// Sports Interactive
+// Copyright © 1997. All Rights Reserved.
+//
+// SUBSYSTEM: Fix Application
+// FILE: database.h
+// AUTHOR: Marc Vaughan
+//
+// OVERVIEW
+// ~~~~~~~~
+// Header file for the database access functions.
+//
+//----------------------------------------------------------------------------
+
+// Ifdef wrapping to prevent multiple inclusions
+#ifndef DATABASE_H
+#define DATABASE_H
+
+//Added by Graeme Kelly
+typedef struct
+{
+short day; // days from Jan 1st.
+short year;
+long LeapYear; // =1 if year is a leapyear, 0 otherwise.
+} CM_DATE;
+
+// -------------------- //
+// Custom Include Files //
+// -------------------- //
+#include "date.h"
+#include "utils.h"
+#include "zipdir.h"
+#include "club.h"
+#include "langlib.h"
+
+// Define for initialising club rep table
+#define INITIALISE_TABLE TRUE
+
+// Invalid date def
+#define INVALID_DATE CM_DATE( 31, 1900 )
+
+// Languages
+#define DB_ALBANIAN 1
+#define DB_ARABIC 2
+#define DB_BULGARIAN 3
+#define DB_CHINESE 4
+#define DB_CROATIAN 5
+#define DB_CZECH 6
+#define DB_DUTCH 7
+#define DB_ENGLISH 8
+#define DB_FINNISH 9
+#define DB_FRENCH 10
+#define DB_GERMAN 11
+#define DB_GREEK 12
+#define DB_HEBREW 13
+#define DB_HUNGARIAN 14
+#define DB_ITALIAN 15
+#define DB_JAPANESE 16
+#define DB_KOREAN 17
+#define DB_POLISH 18
+#define DB_PORTUGUESE 19
+#define DB_ROMANIAN 20
+#define DB_RUSSIAN 21
+#define DB_NORWEGIAN 22
+#define DB_SERBIAN 23
+#define DB_SPANISH 24
+#define DB_TURKISH 25
+#define DB_BURMESE 26
+#define DB_MALAY 27
+#define DB_PERSIAN 28
+#define DB_SLOVAK 29
+#define DB_SWEDISH 30
+#define DB_ICELANDIC 31
+#define DB_DANISH 32
+#define DB_AFRIKAANS 33
+#define _DB_ALBANIAN 34
+#define DB_AMHARIC 35
+#define DB_ARMENIAN 36
+#define DB_AZERI 37
+#define DB_BANGLA 38
+#define DB_ESTONIAN 39
+#define DB_GEORGIAN 40
+#define DB_HINDI 41
+#define DB_JAVANESE 42
+#define DB_KHMER 43
+#define DB_KYRGYZ 44
+#define DB_LAO 45
+#define DB_LATVIAN 46
+#define DB_LETBURGESCH 47
+#define DB_LITHUANIAN 48
+#define DB_MACEDONIAN 49
+#define DB_MALAGASY 50
+#define DB_MALTESE 51
+#define DB_SINHALESE 52
+#define DB_SLOVENIAN 53
+#define DB_SOMALI 54
+#define DB_SWAHILI 55
+#define DB_TAJIK 56
+#define DB_TAMIL 57
+#define DB_THAI 58
+#define DB_UZBEK 59
+#define VIETNAMESE 60
+
+#define DB_NUMBER_OF_CM3_LANGUAGES 60
+
+// Formation definitions
+#define FORMATION_NOT_SET 0
+#define FORMATION_532SW 1
+#define FORMATION_532 2
+#define FORMATION_442 3
+#define FORMATION_433 4
+#define FORMATION_424 5
+#define FORMATION_352 6
+#define FORMATION_41212 7
+#define FORMATION_451 8
+#define FORMATION_343 9
+
+#define DB_NUMBER_OF_FORMATION_SHAPES 10
+
+// NationGroupDefines
+#define EEC_COUNTRY 2
+#define NON_EEC_COUNTRY 1
+
+// Selected leagues defs (+11c)
+#define NOT_SELECTED 0x0000
+#define SELECTED_BACKGROUND 0x0001
+#define SELECTED_FOREGROUND 0x0002
+#define ALL_DIVISIONS_ACTIVE 0x0004
+
+// Compatability defs //
+#define cm3_second_name_list cm3_second_names_list
+#define CM3_PLAYER CM3_PLAYERS
+#define CM3_NON_PLAYER CM3_NON_PLAYERS
+#define CM3_CLUB_COMP CM3_CLUB_COMPS
+#define cm3_club_tbl cm3_clubs_tbl
+#define cm3_club_tbl_sz cm3_clubs_tbl_sz
+#define cm3_player_tbl cm3_players_tbl
+#define CM3_NAME CM3_NAMES
+#define CENTER CENTRE
+#define CM3_YOUTH_PLAYER CM3_YOUTH_PLAYERS
+
+// ------------------//
+// Constants //
+// ----------------- //
+
+#define INDEX_FILENAME "index.dat"
+
+#define DB_CONTINENTS_VERSION 0x01
+#define DB_NATIONS_VERSION 0x02
+#define DB_CITIES_CORRUPT_ON_MAC 0x01
+#define DB_CITIES_VERSION 0x02
+#define DB_STADIUMS_VERSION 0x01
+#define DB_CLUBS_VERSION 0x02
+#define DB_STAFF_VERSION 0x02
+#define DB_NON_PLAYERS_VERSION 0x02
+#define DB_PLAYERS_VERSION 0x02
+#define DB_STAFF_PREFERENCES_VERSION 0x01
+#define DB_STAFF_HISTORY_VERSION 0x01
+#define DB_CLUB_COMPS_VERSION 0x02
+#define DB_CLUB_COMP_HISTORY_VERSION 0x01
+#define DB_STAFF_COMPS_VERSION 0x02
+#define DB_STAFF_COMP_HISTORY_VERSION 0x01
+#define DB_OFFICIALS_VERSION 0x01
+#define DB_COLOURS_VERSION 0x01
+#define DB_NAMES_VERSION 0x01
+
+// Primary colour definitions
+#define PRIMARY_BLACK 1
+#define PRIMARY_WHITE 2
+#define PRIMARY_GREY 3
+#define PRIMARY_YELLOW 4
+#define PRIMARY_GREEN 5
+#define PRIMARY_BLUE 6
+#define PRIMARY_PURPLE 7
+#define PRIMARY_RED 8
+#define PRIMARY_ORANGE 9
+#define PRIMARY_BROWN 10
+
+// Condition level below which a player is considered unable to play
+#define CONDITION_INJURED 60
+
+// max number of friendly competitions
+#define MAX_FRIENDLY_COMPETITIONS 127
+
+// text lengths
+#define LONG_TXT_LENGTH 101
+#define STANDARD_TXT_LENGTH 51
+#define SHORT_TXT_LENGTH 26
+
+// club staff table sizes
+#define DIRECTOR_SIZE 3
+#define SQUAD_SIZE 50
+#define SCOUT_SIZE 7
+#define COACH_SIZE 5
+#define PHYSIO_SIZE 3
+
+// max number of human players
+#define MAX_HUMAN_PLAYERS 16
+
+// Maximum number of tactics in training at once
+#define MAX_TACTIC_TRAINING 4
+
+// Maximum size of a squad for a match
+#define TEAM_SZ 20
+
+// Ability defs
+#define LOWER_TECHNICAL_ABILITY_LIMIT -125
+#define UPPER_TECHNICAL_ABILITY_LIMIT 125
+#define LOWER_NON_TECHNICAL_ABILITY_LIMIT 1
+#define UPPER_NON_TECHNICAL_ABILITY_LIMIT 20
+
+// ----------------------- //
+// Enum definitions //
+// ----------------------- //
+
+// Home and away team definitions
+#define HOME_TEAM 0
+#define AWAY_TEAM 1
+
+// nation region (+75)
+#define REGION_AFRICA 1
+#define REGION_ASIA 2
+#define REGION_BALKAN 3
+#define REGION_BRAZIL 4
+#define REGION_BRITAIN 5
+#define REGION_CARIBBEAN 6
+#define REGION_CENTRAL_AMERICA 7
+#define REGION_EASTERN_EUROPE 8
+#define REGION_FRANCE 9
+#define REGION_GERMANY 10
+#define REGION_HOLLAND 11
+#define REGION_ITALY 12
+#define REGION_JAPAN 13
+#define REGION_MIDDLE_EAST 14
+#define REGION_NORTH_AFRICA 15
+#define REGION_NORTH_AMERICA 16
+#define REGION_NORTHERN_EUROPE 17
+#define REGION_OCEANIA 18
+#define REGION_RUSSIA 19
+#define REGION_SCANDINAVIA 20
+#define REGION_SOUTH_AFRICA 21
+#define REGION_SOUTH_AMERICA 22
+#define REGION_SOUTHERN_EUROPE 23
+#define REGION_SPAIN 24
+#define FIRST_REGION 1
+#define LAST_REGION 24
+
+// nation actual region (+76)
+#define ACTUAL_REGION_AFRICA 1
+#define ACTUAL_REGION_ASIA 2
+#define ACTUAL_REGION_CARIBBEAN 3
+#define ACTUAL_REGION_CENTRAL_AMERICA 4
+#define ACTUAL_REGION_CENTRAL_EUROPE 5
+#define ACTUAL_REGION_EASTERN_EUROPE 6
+#define ACTUAL_REGION_MIDDLE_EAST 7
+#define ACTUAL_REGION_NORTH_AFRICA 8
+#define ACTUAL_REGION_NORTH_AMERICA 9
+#define ACTUAL_REGION_OCEANIA 10
+#define ACTUAL_REGION_SCANDINAVIA 11
+#define ACTUAL_REGION_SOUTH_AMERICA 12
+#define ACTUAL_REGION_SOUTHERN_EUROPE 13
+#define ACTUAL_REGION_UK_AND_IRELAND 14
+#define FIRST_ACTUAL_REGION 1
+#define LAST_ACTUAL_REGION 14
+
+// club professional status
+#define PROFESSIONAL 1
+#define SEMI_PRO 2
+#define AMATEUR 3
+
+// states of development
+#define DEVELOPED_STATE 1
+#define DEVLOPING_STATE 2
+#define THIRD_WORLD_STATE 3
+
+// database days of the week
+#define DB_SUN 1
+#define DB_MON 2
+#define DB_TUE 3
+#define DB_WED 4
+#define DB_THUR 5
+#define DB_FRI 6
+#define DB_SAT 7
+
+// staff job for club/nation (+3D)
+#define JOB_INVALID_JOB 0
+#define JOB_CHAIRMAN 1
+#define JOB_MANAGING_DIRECTOR 2
+#define JOB_GENERAL_MANAGER 3
+#define JOB_DIRECTOR_OF_FOOTBALL 4
+#define JOB_MANAGER 5
+#define JOB_ASSISTANT_MANAGER 6
+#define JOB_RESERVE_TEAM_MANAGER 7
+#define JOB_COACH 8
+#define JOB_SCOUT 9
+#define JOB_PHYSIO 10
+#define JOB_PLAYER 11
+#define JOB_PLAYER_MANAGER 12
+#define JOB_PLAYER_ASSISTANT_MANAGER 13
+#define PLAYER_RESERVE_TEAM_MANAGER 14
+#define JOB_PLAYER_COACH 15
+#define JOB_PLAYER_RETIRED 16
+#define JOB_MEDIA_PUNDIT 17
+
+// staff playing squad
+#define INVALID_SQUAD 0
+#define CLUB_SENIOR_SQUAD 0x01
+#define CLUB_RESERVE_SQUAD 0x02
+#define NATION_MAIN_SQUAD 0x04
+#define NATION_B_SQUAD 0x08
+
+// staff classification (+5F)
+#define INVALID_CLASSIFICATION 0
+#define NON_PLAYER 1
+#define PLAYER 2
+#define NON_PLAYER_AND_PLAYER 3
+#define YOUTH_PLAYER 4
+#define NEW_HUMAN_MANAGER 5
+#define SPARE_NON_PLAYER 6
+
+// name tables
+#define FIRSTNAME 1
+#define SECONDNAME 2
+#define COMMONNAME 3
+
+// Player form definitions
+#define VERY_POOR 0
+#define POOR 1
+#define AVERAGE 2
+#define GOOD 3
+#define VERY_GOOD 4
+#define SUPERB 5
+
+// Index file ids //
+#define NUM_INDEX_TABLES 22
+#define CLUB_TABLE 0
+#define NATION_CLUBS_TABLE 1
+#define COLOUR_TABLE 2
+#define CONTINENT_TABLE 3
+#define NATION_TABLE 4
+#define STADIUM_TABLE 5
+#define STAFF_TABLE 6
+#define OFFICIALS_TABLE 7
+#define YOUTH_PLAYER_TABLE 8 // Not used
+#define NON_PLAYER_TABLE 9
+#define PLAYER_TABLE 10
+#define STAFF_COMP_TABLE 11
+#define CLUB_COMP_TABLE 12
+#define FIRST_NAME_TABLE 13
+#define SECOND_NAME_TABLE 14
+#define COMMON_NAME_TABLE 15
+#define NATION_COMP_TABLE 16
+#define STAFF_HISTORY_TABLE 17
+#define STAFF_COMP_HISTORY_TABLE 18
+#define CLUB_COMP_HISTORY_TABLE 19
+#define NATION_COMP_HISTORY_TABLE 20
+#define CITY_TABLE 21
+#define STAFF_PREFERENCES_TABLE 22 // MUX with youth player table
+
+#define test_for_bits_set( info, bits ) ( ( info & bits ) == bits )
+
+// type definitions
+#ifndef PLATFORM_MAC
+typedef struct cm3_continents CM3_CONTINENTS;
+typedef struct cm3_nations CM3_NATIONS;
+typedef struct cm3_cities CM3_CITIES;
+typedef struct cm3_stadiums CM3_STADIUMS;
+typedef struct cm3_clubs CM3_CLUBS;
+typedef struct cm3_staff CM3_STAFF;
+typedef struct cm3_non_players CM3_NON_PLAYERS;
+typedef struct cm3_players CM3_PLAYERS;
+typedef struct cm3_staff_preferences CM3_STAFF_PREFERENCES;
+typedef struct cm3_staff_history CM3_STAFF_HISTORY;
+typedef struct cm3_club_comps CM3_CLUB_COMPS;
+typedef struct cm3_club_comp_history CM3_CLUB_COMP_HISTORY;
+typedef struct cm3_staff_comps CM3_STAFF_COMPS;
+typedef struct cm3_staff_comp_history CM3_STAFF_COMP_HISTORY;
+typedef struct cm3_officials CM3_OFFICIALS;
+typedef struct cm3_colours CM3_COLOURS;
+typedef struct cm3_names CM3_NAMES;
+#else
+typedef struct mac_cm3_continents CM3_CONTINENTS;
+typedef struct mac_cm3_nations CM3_NATIONS;
+typedef struct mac_cm3_cities CM3_CITIES;
+typedef struct mac_cm3_stadiums CM3_STADIUMS;
+typedef struct mac_cm3_clubs CM3_CLUBS;
+typedef struct mac_cm3_staff CM3_STAFF;
+typedef struct mac_cm3_non_players CM3_NON_PLAYERS;
+typedef struct mac_cm3_players CM3_PLAYERS;
+typedef struct mac_cm3_staff_preferences CM3_STAFF_PREFERENCES;
+typedef struct mac_cm3_staff_history CM3_STAFF_HISTORY;
+typedef struct mac_cm3_club_comps CM3_CLUB_COMPS;
+typedef struct mac_cm3_club_comp_history CM3_CLUB_COMP_HISTORY;
+typedef struct mac_cm3_staff_comps CM3_STAFF_COMPS;
+typedef struct mac_cm3_staff_comp_history CM3_STAFF_COMP_HISTORY;
+typedef struct mac_cm3_officials CM3_OFFICIALS;
+typedef struct mac_cm3_colours CM3_COLOURS;
+typedef struct mac_cm3_names CM3_NAMES;
+
+#include "mac_database.h"
+#endif
+
+// -------------------------- //
+// Continents //
+// -------------------------- //
+
+// This structure contains information about a nations name list beginning and
+// end within each of the various names tables.
+typedef struct
+{
+long first_name_start_index; // Start index for this nations first names
+long second_name_start_index; // Start index for this nations second names
+long common_name_start_index; // Start index for this nations common names
+long number_first_names; // Total nmber of first names
+long number_second_names; // Total number of second names
+long number_common_names; // Total number of common names
+long first_name_count; // Count of different types of first names
+long second_name_count; // Count of different types of second names
+long common_name_count; // Count of different types of common names
+} NATION_NAME_INDEX_ENTRY;
+
+#ifdef DATABASE_CPP
+NATION_NAME_INDEX_ENTRY *nation_name_index_tbl = (NATION_NAME_INDEX_ENTRY*)0;
+// Size is the same as the cm3_nations_tbl_sz
+#else
+extern NATION_NAME_INDEX_ENTRY *nation_name_index_tbl;
+#endif
+
+// the following structures need to be byte aligned
+#ifdef PLATFORM_MAC
+#pragma options align=packed
+#endif
+
+// -------------------------- //
+// Continents //
+// -------------------------- //
+
+struct cm3_continents
+{
+// original data
+long ContinentID;
+char ContinentName[ SHORT_TXT_LENGTH ];
+char ContinentGenderName;
+char ContinentNameThreeLetter[ 4 ];
+char ContinentNameContinentality[ SHORT_TXT_LENGTH ];
+char ContinentFederationName[ LONG_TXT_LENGTH ];
+char ContinentGenderFederationName;
+char ContinentFederationNameShort[ SHORT_TXT_LENGTH ];
+char ContinentGenderFederationNameShort;
+SI_DOUBLE ContinentRegionalStrength;
+};
+
+// -------------------------- //
+// Nations //
+// -------------------------- //
+
+struct cm3_nations
+{
+// original data
+long NationID;
+char NationName[ STANDARD_TXT_LENGTH ];
+char NationGenderName;
+char NationNameShort[ SHORT_TXT_LENGTH ];
+char NationGenderNameShort;
+char NationNameThreeLetter[ 4 ];
+char NationNameNationality[ SHORT_TXT_LENGTH ];
+CM3_CONTINENTS *NationContinent;
+char NationRegion;
+char NationActualRegion;
+char NationFirstLanguage;
+char NationSecondLanguage;
+char NationThirdLanguage;
+CM3_CITIES *NationCapitalCity;
+char NationStateOfDevelopment;
+char NationGroupMembership;
+CM3_STADIUMS *NationNationalStadium;
+char NationGameImportance;
+char NationLeagueStandard;
+short NationNumberClubs;
+long NationNumberStaff; // Version 0x02 - Added
+short NationSeasonUpdateDay; // Version 0x02 - Added
+short NationReputation; // Version 0x02 - Changed char->short
+CM3_COLOURS *NationForegroundColour1;
+CM3_COLOURS *NationBackgroundColour1;
+CM3_COLOURS *NationForegroundColour2;
+CM3_COLOURS *NationBackgroundColour2;
+CM3_COLOURS *NationForegroundColour3;
+CM3_COLOURS *NationBackgroundColour3;
+SI_DOUBLE NationFIFACoefficient;
+SI_DOUBLE NationFIFACoefficient91;
+SI_DOUBLE NationFIFACoefficient92;
+SI_DOUBLE NationFIFACoefficient93;
+SI_DOUBLE NationFIFACoefficient94;
+SI_DOUBLE NationFIFACoefficient95;
+SI_DOUBLE NationFIFACoefficient96;
+SI_DOUBLE NationUEFACoefficient91;
+SI_DOUBLE NationUEFACoefficient92;
+SI_DOUBLE NationUEFACoefficient93;
+SI_DOUBLE NationUEFACoefficient94;
+SI_DOUBLE NationUEFACoefficient95;
+SI_DOUBLE NationUEFACoefficient96;
+CM3_NATIONS *NationRivals1;
+CM3_NATIONS *NationRivals2;
+CM3_NATIONS *NationRivals3;
+
+// runtime data
+char NationLeagueSelected;
+long NationShortlistOffset; // Version 0x02 - Added
+char NationGamesPlayed; // Version 0x02 - Moved to runtime
+};
+
+// WEATHER STRUCTURE DEFINITIONS //
+// (Have Fun PJ) //
+// This structure defines the current weather settings for an area.
+
+#define SPECIAL_HAIL 1
+#define SPECIAL_SLEET 2
+#define SPECIAL_SNOW 3
+
+typedef struct
+{
+char wind;
+char precipitation;
+char temperature;
+char special;
+} WEATHER_CONDITION;
+
+// Wind defintion structure, this structure should give the precentage scale
+// upon which each of the various wind type will happen within a season.
+// Eg. calm - 3 // 0 - 3 % means calm weather occurs
+// breezy - 20
+// gusty - 75
+// strong - 90
+// gale - 100
+typedef struct
+{
+char calm;
+char breezy;
+char gusty;
+char strong;
+char gale;
+} WIND;
+
+// Precipitation weather structure, this structure gives the percentage chance
+// of each of the various types of precipitations happening.
+typedef struct
+{
+char dry;
+char wet;
+char drizzle;
+char shower;
+char down_pour;
+} PRECIPITATION;
+
+// Temperature weather structure, this structure gives the percentage chance
+// of each of the various types of precipitations happening.
+typedef struct
+{
+char freezing;
+char cold;
+char mild;
+char fine;
+char warm;
+char hot;
+char very_hot;
+} TEMPERATURE;
+
+// This structure defines a seasons weather conditions within CM3.
+typedef struct
+{
+short WeatherSeasonStartDay;
+WIND WeatherSeasonWind;
+PRECIPITATION WeatherSeasonPrecipitation;
+TEMPERATURE WeatherSeasonTemperature;
+} WEATHER_SEASON;
+
+// CITY_WEATHER : This structure defines the weather for a particular city.
+// This information should be editable through the data editor
+// (Thanks PJ)
+
+// Season definitions ... for indexing into CityWeatherSeason
+#define SPRING 0
+#define SUMMER 1
+#define AUTUMN 2
+#define WINTER 3
+
+typedef struct
+{
+long CityWeatherID; // ID of the city (auto generated by editor)
+char CityWeatherName[ SHORT_TXT_LENGTH ]; // Name of the city which is modelled (editable)
+WEATHER_SEASON CityWeatherSeason[ 4 ]; // Seasonal model for this city (editable)
+WEATHER_CONDITION CityWeatherCondition; // Current Weather in this city (not editable)
+} CITY_WEATHER;
+
+// -------------------------- //
+// Cities //
+// -------------------------- //
+
+struct cm3_cities
+{
+// original data
+long CityID;
+char CityName[ SHORT_TXT_LENGTH ];
+char CityGenderName;
+CM3_NATIONS *CityNation;
+SI_DOUBLE CityLatitude;
+SI_DOUBLE CityLongitude;
+char CityAttraction;
+long CityWeather;
+// CITY_WEATHER *CityWeatherCity; // Weather city to use for this cities weather
+};
+
+// -------------------------- //
+// Stadiums //
+// -------------------------- //
+
+struct cm3_stadiums
+{
+// original data
+long StadiumID;
+char StadiumName[ STANDARD_TXT_LENGTH ];
+char StadiumGenderName;
+CM3_CITIES *StadiumCity;
+long StadiumCapacity;
+long StadiumSeatingCapacity;
+long StadiumExpansionCapacity;
+CM3_STADIUMS *StadiumNearbyStadium;
+char StadiumCovered;
+char StadiumUnderSoilHeating;
+};
+
+// -------------------------- //
+// Clubs //
+// -------------------------- //
+
+struct cm3_clubs
+{
+// original data
+long ClubID;
+char ClubName[ STANDARD_TXT_LENGTH ];
+char ClubGenderName;
+char ClubNameShort[ SHORT_TXT_LENGTH ];
+char ClubGenderNameShort;
+CM3_NATIONS *ClubNation;
+CM3_CLUB_COMPS *ClubDivision;
+CM3_CLUB_COMPS *ClubLastDivision;
+char ClubLastPosition;
+CM3_CLUB_COMPS *ClubReserveDivision;
+char ClubProfessionalStatus;
+long ClubCash;
+CM3_STADIUMS *ClubStadium;
+char ClubOwnStadium;
+CM3_STADIUMS *ClubReserveStadium;
+char ClubHomeMatchDay;
+long ClubAttendance;
+long ClubMinAttendance;
+long ClubMaxAttendance;
+char ClubTraining;
+short ClubReputation; // Version 0x02 - Changed char->short
+char ClubPLC;
+CM3_COLOURS *ClubForegroundColour1;
+CM3_COLOURS *ClubBackgroundColour1;
+CM3_COLOURS *ClubForegroundColour2;
+CM3_COLOURS *ClubBackgroundColour2;
+CM3_COLOURS *ClubForegroundColour3;
+CM3_COLOURS *ClubBackgroundColour3;
+CM3_STAFF *ClubFavouriteStaff1;
+CM3_STAFF *ClubFavouriteStaff2;
+CM3_STAFF *ClubFavouriteStaff3;
+CM3_STAFF *ClubDislikedStaff1;
+CM3_STAFF *ClubDislikedStaff2;
+CM3_STAFF *ClubDislikedStaff3;
+CM3_CLUBS *ClubRivals1;
+CM3_CLUBS *ClubRivals2;
+CM3_CLUBS *ClubRivals3;
+CM3_STAFF *ClubChairman;
+CM3_STAFF *ClubDirectorList[ DIRECTOR_SIZE ];
+CM3_STAFF *ClubManager;
+CM3_STAFF *ClubAssistantManager;
+CM3_STAFF *ClubSquadList[ SQUAD_SIZE ];
+CM3_STAFF *ClubCoachList[ COACH_SIZE ];
+CM3_STAFF *ClubScoutList[ SCOUT_SIZE ];
+CM3_STAFF *ClubPhysioList[ PHYSIO_SIZE ];
+
+// runtime data
+long ClubEuroFlag;
+char ClubEuroSeeding;
+CM3_STAFF *ClubTeamSelected[ TEAM_SZ ];
+long ClubTacticTraining[ MAX_TACTIC_TRAINING ];
+long ClubTacticSelected;
+char ClubHasLinkedClub;
+
+};
+
+// -------------------------- //
+// Staff //
+// -------------------------- //
+
+struct cm3_staff
+{
+long StaffID;
+char *StaffFirstName;
+char *StaffSecondName;
+char *StaffCommonName;
+CM_DATE StaffDateOfBirth;
+short StaffYearOfBirth;
+CM3_NATIONS *StaffNation;
+CM3_NATIONS *StaffSecondNation;
+unsigned char StaffInternationalApps;
+unsigned char StaffInternationalGoals;
+CM3_CLUBS *StaffNationContracted;
+char StaffJobForNation;
+CM_DATE StaffDateJoinedNation;
+CM_DATE StaffContractExpiresNation;
+CM3_CLUBS *StaffClubContracted;
+char StaffJobForClub;
+CM_DATE StaffDateJoinedClub;
+CM_DATE StaffContractExpiresClub;
+long StaffEstimatedWage;
+long StaffEstimatedValue;
+char StaffAdaptability;
+char StaffAmbition;
+char StaffDetermination;
+char StaffLoyalty;
+char StaffPressure;
+char StaffProfessionalism;
+char StaffSportsmanship;
+char StaffTemperament;
+char StaffPlayingSquad;
+char StaffClassification;
+char StaffClubValuation;
+CM3_PLAYERS *StaffPlayerData;
+CM3_STAFF_PREFERENCES *StaffPreferences; // Version 0x02 - New ptr type
+CM3_NON_PLAYERS *StaffNonPlayerData;
+
+// Runtime data //
+char StaffSquadSelectedFor; // should be StaffEuroSquadFlag - Kev
+};
+
+// -------------------------- //
+// Non Players //
+// -------------------------- //
+
+struct cm3_non_players
+{
+long StaffNonPlayerID;
+short StaffNonPlayerCurrentAbility;
+short StaffNonPlayerPotentialAbility;
+short StaffNonPlayerHomeReputation; // Version 0x02 - Changed char->short
+short StaffNonPlayerCurrentReputation; // Version 0x02 - Changed char->short
+short StaffNonPlayerWorldReputation; // Version 0x02 - Changed char->short
+char StaffNonPlayerAttacking;
+char StaffNonPlayerBusiness;
+char StaffNonPlayerCoaching;
+char StaffNonPlayerCoachingGks;
+char StaffNonPlayerCoachingTechnique;
+char StaffNonPlayerDirectness;
+char StaffNonPlayerDiscipline;
+char StaffNonPlayerFreeRoles;
+char StaffNonPlayerInterference;
+char StaffNonPlayerJudgement;
+char StaffNonPlayerJudgingPotential;
+char StaffNonPlayerManHandling;
+char StaffNonPlayerMarking;
+char StaffNonPlayerMotivating;
+char StaffNonPlayerOffside;
+char StaffNonPlayerPatience;
+char StaffNonPlayerPhysiotherapy;
+char StaffNonPlayerPressing;
+char StaffNonPlayerResources;
+char StaffNonPlayerTactics;
+char StaffNonPlayerYoungsters;
+CM3_STAFF *StaffNonPlayerGoalkeeper;
+CM3_STAFF *StaffNonPlayerSweeper;
+CM3_STAFF *StaffNonPlayerDefender;
+CM3_STAFF *StaffNonPlayerDefensiveMidfielder;
+CM3_STAFF *StaffNonPlayerMidfielder;
+CM3_STAFF *StaffNonPlayerAttackingMidfielder;
+CM3_STAFF *StaffNonPlayerAttacker;
+CM3_STAFF *StaffNonPlayerWingBack;
+char StaffNonPlayerFormationPreferred;
+};
+
+// -------------------------- //
+// Players //
+// -------------------------- //
+
+struct cm3_players
+{
+// original data
+long StaffPlayerID;
+char StaffPlayerSquadNumber;
+short StaffPlayerCurrentAbility;
+short StaffPlayerPotentialAbility;
+short StaffPlayerHomeReputation; // Version 0x02 - Changed char->short
+short StaffPlayerCurrentReputation; // Version 0x02 - Changed char->short
+short StaffPlayerWorldReputation; // Version 0x02 - Changed char->short
+char StaffPlayerGoalkeeper;
+char StaffPlayerSweeper;
+char StaffPlayerDefender;
+char StaffPlayerDefensiveMidfielder;
+char StaffPlayerMidfielder;
+char StaffPlayerAttackingMidfielder;
+char StaffPlayerAttacker;
+char StaffPlayerWingBack;
+char StaffPlayerRightSide;
+char StaffPlayerLeftSide;
+char StaffPlayerCentral;
+char StaffPlayerFreeRole;
+char StaffPlayerAcceleration;
+char StaffPlayerAggression;
+char StaffPlayerAgility;
+char StaffPlayerAnticipation;
+char StaffPlayerBalance;
+char StaffPlayerBravery; // Value
+char StaffPlayerConsistency;
+char StaffPlayerCorners;
+char StaffPlayerCrossing;
+char StaffPlayerDecisions;
+char StaffPlayerDirtiness;
+char StaffPlayerDribbling;
+char StaffPlayerFinishing;
+char StaffPlayerFlair;
+char StaffPlayerFreeKicks;
+char StaffPlayerHandling;
+char StaffPlayerHeading;
+char StaffPlayerImportantMatches;
+char StaffPlayerInjuryProneness;
+char StaffPlayerJumping;
+char StaffPlayerLeadership;
+char StaffPlayerLeftFoot;
+char StaffPlayerLongShots;
+char StaffPlayerMarking;
+char StaffPlayerMovement;
+char StaffPlayerNaturalFitness;
+char StaffPlayerOneOnOnes;
+char StaffPlayerPace;
+char StaffPlayerPassing;
+char StaffPlayerPenalties;
+char StaffPlayerPositioning;
+char StaffPlayerReflexes;
+char StaffPlayerRightFoot;
+char StaffPlayerStamina;
+char StaffPlayerStrength;
+char StaffPlayerTackling;
+char StaffPlayerTeamwork;
+char StaffPlayerTechnique;
+char StaffPlayerThrowIns;
+char StaffPlayerVersatility;
+char StaffPlayerVision;
+char StaffPlayerWorkRate;
+
+// runtime data
+char StaffPlayerMorale;
+};
+
+// -------------------------- //
+// Player details //
+// -------------------------- //
+
+struct cm3_staff_preferences
+{
+long StaffPreferencesID;
+CM3_CLUBS *StaffFavouriteClubs1;
+CM3_CLUBS *StaffFavouriteClubs2;
+CM3_CLUBS *StaffFavouriteClubs3;
+CM3_CLUBS *StaffDislikedClubs1;
+CM3_CLUBS *StaffDislikedClubs2;
+CM3_CLUBS *StaffDislikedClubs3;
+CM3_STAFF *StaffFavouriteStaff1;
+CM3_STAFF *StaffFavouriteStaff2;
+CM3_STAFF *StaffFavouriteStaff3;
+CM3_STAFF *StaffDislikedStaff1;
+CM3_STAFF *StaffDislikedStaff2;
+CM3_STAFF *StaffDislikedStaff3;
+};
+
+// -------------------------- //
+// Staff History //
+// -------------------------- //
+
+struct cm3_staff_history
+{
+long StaffHistoryID;
+CM3_STAFF *StaffHistoryStaff;
+short StaffHistoryYear;
+CM3_CLUBS *StaffHistoryClub;
+char StaffHistoryOnLoan;
+unsigned char StaffHistoryApps;
+unsigned char StaffHistoryGoals;
+};
+
+// -------------------------- //
+// Club Competitions //
+// -------------------------- //
+
+struct cm3_club_comps
+{
+long ClubCompID;
+char ClubCompName[ STANDARD_TXT_LENGTH ];
+char ClubCompGenderName;
+char ClubCompNameShort[ SHORT_TXT_LENGTH ];
+char ClubCompGenderNameShort;
+char ClubCompNameThreeLetter[ 4 ];
+char ClubCompScope;
+char ClubCompSelected;
+CM3_CONTINENTS *ClubCompContinent;
+CM3_NATIONS *ClubCompNation;
+CM3_COLOURS *ClubCompForegroundColour;
+CM3_COLOURS *ClubCompBackgroundColour;
+short ClubCompReputation; // Version 0x02 - Changed char->short
+};
+
+// -------------------------- //
+// Club Competition History //
+// -------------------------- //
+
+struct cm3_club_comp_history
+{
+long ClubCompHistoryID;
+CM3_CLUB_COMPS *ClubCompHistoryClubComp;
+short ClubCompHistoryYear;
+CM3_CLUBS *ClubCompHistoryWinners;
+CM3_CLUBS *ClubCompHistoryRunnersUp;
+CM3_CLUBS *ClubCompHistoryThirdPlaced;
+CM3_CLUBS *ClubCompHistoryHosts;
+};
+
+// -------------------------- //
+// Staff Competitions //
+// -------------------------- //
+
+struct cm3_staff_comps
+{
+long StaffCompID;
+char StaffCompName[ STANDARD_TXT_LENGTH ];
+char StaffCompGenderName;
+char StaffCompNameShort[ SHORT_TXT_LENGTH ];
+char StaffCompGenderNameShort;
+CM3_CONTINENTS *StaffCompContinent;
+CM3_NATIONS *StaffCompNation;
+CM3_COLOURS *StaffCompForegroundColour;
+CM3_COLOURS *StaffCompBackgroundColour;
+short StaffCompReputation; // Version 0x02 - Changed char->short
+};
+
+// -------------------------- //
+// Staff Competition History //
+// -------------------------- //
+
+struct cm3_staff_comp_history
+{
+long StaffCompHistoryID;
+CM3_STAFF_COMPS *StaffCompHistoryStaffComp;
+short StaffCompHistoryYear;
+char *StaffCompHistoryFirstPlacedFirstName;
+char *StaffCompHistoryFirstPlacedSecondName;
+CM3_STAFF *StaffCompHistoryFirstPlacedIndex;
+long StaffCompHistoryFirstPlacedInfo;
+char *StaffCompHistorySecondPlacedFirstName;
+char *StaffCompHistorySecondPlacedSecondName;
+CM3_STAFF *StaffCompHistorySecondPlacedIndex;
+long StaffCompHistorySecondPlacedInfo;
+char *StaffCompHistoryThirdPlacedFirstName;
+char *StaffCompHistoryThirdPlacedSecondName;
+CM3_STAFF *StaffCompHistoryThirdPlacedIndex;
+long StaffCompHistoryThirdPlacedInfo;
+};
+
+// -------------------------- //
+// Officials //
+// -------------------------- //
+
+struct cm3_officials
+{
+long OfficialID;
+char *OfficialFirstName;
+char *OfficialSecondName;
+CM_DATE OfficialDateOfBirth;
+short OfficialYearOfBirth;
+CM3_NATIONS *OfficialNation;
+CM3_CITIES *OfficialCity;
+short OfficialCurrentAbility;
+short OfficialPotentialAbility;
+short OfficialReputation;
+char OfficialAllowingFlow;
+char OfficialDiscipline;
+char OfficialImportantMatches;
+char OfficialPressure;
+char OfficialRefereeing;
+char OfficialRunningLine;
+char OfficialTimekeeping;
+};
+
+// -------------------------- //
+// Colours //
+// -------------------------- //
+
+struct cm3_colours
+{
+long ColourID;
+char ColourName[ STANDARD_TXT_LENGTH ];
+unsigned char ColourRedIntensity;
+unsigned char ColourGreenIntensity;
+unsigned char ColourBlueIntensity;
+};
+
+// -------------------------- //
+// Names //
+// -------------------------- //
+
+// The cm3_names structure contains the information upon a name which is used
+// by either the staff or officials within championship manager 3.
+struct cm3_names
+{
+char Name[ STANDARD_TXT_LENGTH ];
+long NameID;
+long Nation;
+char count;
+};
+
+// reset alignment
+#ifdef PLATFORM_MAC
+#pragma options align=reset
+#endif
+
+// -------------------------- //
+// Variables //
+// -------------------------- //
+
+#define MAX_INDEX_NAME 50
+
+// Index file struct //
+typedef struct
+{
+char filename[ MAX_INDEX_NAME + 1 ];
+long file_id;
+long table_sz;
+long offset;
+long version;
+} INDEX_TABLE;
+
+#ifdef DATABASE_CPP
+INDEX_TABLE index_info[ NUM_INDEX_TABLES ];
+
+static BOOL game_format_data = FALSE;
+static long num_of_friendlies = 0,
+num_of_humans = 0;
+
+// Table sizes //
+long cm3_continents_tbl_sz = 0;
+long cm3_nations_tbl_sz = 0;
+long cm3_cities_tbl_sz = 0;
+long cm3_stadiums_tbl_sz = 0;
+long cm3_clubs_tbl_sz = 0;
+long cm3_nation_clubs_tbl_sz = 0;
+long cm3_staff_tbl_sz = 0;
+long cm3_non_players_tbl_sz = 0;
+long cm3_players_tbl_sz = 0;
+long cm3_staff_preferences_tbl_sz = 0;
+long cm3_staff_history_tbl_sz = 0;
+long cm3_club_comps_tbl_sz = 0;
+long cm3_club_comp_history_tbl_sz = 0;
+long cm3_nation_club_comps_tbl_sz = 0;
+long cm3_nation_club_comp_history_tbl_sz = 0;
+long cm3_staff_comps_tbl_sz = 0;
+long cm3_staff_comp_history_tbl_sz = 0;
+long cm3_officials_tbl_sz = 0;
+long cm3_colours_tbl_sz = 0;
+long cm3_first_names_list_sz = 0;
+long cm3_second_names_list_sz = 0;
+long cm3_common_names_list_sz = 0;
+
+char use_real_players = 1;
+
+// Table ptrs //
+CM3_CONTINENTS *cm3_continents_tbl = NULL;
+CM3_NATIONS *cm3_nations_tbl = NULL;
+CM3_CITIES *cm3_cities_tbl = NULL;
+CM3_STADIUMS *cm3_stadiums_tbl = NULL;
+CM3_CLUBS *cm3_clubs_tbl = NULL;
+CM3_CLUBS *cm3_nation_clubs_tbl = NULL;
+CM3_STAFF *cm3_staff_tbl = NULL;
+CM3_NON_PLAYERS *cm3_non_players_tbl = NULL;
+CM3_PLAYERS *cm3_players_tbl = NULL;
+CM3_STAFF_PREFERENCES *cm3_staff_preferences_tbl = NULL;
+CM3_STAFF_HISTORY *cm3_staff_history_tbl = NULL;
+CM3_CLUB_COMPS *cm3_club_comps_tbl = NULL;
+CM3_CLUB_COMP_HISTORY *cm3_club_comp_history_tbl = NULL;
+CM3_CLUB_COMPS *cm3_nation_club_comps_tbl = NULL;
+CM3_CLUB_COMP_HISTORY *cm3_nation_club_comp_history_tbl = NULL;
+CM3_STAFF_COMPS *cm3_staff_comps_tbl = NULL;
+CM3_STAFF_COMP_HISTORY *cm3_staff_comp_history_tbl = NULL;
+CM3_OFFICIALS *cm3_officials_tbl = NULL;
+CM3_COLOURS *cm3_colours_tbl = NULL;
+CM3_NAMES *cm3_first_names_list = NULL;
+CM3_NAMES *cm3_second_names_list = NULL;
+CM3_NAMES *cm3_common_names_list = NULL;
+#else
+// Table sizes //
+extern long cm3_continents_tbl_sz;
+extern long cm3_nations_tbl_sz;
+extern long cm3_cities_tbl_sz;
+extern long cm3_stadiums_tbl_sz;
+extern long cm3_clubs_tbl_sz;
+extern long cm3_nation_clubs_tbl_sz;
+extern long cm3_staff_tbl_sz;
+extern long cm3_non_players_tbl_sz;
+extern long cm3_players_tbl_sz;
+extern long cm3_staff_preferences_tbl_sz;
+extern long cm3_staff_history_tbl_sz;
+extern long cm3_club_comps_tbl_sz;
+extern long cm3_club_comp_history_tbl_sz;
+extern long cm3_nation_club_comps_tbl_sz;
+extern long cm3_nation_club_comp_history_tbl_sz;
+extern long cm3_staff_comps_tbl_sz;
+extern long cm3_staff_comp_history_tbl_sz;
+extern long cm3_officials_tbl_sz;
+extern long cm3_colours_tbl_sz;
+extern long cm3_first_names_list_sz;
+extern long cm3_second_names_list_sz;
+extern long cm3_common_names_list_sz;
+
+// Table sizes //
+extern CM3_CONTINENTS *cm3_continents_tbl;
+extern CM3_NATIONS *cm3_nations_tbl;
+extern CM3_CITIES *cm3_cities_tbl;
+extern CM3_STADIUMS *cm3_stadiums_tbl;
+extern CM3_CLUBS *cm3_clubs_tbl;
+extern CM3_CLUBS *cm3_nation_clubs_tbl;
+extern CM3_STAFF *cm3_staff_tbl;
+extern CM3_NON_PLAYERS *cm3_non_players_tbl;
+extern CM3_PLAYERS *cm3_players_tbl;
+extern CM3_STAFF_PREFERENCES *cm3_staff_preferences_tbl;
+extern CM3_STAFF_HISTORY *cm3_staff_history_tbl;
+extern CM3_CLUB_COMPS *cm3_club_comps_tbl;
+extern CM3_CLUB_COMP_HISTORY *cm3_club_comp_history_tbl;
+extern CM3_CLUB_COMPS *cm3_nation_club_comps_tbl;
+extern CM3_CLUB_COMP_HISTORY *cm3_nation_club_comp_history_tbl;
+extern CM3_STAFF_COMPS *cm3_staff_comps_tbl;
+extern CM3_STAFF_COMP_HISTORY *cm3_staff_comp_history_tbl;
+extern CM3_OFFICIALS *cm3_officials_tbl;
+extern CM3_COLOURS *cm3_colours_tbl;
+extern CM3_NAMES *cm3_first_names_list;
+extern CM3_NAMES *cm3_second_names_list;
+extern CM3_NAMES *cm3_common_names_list;
+
+extern char use_real_players;
+#endif
+
+// Language header structure ..
+typedef struct
+{
+long club_tbl_sz;
+long continent_tbl_sz;
+long nation_comp_tbl_sz;
+long nation_tbl_sz;
+long cities_tbl_sz;
+long club_comp_tbl_sz;
+long stadiums_tbl_sz;
+long staff_comp_tbl_sz;
+} LANG_HEADER;
+
+// Structure containing club language information
+typedef struct
+{
+char ClubName[ STANDARD_TXT_LENGTH ];
+char GenderClubName;
+char ClubNameShort[ SHORT_TXT_LENGTH ];
+char GenderClubNameShort;
+} CLUB_LANG;
+
+// Structure containing continent language information
+typedef struct
+{
+char ContinentName[ SHORT_TXT_LENGTH ];
+char GenderContinentName;
+char ContinentNameThreeLetter[ 4 ];
+char ContinentNameNationality[ SHORT_TXT_LENGTH ];
+char ContinentFederationName[ LONG_TXT_LENGTH ];
+char GenderContinentFederationName;
+char ContinentFederationNameShort[ SHORT_TXT_LENGTH ];
+char GenderContinentFederationNameShort;
+} CONTINENT_LANG;
+
+// Structure containing nation competition language information
+typedef struct
+{
+
+[output truncated at 49991 of 87084 characters. Pass a larger max_chars (default 50000) to see more, or use read_page with a ref_id to focus on a smaller section.]

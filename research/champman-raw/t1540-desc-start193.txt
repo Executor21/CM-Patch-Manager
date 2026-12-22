@@ -1,0 +1,1334 @@
+Title: (5) [RESOURCES] Offsets - Page 8 - champman0102
+URL: https://champman0102.co.uk/viewtopic.php?t=1540&start=193&sd=d
+Source element: <div>
+---
+[RESOURCES] Offsets
+Post Reply
+
+Search
+Advanced search
+793 posts
+Page 8 of 32
+
+Previous
+ 1 … 6 7 8 9 10 … 32
+Next
+JackCustard
+Hot Prospect for the Future
+Posts: 55
+Joined: Thu Mar 17, 2022 2:58 am
+Has thanked: 14 times
+Been thanked: 5 times
+Contact:
+Contact JackCustard
+Re: Offsets
+Report
+Quote
+Thanks
+
+Post
+ by JackCustard » Thu May 15, 2025 5:09 pm
+
+Alan_v2 wrote:
+Sat May 27, 2023 7:01 pm
+clipeus wrote:
+Sat May 27, 2023 4:26 pm
+hello everyone, i need the offsets to see the profile of the club president.
+Show Chairman Attributes: viewtopic.php?f=35&t=1540&p=43930&hilit=Chairman#p43930
+
+Gozgoz1925 wrote:
+Sat May 27, 2023 6:18 pm
+Is there any offset changing size of fonts in the game?
+No.
+Read more ...
+Would applying the above Chairman Attributes patch through Nicks Patcher to an already patched .exe work with my current save, or would I have to start a new save for it to take effect?
+
+When I was patching the game initially I couldn't find the Chairman Attributes patch in the Misc Patches of Nicks Patcher. Have checked since and cannot find it still.
+Top
+davdav
+Patch Team
+Posts: 1037
+Joined: Sun Dec 13, 2020 3:57 pm
+Has thanked: 1050 times
+Been thanked: 2040 times
+Contact:
+Contact davdav
+Report
+Quote
+Thanks
+
+Post
+ by davdav » Thu May 15, 2025 1:22 pm
+
+Note: this is a good website to convert between decimal numbers and hex (use the double-precision field for the numbers in this post): https://gregstoll.com/~gregstoll/floattohex/
+
+To edit currency exchange rates:
+- In the function starting at 0043F7F0, look for the comments "Case x of switch 0043F803"
+- "x" will be a hex number that matches the order in which the currencies appear in the game (it starts at 0, so case 1 is the second currency in the game (Peso) and so on)
+
+Each block will have these lines:
+
+- These two represent the currency exchange (basically, how much of this currency is equivalent to 1 British pound):
+
+CODE: COPY TO CLIPBOARD
+
+MOV DWORD PTR DS:[AD9CB8],3D70A3D7
+MOV DWORD PTR DS:[AD9CBC],3FF7D70A
+- To convert this, you have to combine the two numbers, starting with the bottom one. So the full hex number is 3FF7D70A3D70A3D7. Converting it gives the decimal number 1.49, meaning that 1 pound equals 1.49 of this currency.
+- These two are related to the default choices in the transfer fee dropdown:
+
+CODE: COPY TO CLIPBOARD
+
+MOV DWORD PTR DS:[AD9DA0],0
+MOV DWORD PTR DS:[AD9DA4],40040000
+- In this case, the hex number 4004000000000000 represents the decimal number 2.5, which means that the dropdown values are multiplied by 2.5 for this currency.
+- These two represent the "step" multiplier when using the [+] and [-] buttons on transfer/contract screens:
+
+CODE: COPY TO CLIPBOARD
+
+MOV DWORD PTR DS:[AD9CC0],0
+MOV DWORD PTR DS:[AD9CC4],3FF00000
+- For pounds (the default), small transfer fees will go up/down by 1000 for small values, then this increases to 2000, 5000 etc as fees get larger.
+- In this case, the hex number 3FF0000000000000 represents the decimal number 1, meaning that the "step" is the same as default. For currencies with large exchange rates (like the Lira), this step will be larger.
+
+(note: for any of the hex numbers above, if the number has less than 8 digits, add zeroes to the left until it has 8 digits)
+Top
+muammergultekin
+Reserve Team Player
+Posts: 106
+Joined: Wed Nov 25, 2020 12:17 am
+Has thanked: 79 times
+Been thanked: 29 times
+Contact:
+Contact muammergultekin
+Report
+Quote
+Thanks
+
+Post
+ by muammergultekin » Wed May 07, 2025 5:34 pm
+
+TijaniBabangida wrote:
+Wed May 07, 2025 12:28 pm
+muammergultekin wrote:
+Wed May 07, 2025 3:30 am
+I want to make it easier to manage in foreign countries! I found such a patch, but,
+" Saturn v4/Job abroad boost.patch "
+Further changes made to allow managers to obtain jobs abroad easier.
+0069D315 JLE 0069D33E --> JMP 0069D33E Current ability
+0069D665 JLE 0069D6A8 --> JMP 0069D6A8 Age upper limit [59]
+0069D6E4 JGE 0069D751 --> JMP 0069D751 Age lower limit [45]
+0069EA7E JE 0069EABF --> JMP 0069EABF Manager's nation's developed state
+With this patch, while I am playing my own Turkish League, foreign coaches from outside come to my league a lot. I don't want this. Please write a patch code just to get more offers for me as a user.
+I just want to be accepted directly when I apply to the club I want.
+This thread is for people posting offsets they've found within the executable file that might be useful to those making patches. Please don't add random posts requesting patches to this thread.
+Read more ...
+Thank you. So where should I write this request? Could you please move my message to the relevant category.
+Top
+davdav
+Patch Team
+Posts: 1037
+Joined: Sun Dec 13, 2020 3:57 pm
+Has thanked: 1050 times
+Been thanked: 2040 times
+Contact:
+Contact davdav
+Report
+Quote
+Thanks
+
+Post
+ by davdav » Wed May 07, 2025 4:41 pm
+
+Xeno wrote:
+Wed May 07, 2025 9:23 am
+davdav wrote:
+Tue May 06, 2025 2:41 am
+For anyone making patches, the following functions are used by the game to add real-life fixtures in the first season for some leagues:
+
+CODE: COPY TO CLIPBOARD
+
+642A70 => Italian Serie A
+647230 => Italian Serie B
+64BE90 => Italian Serie C1/A
+650100 => Italian Serie C1/B
+6545C0 => Italian Serie C2/A
+658750 => Italian Serie C2/B
+65C8E0 => Italian Serie C2/C
+
+For any databases outside of the original one, you can change the first line of each of those functions to RETN, and you'll have all the space after that available as "free space" to add new code
+Hi davdav, you are making excellent patches for retro db . Perfect.
+Could you post them here for archiving and to let us learn?
+If possible, we can use them for other db's
+Read more ...
+Sure! I'll post some more notes here when I have the time
+Top
+TijaniBabangida
+Squad Rotation Player
+Posts: 671
+Joined: Sun Dec 17, 2023 12:42 am
+Has thanked: 69 times
+Been thanked: 141 times
+Contact:
+Contact TijaniBabangida
+Report
+Quote
+Thanks
+
+Post
+ by TijaniBabangida » Wed May 07, 2025 12:28 pm
+
+muammergultekin wrote:
+Wed May 07, 2025 3:30 am
+I want to make it easier to manage in foreign countries! I found such a patch, but,
+" Saturn v4/Job abroad boost.patch "
+Further changes made to allow managers to obtain jobs abroad easier.
+0069D315 JLE 0069D33E --> JMP 0069D33E Current ability
+0069D665 JLE 0069D6A8 --> JMP 0069D6A8 Age upper limit [59]
+0069D6E4 JGE 0069D751 --> JMP 0069D751 Age lower limit [45]
+0069EA7E JE 0069EABF --> JMP 0069EABF Manager's nation's developed state
+
+With this patch, while I am playing my own Turkish League, foreign coaches from outside come to my league a lot. I don't want this. Please write a patch code just to get more offers for me as a user.
+I just want to be accepted directly when I apply to the club I want.
+Read more ...
+This thread is for people posting offsets they've found within the executable file that might be useful to those making patches. Please don't add random posts requesting patches to this thread.
+These users thanked the author TijaniBabangida for the post:
+muammergultekin
+Top
+jaroslavtavgen
+Patch Team
+Posts: 111
+Joined: Sun Sep 29, 2024 4:11 pm
+Has thanked: 12 times
+Been thanked: 83 times
+Contact:
+Contact jaroslavtavgen
+Report
+Quote
+Thanks
+
+Post
+ by jaroslavtavgen » Wed May 07, 2025 11:35 am
+
+Paky87 wrote:
+Tue May 06, 2025 5:13 pm
+jaroslavtavgen wrote:
+Thu Apr 24, 2025 11:24 pm
+
+CODE: COPY TO CLIPBOARD
+
+00708A38 |. FEC1 INC CL
+Increase the number of goals when a goal is scored.
+
+If you change the code to:
+
+CODE: COPY TO CLIPBOARD
+
+00708A31 808451 BDF5000>ADD BYTE PTR DS:[ECX+EDX*2+F5BD],2
+00708A39 90 NOP
+00708A3A 90 NOP
+00708A3B 90 NOP
+
+you will play some basketball: 2 points for each goal.
+
+Hi @jaroslavtavgen, congratulations on the many code discoveries you post on the site! Since you posted this offset where the value of each single goal changes, I was wondering if it was possible to change all the rules of the game. For example the time of the match, the number of players on the field etc etc..
+Read more ...
+Is it possible? Yes. Do I know how to do that? No:)
+
+I think it would be best to focus on one change at a time and see what we can do/discover. Some changes are easier to implement, some are harder.
+
+For example, I am very much interested in reducing the randomness in the generation of results and in removing the "feature" where the team which has scored 5 goals stops trying so hard and usually either scores nothing further or 1-2 goals max in extreme cases. Those are hard changes to implement (I think I've even found the places in the code which looked like the ones handling the "5-goal habit" but altering those changed nothing).
+
+But other changes are easier to implement. It depends.
+
+And thank you for the congratulations!
+These users thanked the author jaroslavtavgen for the post:
+Sky18akavenator
+Top
+Xeno
+Patch Team
+Posts: 2514
+Joined: Wed Nov 25, 2020 7:01 am
+Has thanked: 256 times
+Been thanked: 885 times
+Contact:
+Contact Xeno
+Report
+Quote
+Thanks
+
+Post
+ by Xeno » Wed May 07, 2025 9:23 am
+
+davdav wrote:
+Tue May 06, 2025 2:41 am
+For anyone making patches, the following functions are used by the game to add real-life fixtures in the first season for some leagues:
+
+CODE: COPY TO CLIPBOARD
+
+642A70 => Italian Serie A
+647230 => Italian Serie B
+64BE90 => Italian Serie C1/A
+650100 => Italian Serie C1/B
+6545C0 => Italian Serie C2/A
+658750 => Italian Serie C2/B
+65C8E0 => Italian Serie C2/C
+
+For any databases outside of the original one, you can change the first line of each of those functions to RETN, and you'll have all the space after that available as "free space" to add new code
+Read more ...
+Hi davdav, you are making excellent patches for retro db . Perfect.
+Could you post them here for archiving and to let us learn?
+If possible, we can use them for other db's
+Top
+muammergultekin
+Reserve Team Player
+Posts: 106
+Joined: Wed Nov 25, 2020 12:17 am
+Has thanked: 79 times
+Been thanked: 29 times
+Contact:
+Contact muammergultekin
+Report
+Quote
+Thanks
+
+Post
+ by muammergultekin » Wed May 07, 2025 3:30 am
+
+I want to make it easier to manage in foreign countries! I found such a patch, but,
+" Saturn v4/Job abroad boost.patch "
+Further changes made to allow managers to obtain jobs abroad easier.
+0069D315 JLE 0069D33E --> JMP 0069D33E Current ability
+0069D665 JLE 0069D6A8 --> JMP 0069D6A8 Age upper limit [59]
+0069D6E4 JGE 0069D751 --> JMP 0069D751 Age lower limit [45]
+0069EA7E JE 0069EABF --> JMP 0069EABF Manager's nation's developed state
+
+With this patch, while I am playing my own Turkish League, foreign coaches from outside come to my league a lot. I don't want this. Please write a patch code just to get more offers for me as a user.
+I just want to be accepted directly when I apply to the club I want.
+Top
+Paky87
+Reserve Team Player
+Posts: 112
+Joined: Sun Dec 13, 2020 8:09 pm
+Has thanked: 12 times
+Been thanked: 1 time
+Contact:
+Contact Paky87
+Report
+Quote
+Thanks
+
+Post
+ by Paky87 » Tue May 06, 2025 5:13 pm
+
+jaroslavtavgen wrote:
+Thu Apr 24, 2025 11:24 pm
+
+CODE: COPY TO CLIPBOARD
+
+00708A38 |. FEC1 INC CL
+Increase the number of goals when a goal is scored.
+
+If you change the code to:
+
+CODE: COPY TO CLIPBOARD
+
+00708A31 808451 BDF5000>ADD BYTE PTR DS:[ECX+EDX*2+F5BD],2
+00708A39 90 NOP
+00708A3A 90 NOP
+00708A3B 90 NOP
+
+you will play some basketball: 2 points for each goal.
+
+Read more ...
+Hi @jaroslavtavgen, congratulations on the many code discoveries you post on the site! Since you posted this offset where the value of each single goal changes, I was wondering if it was possible to change all the rules of the game. For example the time of the match, the number of players on the field etc etc..
+Top
+davdav
+Patch Team
+Posts: 1037
+Joined: Sun Dec 13, 2020 3:57 pm
+Has thanked: 1050 times
+Been thanked: 2040 times
+Contact:
+Contact davdav
+Report
+Quote
+Thanks
+
+Post
+ by davdav » Tue May 06, 2025 2:41 am
+
+For anyone making patches, the following functions are used by the game to add real-life fixtures in the first season for some leagues:
+
+CODE: COPY TO CLIPBOARD
+
+642A70 => Italian Serie A
+647230 => Italian Serie B
+64BE90 => Italian Serie C1/A
+650100 => Italian Serie C1/B
+6545C0 => Italian Serie C2/A
+658750 => Italian Serie C2/B
+65C8E0 => Italian Serie C2/C
+
+For any databases outside of the original one, you can change the first line of each of those functions to RETN, and you'll have all the space after that available as "free space" to add new code
+Top
+jaroslavtavgen
+Patch Team
+Posts: 111
+Joined: Sun Sep 29, 2024 4:11 pm
+Has thanked: 12 times
+Been thanked: 83 times
+Contact:
+Contact jaroslavtavgen
+Report
+Quote
+Thanks
+
+Post
+ by jaroslavtavgen » Sat Apr 26, 2025 7:52 pm
+
+How to define if the year is the leap one? Here is the version of the algorithm from Championship Manager 01/02
+
+CODE: COPY TO CLIPBOARD
+
+0054CEDB |. 8BCE |MOV ECX,ESI // ESI = Year
+0054CEDD |. 81E1 FFFF0000 |AND ECX,0FFFF // Year should not be bigger than 65,535
+0054CEE5 |. 81E2 01000080 |AND EDX,80000001 // If the year is odd then EDX=1 otherwise EDX=0
+0054CEEB |. 79 05 |JNS SHORT 0054CEF2 // This jump will always be taken
+...
+0054CEF2 |> 83FA 01 |CMP EDX,1 // Is the year odd?
+0054CEF5 |. 74 34 |JE SHORT 0054CF2B // If it is than this is not a leap year
+0054CEF7 |. 8BC1 |MOV EAX,ECX // ECX = Year
+0054CEF9 |. 25 03000080 |AND EAX,80000003 // EAX = Year mod 4
+0054CEFE |. 79 05 |JNS SHORT cm0102.0054CF05 // This jump is always taken
+...
+0054CF05 |> 75 24 |JNZ SHORT cm0102.0054CF2B // If it is not every fourth year (4, 8, 12...1996...2024 etc.) then this is not a leap year
+0054CF07 |. 8BC1 |MOV EAX,ECX // If it is every fourth year (4, 8, 12...1996...2024 etc.) then we are here. ECX = Year.
+0054CF09 |. BD 64000000 |MOV EBP,64
+0054CF0E |. 99 |CDQ
+0054CF0F |. F7FD |IDIV EBP // We divide the Year by 100 and take the modulus of the division
+0054CF11 |. 85D2 |TEST EDX,EDX // Does the modulus equal zero?
+0054CF13 |. 75 0E |JNZ SHORT cm0102.0054CF23 // If it doesn't then this year IS the leap year.
+0054CF15 |. 8BC1 |MOV EAX,ECX // However if the modulus does equal zero we are here. ECX = Year
+0054CF17 |. B9 90010000 |MOV ECX,190
+0054CF1C |. 99 |CDQ
+0054CF1D |. F7F9 |IDIV ECX // We divide the year by 400 and take the modulus of the division
+0054CF1F |. 85D2 |TEST EDX,EDX // Does the modulus equal zero?
+0054CF21 |. 75 08 |JNZ SHORT cm0102.0054CF2B // If it doesn't then it is not a leap year
+0054CF23 |> 81C7 6E010000 |ADD EDI,16E // Otherwise it is a leap year. The program will add 366 to the total number of days
+0054CF29 |. EB 06 |JMP SHORT cm0102.0054CF31 // Skip the next line
+0054CF2B |> 81C7 6D010000 |ADD EDI,16D // If we are here then this is not a leap year and the program adds 365 to the total number of days
+These users thanked the author jaroslavtavgen for the post (total 4):
+Paky87, evesham, Nick+Co, Xeno
+Top
+jaroslavtavgen
+Patch Team
+Posts: 111
+Joined: Sun Sep 29, 2024 4:11 pm
+Has thanked: 12 times
+Been thanked: 83 times
+Contact:
+Contact jaroslavtavgen
+Report
+Quote
+Thanks
+
+Post
+ by jaroslavtavgen » Thu Apr 24, 2025 11:24 pm
+
+CODE: COPY TO CLIPBOARD
+
+00708A38 |. FEC1 INC CL
+Increase the number of goals when a goal is scored.
+
+If you change the code to:
+
+CODE: COPY TO CLIPBOARD
+
+00708A31 808451 BDF5000>ADD BYTE PTR DS:[ECX+EDX*2+F5BD],2
+00708A39 90 NOP
+00708A3A 90 NOP
+00708A3B 90 NOP
+
+you will play some basketball: 2 points for each goal.
+These users thanked the author jaroslavtavgen for the post (total 2):
+Paky87, evesham
+Top
+shatin19
+Reserve Team Player
+Posts: 196
+Joined: Thu Apr 15, 2021 10:13 am
+Location: Türkiye
+Has thanked: 280 times
+Been thanked: 52 times
+Contact:
+Contact shatin19
+Report
+Quote
+Thanks
+
+Post
+ by shatin19 » Thu Apr 10, 2025 11:16 am
+
+jaroslavtavgen wrote:
+Sun Mar 30, 2025 4:49 pm
+shatin19 wrote:
+Sun Mar 09, 2025 4:57 pm
+Can you tell me how to do it because I followed the steps you said but I got an error while uploading the file
+If I understand it correctly then the Turkish Premier League has the limit of 8 foreigners that can be bought.
+
+You can change this number to 127 (127 foreigners can be bought) by doing the following:
+
+1) Download the hex editor https://mh-nexus.de/downloads/HxDPortableSetup.zip
+
+2) Install this program. Then - open it.
+
+3) In this program open the file "cm0102.exe".
+
+4) Press "CTRL-G". Select "hex". Enter the number "5021AA" in the text box. Click on the "OK" button.
+
+5) The cursor should be on the "08" number (if it is not, something is wrong, stop the process).
+
+6) Change this number to 7F.
+
+7) Save the changes by pressing "CTRL-S" or clicking on the menu "File" and then "Save".
+
+This should change this limit from 8 foreign players to 127 foreign players.
+
+But I have tested it ONLY on the original game (CM0102 3.9.68), NOT on the modern updates.
+Read more ...
+
+Thanks bro I'll try it
+Top
+jaroslavtavgen
+Patch Team
+Posts: 111
+Joined: Sun Sep 29, 2024 4:11 pm
+Has thanked: 12 times
+Been thanked: 83 times
+Contact:
+Contact jaroslavtavgen
+Report
+Quote
+Thanks
+
+Post
+ by jaroslavtavgen » Sun Mar 30, 2025 11:45 pm
+
+There are several blocks of codes which identify the player.
+
+The first one is "Player ID 00 00 Address of the First Name Address of the Family Name".
+
+Example:
+
+8E 58 00 00 00 23 92 0C D4 22 EB 0C
+
+8E 58 - player ID
+00 23 92 0C - first name (Kevin)
+D4 22 EB 0C - family name (Hartert).
+
+If we take this player ID, multiply it by 79 (decimal) and add it to the value stored at the address AE2D0C, then we will get the address where the second id of this player is stored.
+
+Example:
+
+588E * 79 (decimal) = 18B53D2
+[AE2D0C] = 0DCC3020
+0DCC3020 + 18B53D2 = 0DE783F2
+
+At the address 0DE783F2 lays the value 000043FB. We can call this the second id of the player Kevin Hartert.
+
+If we multiply 000043FB by 80 (decimal) we get 00153E70.
+
+At the address of AE1050 lays the value 0C4BB710.
+At the address 0C4BB710 lays the value 0EA0F020.
+00153E70 + 0EA0F020 = 0EB62E90
+
+0EB62E90 8E 58 00 00 30 02 00 00 ˇX..0..
+
+8E 58 - id of the player Kevin
+30 02 - id of his club (Avenir Beggen)
+Top
+jaroslavtavgen
+Patch Team
+Posts: 111
+Joined: Sun Sep 29, 2024 4:11 pm
+Has thanked: 12 times
+Been thanked: 83 times
+Contact:
+Contact jaroslavtavgen
+Report
+Quote
+Thanks
+
+Post
+ by jaroslavtavgen » Sun Mar 30, 2025 9:53 pm
+
+Function that checks if the player is a foreign one and hence must be accounted under the foreigners limit: 53D980.
+
+I would suggest that if you change
+
+0053D992 |. B8 01000000 MOV EAX,1
+and
+0053D9C5 |. B8 01000000 MOV EAX,1
+and
+0053DB20 |. B8 01000000 MOV EAX,1
+
+to
+
+XOR EAX,EAX
+
+each
+
+then MAYBE none of the players will considered a foreign one.
+Top
+jaroslavtavgen
+Patch Team
+Posts: 111
+Joined: Sun Sep 29, 2024 4:11 pm
+Has thanked: 12 times
+Been thanked: 83 times
+Contact:
+Contact jaroslavtavgen
+Report
+Quote
+Thanks
+
+Post
+ by jaroslavtavgen » Sun Mar 30, 2025 4:49 pm
+
+shatin19 wrote:
+Sun Mar 09, 2025 4:57 pm
+Can you tell me how to do it because I followed the steps you said but I got an error while uploading the file
+If I understand it correctly then the Turkish Premier League has the limit of 8 foreigners that can be bought.
+
+You can change this number to 127 (127 foreigners can be bought) by doing the following:
+
+1) Download the hex editor https://mh-nexus.de/downloads/HxDPortableSetup.zip
+
+2) Install this program. Then - open it.
+
+3) In this program open the file "cm0102.exe".
+
+4) Press "CTRL-G". Select "hex". Enter the number "5021AA" in the text box. Click on the "OK" button.
+
+5) The cursor should be on the "08" number (if it is not, something is wrong, stop the process).
+
+6) Change this number to 7F.
+
+7) Save the changes by pressing "CTRL-S" or clicking on the menu "File" and then "Save".
+
+This should change this limit from 8 foreign players to 127 foreign players.
+
+But I have tested it ONLY on the original game (CM0102 3.9.68), NOT on the modern updates.
+Top
+jaroslavtavgen
+Patch Team
+Posts: 111
+Joined: Sun Sep 29, 2024 4:11 pm
+Has thanked: 12 times
+Been thanked: 83 times
+Contact:
+Contact jaroslavtavgen
+Report
+Quote
+Thanks
+
+Post
+ by jaroslavtavgen » Sun Mar 30, 2025 4:32 pm
+
+shatin19 wrote:
+Sun Mar 09, 2025 5:35 am
+Xeno wrote:
+Wed Nov 03, 2021 2:39 pm
+*** Foreign player limit in Turkey league patch
+
+If any issue , please feedback about Turkish leagues foreign rules and in game:
+
+Patch is here , you can follow instructions below:
+1* Open Notepad in computer and copy patch form into new Notepad file.
+2* Save this file with .patch extension ( you can also change file extension as .patch manually after saving file )
+3* Then apply it by using Nick+Co's CM0102Patcher (Tools > Apply Patchfile...)
+Nick+Co's CM0102Patcher >>> viewtopic.php?p=5214#p5214
+
+1st option
+Turkish Premier Division teams can buy 14 foreigner , can use 8 foreigners in match squad.
+Turkish 2. Division Category A teams can buy 5 foreigner , can use 4 foreigners in match squad.
+Turkish 2. Division Category B teams can not buy foreigners.
+Turkish Cup teams can use 8 foreigners in match squad.
+Reserve teams are activated for all teams. In reserve teams , you can only use max 8 players over 23 years in match squad and no foreigner restriction.
+
+CODE: COPY TO CLIPBOARD
+
+0x3e6c11 0x75 0xeb
+0x3e6cd6 0x75 0xeb
+0x4cec6f 0xd8 0xe0
+0x4cec75 0x74 0x75
+0x4e85b5 0x0 0x5
+0x4e8844 0x0 0x5
+0x5021aa 0x8 0x0e
+0x5021fd 0xd0 0xdc
+0x502206 0x0 0x4
+0x50221c 0x15 0x17
+0x502220 0x0 0x8
+0x502230 0x6 0x8
+2nd option
+Turkish Premier Division teams can buy 14 foreigner , can use 10 foreigners in match squad.
+Turkish 2. Division Category A teams can buy 5 foreigner , can use 5 foreigners in match squad.
+Turkish 2. Division Category B teams can not buy foreigners.
+Turkish Cup teams can use 10 foreigners in match squad.
+Reserve teams are activated for all teams. In reserve teams , you can only use max 8 players over 23 years in match squad and no foreigner restriction.
+
+CODE: COPY TO CLIPBOARD
+
+0x3e6c11 0x75 0xeb
+0x3e6cd6 0x75 0xeb
+0x4cec6f 0xd8 0xe0
+0x4cec75 0x74 0x75
+0x4e85b5 0x0 0x5
+0x4e8844 0x0 0x5
+0x5021aa 0x8 0x0e
+0x5021fd 0xd0 0xdc
+0x502206 0x0 0x5
+0x50221c 0x15 0x17
+0x502220 0x0 0x8
+0x502230 0x6 0x0a
+3rd option
+Turkish Premier Division teams can buy 14 foreigner , can use 14 foreigners in match squad.
+Turkish 2. Division Category A teams can buy 5 foreigner , can use 5 foreigners in match squad.
+Turkish 2. Division Category B teams can not buy foreigners.
+Turkish Cup teams can use 14 foreigners in match squad.
+Reserve teams are activated for all teams. In reserve teams , you can only use max 8 players over 23 years in match squad and no foreigner restriction.
+
+CODE: COPY TO CLIPBOARD
+
+0x3e6c11 0x75 0xeb
+0x3e6cd6 0x75 0xeb
+0x4cec6f 0xd8 0xe0
+0x4cec75 0x74 0x75
+0x4e85b5 0x0 0x5
+0x4e8844 0x0 0x5
+0x5021aa 0x8 0x0e
+0x5021fd 0xd0 0xdc
+0x502206 0x0 0x5
+0x50221c 0x15 0x17
+0x502220 0x0 0x8
+0x502230 0x6 0x0e
+4th option
+Turkish Premier Division teams can buy 21 foreigner , can use 14 foreigners in match squad.
+Turkish 2. Division Category A teams can buy 11 foreigner , can use 8 foreigners in match squad.
+Turkish 2. Division Category B teams can not buy foreigners.
+Turkish Cup teams can use 14 foreigners in match squad.
+Reserve teams are activated for all teams. In reserve teams , you can only use max 14 players over 23 years in match squad and no foreigner restriction.
+
+CODE: COPY TO CLIPBOARD
+
+0x3e6c11 0x75 0xeb
+0x3e6cd6 0x75 0xeb
+0x4cec6f 0xd8 0xe0
+0x4cec75 0x74 0x75
+0x4e85b5 0x0 0x0b
+0x4e8844 0x0 0x0b
+0x5021aa 0x8 0x15
+0x5021fd 0xd0 0xdc
+0x502206 0x0 0x8
+0x50221c 0x15 0x17
+0x502220 0x0 0x0e
+0x502230 0x6 0x0e
+How can I change the number of foreign players here as I want, for example, 14 foreigners can play in 14 leagues? Or how can I make them all unlimited?
+Read more ...
+I do not know about the updated version.
+
+But in the original CM0102 3.9.68 the offset 007E6C11 is never invoked. So I am not sure what that patch is doing.
+Top
+shatin19
+Reserve Team Player
+Posts: 196
+Joined: Thu Apr 15, 2021 10:13 am
+Location: Türkiye
+Has thanked: 280 times
+Been thanked: 52 times
+Contact:
+Contact shatin19
+Report
+Quote
+Thanks
+
+Post
+ by shatin19 » Sun Mar 09, 2025 4:57 pm
+
+Can you tell me how to do it because I followed the steps you said but I got an error while uploading the file
+Top
+shatin19
+Reserve Team Player
+Posts: 196
+Joined: Thu Apr 15, 2021 10:13 am
+Location: Türkiye
+Has thanked: 280 times
+Been thanked: 52 times
+Contact:
+Contact shatin19
+Report
+Quote
+Thanks
+
+Post
+ by shatin19 » Sun Mar 09, 2025 10:06 am
+
+shatin19 wrote:
+Sun Mar 09, 2025 10:05 am
+John Locke wrote:
+Thu Dec 03, 2020 3:01 pm
+All TV/prize offsets that I have (sorry about the format, it's from a config file for one of my apps):
+
+Offsets are literal, add 0x400000 to get Olly values, e.g. 0x563d becomes 0x40563d.
+
+CODE: COPY TO CLIPBOARD
+
+Argentina.Premier.Prize 0x563D int "Argentinian Premier Division Prize Money (£)"
+Argentina.Premier.TV 0x564B int "Argentinian Premier Division TV Money (£)"
+
+//Australia
+
+Belgium.First.Prize 0x1E9AD int "Belgian First Division Prize Money (£)"
+Belgium.First.TV 0x1E9BB int "Belgian First Division TV Money (£)"
+
+Belgium.Second.Prize 0x1FE6F int "Belgian Second Division Prize Money (£)"
+Belgium.Second.TV 0x1FE7B int "Belgian Second Division TV Money (£)"
+
+Brazil.First.TV 0x2A461 int "Brazilian First Division TV Money (£)"
+
+Brazil.Second.TV 0x2CA51 int "Brazilian Second Division TV Money (£)"
+
+//Brazil
+
+Croatia.First.Prize 0x1148AD int "Croatian First Division Prize Money (£)"
+Croatia.First.TV 0x1148BB int "Croatian First Division TV Money (£)"
+
+Croatia.Second.North.Prize 0x115DAD int "Croatian Second Division North Prize Money (£)"
+Croatia.Second.North.TV 0x115DBB int "Croatian Second Division North TV Prize Money (£)"
+
+Croatia.Second.South.Prize 0x116ECD int "Croatian Second Division South Prize Money (£)"
+Croatia.Second.South.TV 0x116EDB int "Croatian Second Division South TV Money (£)"
+
+Denmark.Premier.Prize 0x1539CD int "Danish Premier Division Prize Money (£)"
+Denmark.Premier.TV 0x1539DB int "Danish Premier Division TV Money (£)"
+
+Denmark.Second.Prize 0x154B3D int "Danish Second Division Prize Money (£)"
+
+England.Premier.Prize 0x174B1D int "English Premier Division Prize Money (£)"
+England.Premier.TV 0x174B40 int "English Premier Division TV Money (£)"
+
+England.Championship.Prize 0x172CEE int "English Championship Prize Money (£)"
+England.Championship.TV 0x172D66 int "English Championship TV Money (£)"
+
+England.First.Prize 0x17672D int "English First Division Prize Money (£)"
+England.First.TV 0x176750 int "English First Division TV Money (£)"
+
+England.Second.Prize 0x17806D int "English Second Division Prize Money (£)"
+England.Second.TV 0x178090 int "English Second Division TV Money (£)"
+
+England.Conference.Prize 0x16EDAD int "English Conference Prize Money (£)"
+England.Conference.TV 0x16EDBB int "English Conference TV Money (£)"
+
+England.ConferenceNorth.Prize 0x525C29 int "English Northern Conference / Welsh Premier Prize Money (£)"
+England.ConferenceNorth.TV 0x525E81 int "English Northern Conference / Welsh Premier TV Money (£)"
+
+England.FACup.Winner.Prize 0x16FA93 int "English FA Cup Winner Prize Money (£)"
+England.FACup.RunnerUp.Prize 0x16FA9E int "English FA Cup Runner-Up Prize Money (£)"
+England.FACup.SemiFinal.Prize 0x16F9ED int "English FA Cup Semi-Final Prize Money (£)"
+England.FACup.QuarterFinal.Prize 0x16F942 int "English FA Cup Quarter-Final Prize Money (£)"
+England.FACup.5thRound.Prize 0x16F896 int "English FA Cup 5th Round Prize Money (£)"
+England.FACup.4thRound.Prize 0x16F7D1 int "English FA Cup 4th Round Prize Money (£)"
+England.FACup.3rdRound.Prize 0x16F708 int "English FA Cup 3rd Round Prize Money (£)"
+England.FACup.2ndRound.Prize 0x16F5E8 int "English FA Cup 2nd Round Prize Money (£)"
+England.FACup.1stRound.Prize 0x16F4E6 int "English FA Cup 1st Round Prize Money (£)"
+England.FACup.QualifyingRound.Prize 0x16F44D int "English FA Cup Qualifying Round Prize Money (£)"
+
+Finland.Premier.Prize 0x195C6D int "Finland Premier Division Prize Money (£)"
+
+Germany.Bundesliga.Prize 0x1DB3C6 int "German Bundesliga Prize Money (£)"
+Germany.Bundesliga.TV 0x1DB3D4 int "German Bundesliga TV Money (£)"
+
+Germany.ZweiteBundesliga.Prize 0x1DF3AD int "German Zweite Bundesliga Prize Money (£)"
+Germany.ZweiteBundesliga.TV 0x1DF3BB int "German Zweite Bundesliga TV Money (£)"
+
+Germany.LeagueCupWinner.Prize 0x1DC1B5 int "German League Cup Winner Prize Money"
+
+Greece.Superleague.Prize 0x1EAE5D int "Greek Superleague Prize Money (£)"
+Greece.Superleague.TV 0x1EAE6B int "Greek Superleague TV Money (£)"
+
+Greece.FootballLeague.Prize 0x1EBDAD int "Greek Football League Prize Money (£)"
+Greece.FootballLeague.TV 0x1EBDBB int "Greek Football League TV Money (£)"
+
+Ireland.Premier.Prize 0x23A8D4 int "League of Ireland Premier Division Prize Money (£)"
+
+Italy.SerieA.Prize 0x24160D int "Italian Serie A Prize Money (£)"
+Italy.SerieA.TV 0x24161B int "Italian Serie A TV Money (£)"
+
+Italy.SerieB.Prize 0x24687D int "Italian Serie B Prize Money (£)"
+
+Italy.CoppaItalia.Winner.Prize 0x23F3C5 int "Italian Coppa Italia Winner Prize Money (£)"
+Italy.CoppaItalia.RunnerUp.Prize 0x23F10C int "Italian Cup Runner-Up Prize Money (£)"
+Italy.CoppaItalia.SemiFinal.Prize 0x23F061 int "Italian Cup Semi-Final Prize Money (£)"
+Italy.CoppaItalia.QuarterFinal.Prize 0x23EFC0 int "Italian Cup Quarter-Final Prize Money (£)"
+Italy.CoppaItalia.Last16.Prize 0x23EF1B int "Italian Cup Last 16 Prize Money (£)"
+Italy.CoppaItalia.4thRound.Prize 0x23EE83 int "Italian Cup 4th Round Prize Money (£)"
+
+Japan.J1.Prize 0x2635E6 int "Japanese J.League Division 1 Prize Money (£)"
+Japan.J1.TV 0x2635F4 int "Japanese J.League Division 1 TV Money (£)"
+
+Netherlands.Premier.Prize 0x1F852D int "Dutch Premier Division Prize Money (£)"
+Netherlands.Premier.TV 0x1F853B int "Dutch Premier Division TV Money (£)"
+
+NorthernIreland.Premier.Prize 0x38ED5D int "IFA Premiership Prize Money (£)"
+
+NorthernIreland.IrishCup.Winner.Prize 0x38AC65 int "Irish Cup Winner Prize (£)"
+NorthernIreland.IrishCup.RunnerUp.Prize 0x38AC6F int "Irish Cup Runner-Up Prize (£)"
+NorthernIreland.IrishCup.SemiFinal.Prize 0x38ABBF int "Irish Cup Semi-Final Prize (£)"
+NorthernIreland.IrishCup.QuarterFinal.Prize 0x38AADF int "Irish Cup Quarter-Final Prize (£)"
+NorthernIreland.IrishCup.Last16.Prize 0x38AA34 int "Irish Cup Last 16 Prize (£)"
+
+Norway.Premier.Prize 0x3926DD int "Norwegian Premier League Prize Money (£)"
+
+Poland.Premier.TV 0x3C966F int "Polish Premier League TV Money (£)"
+
+Portugal.Premier.Prize 0x3CF8FD int "Portuguese Primeira Liga Prize Money (£)"
+Portugal.Premier.TV 0x3CF90B int "Portuguese Primeira Liga TV Money (£)"
+
+Russia.Premier.Prize 0x3EB71B int "Russian Premier League Prize Money (£)"
+Russia.Premier.TV 0x3EB70D int "Russian Premier League TV Money (£)"
+
+Scotland.Premier.Prize 0x3F293B int "Scottish Premier League Prize Money (£)"
+Scotland.Premier.TV 0x3F2949 int "Scottish Premier League TV Money (£)"
+
+Scotland.FACup.Winner.Prize 0x3EDAD7 int "Scottish FA Cup Winner Prize Money (£)"
+Scotland.FACup.RunnerUp.Prize 0x3EDA2D int "Scottish FA Cup Runner-Up Prize Money (£)"
+Scotland.FACup.SemiFinal.Prize 0x3ED985 int "Scottish FA Cup Semi-Final Prize Money (£)"
+Scotland.FACup.QuarterFinal.Prize 0x3ED8DC int "Scottish FA Cup Quarter-Final Prize Money (£)"
+Scotland.FACup.Last16.Prize 0x3ED793 int "Scottish FA Cup Last 16 Prize Money (£)"
+Scotland.FACup.Last32.Prize 0x3ED6FA int "Scottish FA Cup Last 32 Prize Money (£)"
+
+SouthKorea.KLeague.Prize 0x26BC93 int "South Korean K League Prize Money (£)"
+
+Spain.Premier.Prize 0x44FDBA int "Spanish La Liga Prize Money (£)"
+Spain.Premier.TV 0x44FDC8 int "Spanish La Liga TV Money (£)"
+
+Sweden.Premier.Prize 0x49052D int "Swedish Premier (Allsvenskan) Prize Money (£)"
+
+Turkey.First.TV 0x4FDF60 int "Turkish Süper Lig TV Money (£)"
+Turkey.Second.TV 0x4FF24B int "Turkish First League TV Money (£)"
+
+Turkey.TurkishCup.Winner.Prize 0x4FCB74 int "Turkish Cup Winner Prize Money (£)"
+Turkey.TurkishCup.RunnerUp.Prize 0x4FCAC9 int "Turkish Cup Runner-Up Prize Money (£)"
+Turkey.TurkishCup.SemiFinal.Prize 0x4FCA22 int "Turkish Cup Semi-Final Prize Money (£)"
+Turkey.TurkishCup.QuarterFinal.Prize 0x4FC982 int "Turkish Cup Quarter-Final Prize Money (£)"
+Turkey.TurkishCup.Last16.Prize 0x4FC8D7 int "Turkish Cup Last 16 Prize Money (£)"
+Turkey.TurkishCup.Last32.Prize 0x4FC82E int "Turkish Cup Last 32 Prize Money (£)"
+Turkey.TurkishCup.Last64.Prize 0x4FC79A int "Turkish Cup Last 64 Prize Money (£)"
+
+//Wales
+
+Europe.ChampionsLeague.Winner.Prize 0x184539 int "Champions League Winner Prize Money (£)"
+Europe.ChampionsLeague.RunnerUp.Prize 0x184543 int "Champions League Runner-Up Prize Money (£)"
+Europe.ChampionsLeague.SemiFinal.Prize 0x18445F int "Champions League Semi-Final Prize Money (£)"
+Europe.ChampionsLeague.QuarterFinal.Prize 0x1843C0 int "Champions League Quarter-Final Prize Money (£)"
+
+Europe.ChampionsLeague.2ndGroupStageA.Prize 0x186066 int "Champions League 2nd Group Stage Money (£) (1 of 2)"
+Europe.ChampionsLeague.2ndGroupStageB.Prize 0x186085 int "Champions League 2nd Group Stage Money (£) (2 of 2)"
+
+Europe.ChampionsLeague.1stGroupStageA.Prize 0x185804 int "Champions League 1st Group Stage Money (£) (1 of 2)"
+Europe.ChampionsLeague.1stGroupStageB.Prize 0x185823 int "Champions League 1st Group Stage Money (£) (2 of 2)"
+
+Europe.ChampionsLeague.DrawMoneyA 0x183BD7 int "Champions League Draw Money (£) (1 of 4)"
+Europe.ChampionsLeague.DrawMoneyB 0x183BF2 int "Champions League Draw Money (£) (2 of 4)"
+Europe.ChampionsLeague.DrawMoneyC 0x183C10 int "Champions League Draw Money (£) (3 of 4)"
+Europe.ChampionsLeague.DrawMoneyD 0x183C29 int "Champions League Draw Money (£) (4 of 4)"
+
+Europe.ChampionsLeague.WinMoneyA 0x183BAB int "Champions League Win Money (£) (1 of 2)"
+Europe.ChampionsLeague.WinMoneyB 0x183BC6 int "Champions League Win Money (£) (2 of 2)"
+
+Europe.UEFACup.Winner.Prize 0x502B6A int "UEFA Cup Winner Prize Money (£)"
+Europe.UEFACup.RunnerUp.Prize 0x502AE7 int "UEFA Cup Runner-Up Prize Money (£)"
+Europe.UEFACup.SemiFinal.Prize 0x502A64 int "UEFA Cup Semi-Final Prize Money (£)"
+
+Europe.UEFACup.QuarterFinal.Prize 0x5029E1 int "UEFA Cup Quarter-Final Prize Money (£)"
+Europe.UEFACup.4thRound.Prize 0x502960 int "UEFA Cup 4th Round Prize Money (£)"
+Europe.UEFACup.3rdRound.Prize 0x5028CB int "UEFA Cup 3rd Round Prize Money (£)"
+
+I didn't understand this. Can you please explain it in a video? You can send a link for the video.
+Read more ...
+Or can you explain it to me visually here? (I'm talking about the Turkish league. Including Turkish Cup earnings)
+Top
+shatin19
+Reserve Team Player
+Posts: 196
+Joined: Thu Apr 15, 2021 10:13 am
+Location: Türkiye
+Has thanked: 280 times
+Been thanked: 52 times
+Contact:
+Contact shatin19
+Report
+Quote
+Thanks
+
+Post
+ by shatin19 » Sun Mar 09, 2025 10:05 am
+
+John Locke wrote:
+Thu Dec 03, 2020 3:01 pm
+All TV/prize offsets that I have (sorry about the format, it's from a config file for one of my apps):
+
+Offsets are literal, add 0x400000 to get Olly values, e.g. 0x563d becomes 0x40563d.
+
+CODE: COPY TO CLIPBOARD
+
+Argentina.Premier.Prize 0x563D int "Argentinian Premier Division Prize Money (£)"
+Argentina.Premier.TV 0x564B int "Argentinian Premier Division TV Money (£)"
+
+//Australia
+
+Belgium.First.Prize 0x1E9AD int "Belgian First Division Prize Money (£)"
+Belgium.First.TV 0x1E9BB int "Belgian First Division TV Money (£)"
+
+Belgium.Second.Prize 0x1FE6F int "Belgian Second Division Prize Money (£)"
+Belgium.Second.TV 0x1FE7B int "Belgian Second Division TV Money (£)"
+
+Brazil.First.TV 0x2A461 int "Brazilian First Division TV Money (£)"
+
+Brazil.Second.TV 0x2CA51 int "Brazilian Second Division TV Money (£)"
+
+//Brazil
+
+Croatia.First.Prize 0x1148AD int "Croatian First Division Prize Money (£)"
+Croatia.First.TV 0x1148BB int "Croatian First Division TV Money (£)"
+
+Croatia.Second.North.Prize 0x115DAD int "Croatian Second Division North Prize Money (£)"
+Croatia.Second.North.TV 0x115DBB int "Croatian Second Division North TV Prize Money (£)"
+
+Croatia.Second.South.Prize 0x116ECD int "Croatian Second Division South Prize Money (£)"
+Croatia.Second.South.TV 0x116EDB int "Croatian Second Division South TV Money (£)"
+
+Denmark.Premier.Prize 0x1539CD int "Danish Premier Division Prize Money (£)"
+Denmark.Premier.TV 0x1539DB int "Danish Premier Division TV Money (£)"
+
+Denmark.Second.Prize 0x154B3D int "Danish Second Division Prize Money (£)"
+
+England.Premier.Prize 0x174B1D int "English Premier Division Prize Money (£)"
+England.Premier.TV 0x174B40 int "English Premier Division TV Money (£)"
+
+England.Championship.Prize 0x172CEE int "English Championship Prize Money (£)"
+England.Championship.TV 0x172D66 int "English Championship TV Money (£)"
+
+England.First.Prize 0x17672D int "English First Division Prize Money (£)"
+England.First.TV 0x176750 int "English First Division TV Money (£)"
+
+England.Second.Prize 0x17806D int "English Second Division Prize Money (£)"
+England.Second.TV 0x178090 int "English Second Division TV Money (£)"
+
+England.Conference.Prize 0x16EDAD int "English Conference Prize Money (£)"
+England.Conference.TV 0x16EDBB int "English Conference TV Money (£)"
+
+England.ConferenceNorth.Prize 0x525C29 int "English Northern Conference / Welsh Premier Prize Money (£)"
+England.ConferenceNorth.TV 0x525E81 int "English Northern Conference / Welsh Premier TV Money (£)"
+
+England.FACup.Winner.Prize 0x16FA93 int "English FA Cup Winner Prize Money (£)"
+England.FACup.RunnerUp.Prize 0x16FA9E int "English FA Cup Runner-Up Prize Money (£)"
+England.FACup.SemiFinal.Prize 0x16F9ED int "English FA Cup Semi-Final Prize Money (£)"
+England.FACup.QuarterFinal.Prize 0x16F942 int "English FA Cup Quarter-Final Prize Money (£)"
+England.FACup.5thRound.Prize 0x16F896 int "English FA Cup 5th Round Prize Money (£)"
+England.FACup.4thRound.Prize 0x16F7D1 int "English FA Cup 4th Round Prize Money (£)"
+England.FACup.3rdRound.Prize 0x16F708 int "English FA Cup 3rd Round Prize Money (£)"
+England.FACup.2ndRound.Prize 0x16F5E8 int "English FA Cup 2nd Round Prize Money (£)"
+England.FACup.1stRound.Prize 0x16F4E6 int "English FA Cup 1st Round Prize Money (£)"
+England.FACup.QualifyingRound.Prize 0x16F44D int "English FA Cup Qualifying Round Prize Money (£)"
+
+Finland.Premier.Prize 0x195C6D int "Finland Premier Division Prize Money (£)"
+
+Germany.Bundesliga.Prize 0x1DB3C6 int "German Bundesliga Prize Money (£)"
+Germany.Bundesliga.TV 0x1DB3D4 int "German Bundesliga TV Money (£)"
+
+Germany.ZweiteBundesliga.Prize 0x1DF3AD int "German Zweite Bundesliga Prize Money (£)"
+Germany.ZweiteBundesliga.TV 0x1DF3BB int "German Zweite Bundesliga TV Money (£)"
+
+Germany.LeagueCupWinner.Prize 0x1DC1B5 int "German League Cup Winner Prize Money"
+
+Greece.Superleague.Prize 0x1EAE5D int "Greek Superleague Prize Money (£)"
+Greece.Superleague.TV 0x1EAE6B int "Greek Superleague TV Money (£)"
+
+Greece.FootballLeague.Prize 0x1EBDAD int "Greek Football League Prize Money (£)"
+Greece.FootballLeague.TV 0x1EBDBB int "Greek Football League TV Money (£)"
+
+Ireland.Premier.Prize 0x23A8D4 int "League of Ireland Premier Division Prize Money (£)"
+
+Italy.SerieA.Prize 0x24160D int "Italian Serie A Prize Money (£)"
+Italy.SerieA.TV 0x24161B int "Italian Serie A TV Money (£)"
+
+Italy.SerieB.Prize 0x24687D int "Italian Serie B Prize Money (£)"
+
+Italy.CoppaItalia.Winner.Prize 0x23F3C5 int "Italian Coppa Italia Winner Prize Money (£)"
+Italy.CoppaItalia.RunnerUp.Prize 0x23F10C int "Italian Cup Runner-Up Prize Money (£)"
+Italy.CoppaItalia.SemiFinal.Prize 0x23F061 int "Italian Cup Semi-Final Prize Money (£)"
+Italy.CoppaItalia.QuarterFinal.Prize 0x23EFC0 int "Italian Cup Quarter-Final Prize Money (£)"
+Italy.CoppaItalia.Last16.Prize 0x23EF1B int "Italian Cup Last 16 Prize Money (£)"
+Italy.CoppaItalia.4thRound.Prize 0x23EE83 int "Italian Cup 4th Round Prize Money (£)"
+
+Japan.J1.Prize 0x2635E6 int "Japanese J.League Division 1 Prize Money (£)"
+Japan.J1.TV 0x2635F4 int "Japanese J.League Division 1 TV Money (£)"
+
+Netherlands.Premier.Prize 0x1F852D int "Dutch Premier Division Prize Money (£)"
+Netherlands.Premier.TV 0x1F853B int "Dutch Premier Division TV Money (£)"
+
+NorthernIreland.Premier.Prize 0x38ED5D int "IFA Premiership Prize Money (£)"
+
+NorthernIreland.IrishCup.Winner.Prize 0x38AC65 int "Irish Cup Winner Prize (£)"
+NorthernIreland.IrishCup.RunnerUp.Prize 0x38AC6F int "Irish Cup Runner-Up Prize (£)"
+NorthernIreland.IrishCup.SemiFinal.Prize 0x38ABBF int "Irish Cup Semi-Final Prize (£)"
+NorthernIreland.IrishCup.QuarterFinal.Prize 0x38AADF int "Irish Cup Quarter-Final Prize (£)"
+NorthernIreland.IrishCup.Last16.Prize 0x38AA34 int "Irish Cup Last 16 Prize (£)"
+
+Norway.Premier.Prize 0x3926DD int "Norwegian Premier League Prize Money (£)"
+
+Poland.Premier.TV 0x3C966F int "Polish Premier League TV Money (£)"
+
+Portugal.Premier.Prize 0x3CF8FD int "Portuguese Primeira Liga Prize Money (£)"
+Portugal.Premier.TV 0x3CF90B int "Portuguese Primeira Liga TV Money (£)"
+
+Russia.Premier.Prize 0x3EB71B int "Russian Premier League Prize Money (£)"
+Russia.Premier.TV 0x3EB70D int "Russian Premier League TV Money (£)"
+
+Scotland.Premier.Prize 0x3F293B int "Scottish Premier League Prize Money (£)"
+Scotland.Premier.TV 0x3F2949 int "Scottish Premier League TV Money (£)"
+
+Scotland.FACup.Winner.Prize 0x3EDAD7 int "Scottish FA Cup Winner Prize Money (£)"
+Scotland.FACup.RunnerUp.Prize 0x3EDA2D int "Scottish FA Cup Runner-Up Prize Money (£)"
+Scotland.FACup.SemiFinal.Prize 0x3ED985 int "Scottish FA Cup Semi-Final Prize Money (£)"
+Scotland.FACup.QuarterFinal.Prize 0x3ED8DC int "Scottish FA Cup Quarter-Final Prize Money (£)"
+Scotland.FACup.Last16.Prize 0x3ED793 int "Scottish FA Cup Last 16 Prize Money (£)"
+Scotland.FACup.Last32.Prize 0x3ED6FA int "Scottish FA Cup Last 32 Prize Money (£)"
+
+SouthKorea.KLeague.Prize 0x26BC93 int "South Korean K League Prize Money (£)"
+
+Spain.Premier.Prize 0x44FDBA int "Spanish La Liga Prize Money (£)"
+Spain.Premier.TV 0x44FDC8 int "Spanish La Liga TV Money (£)"
+
+Sweden.Premier.Prize 0x49052D int "Swedish Premier (Allsvenskan) Prize Money (£)"
+
+Turkey.First.TV 0x4FDF60 int "Turkish Süper Lig TV Money (£)"
+Turkey.Second.TV 0x4FF24B int "Turkish First League TV Money (£)"
+
+Turkey.TurkishCup.Winner.Prize 0x4FCB74 int "Turkish Cup Winner Prize Money (£)"
+Turkey.TurkishCup.RunnerUp.Prize 0x4FCAC9 int "Turkish Cup Runner-Up Prize Money (£)"
+Turkey.TurkishCup.SemiFinal.Prize 0x4FCA22 int "Turkish Cup Semi-Final Prize Money (£)"
+Turkey.TurkishCup.QuarterFinal.Prize 0x4FC982 int "Turkish Cup Quarter-Final Prize Money (£)"
+Turkey.TurkishCup.Last16.Prize 0x4FC8D7 int "Turkish Cup Last 16 Prize Money (£)"
+Turkey.TurkishCup.Last32.Prize 0x4FC82E int "Turkish Cup Last 32 Prize Money (£)"
+Turkey.TurkishCup.Last64.Prize 0x4FC79A int "Turkish Cup Last 64 Prize Money (£)"
+
+//Wales
+
+Europe.ChampionsLeague.Winner.Prize 0x184539 int "Champions League Winner Prize Money (£)"
+Europe.ChampionsLeague.RunnerUp.Prize 0x184543 int "Champions League Runner-Up Prize Money (£)"
+Europe.ChampionsLeague.SemiFinal.Prize 0x18445F int "Champions League Semi-Final Prize Money (£)"
+Europe.ChampionsLeague.QuarterFinal.Prize 0x1843C0 int "Champions League Quarter-Final Prize Money (£)"
+
+Europe.ChampionsLeague.2ndGroupStageA.Prize 0x186066 int "Champions League 2nd Group Stage Money (£) (1 of 2)"
+Europe.ChampionsLeague.2ndGroupStageB.Prize 0x186085 int "Champions League 2nd Group Stage Money (£) (2 of 2)"
+
+Europe.ChampionsLeague.1stGroupStageA.Prize 0x185804 int "Champions League 1st Group Stage Money (£) (1 of 2)"
+Europe.ChampionsLeague.1stGroupStageB.Prize 0x185823 int "Champions League 1st Group Stage Money (£) (2 of 2)"
+
+Europe.ChampionsLeague.DrawMoneyA 0x183BD7 int "Champions League Draw Money (£) (1 of 4)"
+Europe.ChampionsLeague.DrawMoneyB 0x183BF2 int "Champions League Draw Money (£) (2 of 4)"
+Europe.ChampionsLeague.DrawMoneyC 0x183C10 int "Champions League Draw Money (£) (3 of 4)"
+Europe.ChampionsLeague.DrawMoneyD 0x183C29 int "Champions League Draw Money (£) (4 of 4)"
+
+Europe.ChampionsLeague.WinMoneyA 0x183BAB int "Champions League Win Money (£) (1 of 2)"
+Europe.ChampionsLeague.WinMoneyB 0x183BC6 int "Champions League Win Money (£) (2 of 2)"
+
+Europe.UEFACup.Winner.Prize 0x502B6A int "UEFA Cup Winner Prize Money (£)"
+Europe.UEFACup.RunnerUp.Prize 0x502AE7 int "UEFA Cup Runner-Up Prize Money (£)"
+Europe.UEFACup.SemiFinal.Prize 0x502A64 int "UEFA Cup Semi-Final Prize Money (£)"
+
+Europe.UEFACup.QuarterFinal.Prize 0x5029E1 int "UEFA Cup Quarter-Final Prize Money (£)"
+Europe.UEFACup.4thRound.Prize 0x502960 int "UEFA Cup 4th Round Prize Money (£)"
+Europe.UEFACup.3rdRound.Prize 0x5028CB int "UEFA Cup 3rd Round Prize Money (£)"
+
+Read more ...
+I didn't understand this. Can you please explain it in a video? You can send a link for the video.
+Top
+shatin19
+Reserve Team Player
+Posts: 196
+Joined: Thu Apr 15, 2021 10:13 am
+Location: Türkiye
+Has thanked: 280 times
+Been thanked: 52 times
+Contact:
+Contact shatin19
+Report
+Quote
+Thanks
+
+Post
+ by shatin19 » Sun Mar 09, 2025 9:00 am
+
+Xeno wrote:
+Sun Mar 09, 2025 7:54 am
+shatin19 wrote:
+Sun Mar 09, 2025 5:35 am
+Xeno wrote:
+Wed Nov 03, 2021 2:39 pm
+*** Foreign player limit in Turkey league patch
+
+If any issue , please feedback about Turkish leagues foreign rules and in game:
+
+Patch is here , you can follow instructions below:
+1* Open Notepad in computer and copy patch form into new Notepad file.
+2* Save this file with .patch extension ( you can also change file extension as .patch manually after saving file )
+3* Then apply it by using Nick+Co's CM0102Patcher (Tools > Apply Patchfile...)
+Nick+Co's CM0102Patcher >>> viewtopic.php?p=5214#p5214
+
+1st option
+Turkish Premier Division teams can buy 14 foreigner , can use 8 foreigners in match squad.
+Turkish 2. Division Category A teams can buy 5 foreigner , can use 4 foreigners in match squad.
+Turkish 2. Division Category B teams can not buy foreigners.
+Turkish Cup teams can use 8 foreigners in match squad.
+Reserve teams are activated for all teams. In reserve teams , you can only use max 8 players over 23 years in match squad and no foreigner restriction.
+
+CODE: COPY TO CLIPBOARD
+
+0x3e6c11 0x75 0xeb
+0x3e6cd6 0x75 0xeb
+0x4cec6f 0xd8 0xe0
+0x4cec75 0x74 0x75
+0x4e85b5 0x0 0x5
+0x4e8844 0x0 0x5
+0x5021aa 0x8 0x0e
+0x5021fd 0xd0 0xdc
+0x502206 0x0 0x4
+0x50221c 0x15 0x17
+0x502220 0x0 0x8
+0x502230 0x6 0x8
+2nd option
+Turkish Premier Division teams can buy 14 foreigner , can use 10 foreigners in match squad.
+Turkish 2. Division Category A teams can buy 5 foreigner , can use 5 foreigners in match squad.
+Turkish 2. Division Category B teams can not buy foreigners.
+Turkish Cup teams can use 10 foreigners in match squad.
+Reserve teams are activated for all teams. In reserve teams , you can only use max 8 players over 23 years in match squad and no foreigner restriction.
+
+CODE: COPY TO CLIPBOARD
+
+0x3e6c11 0x75 0xeb
+0x3e6cd6 0x75 0xeb
+0x4cec6f 0xd8 0xe0
+0x4cec75 0x74 0x75
+0x4e85b5 0x0 0x5
+0x4e8844 0x0 0x5
+0x5021aa 0x8 0x0e
+0x5021fd 0xd0 0xdc
+0x502206 0x0 0x5
+0x50221c 0x15 0x17
+0x502220 0x0 0x8
+0x502230 0x6 0x0a
+3rd option
+Turkish Premier Division teams can buy 14 foreigner , can use 14 foreigners in match squad.
+Turkish 2. Division Category A teams can buy 5 foreigner , can use 5 foreigners in match squad.
+Turkish 2. Division Category B teams can not buy foreigners.
+Turkish Cup teams can use 14 foreigners in match squad.
+Reserve teams are activated for all teams. In reserve teams , you can only use max 8 players over 23 years in match squad and no foreigner restriction.
+
+CODE: COPY TO CLIPBOARD
+
+0x3e6c11 0x75 0xeb
+0x3e6cd6 0x75 0xeb
+0x4cec6f 0xd8 0xe0
+0x4cec75 0x74 0x75
+0x4e85b5 0x0 0x5
+0x4e8844 0x0 0x5
+0x5021aa 0x8 0x0e
+0x5021fd 0xd0 0xdc
+0x502206 0x0 0x5
+0x50221c 0x15 0x17
+0x502220 0x0 0x8
+0x502230 0x6 0x0e
+4th option
+Turkish Premier Division teams can buy 21 foreigner , can use 14 foreigners in match squad.
+Turkish 2. Division Category A teams can buy 11 foreigner , can use 8 foreigners in match squad.
+Turkish 2. Division Category B teams can not buy foreigners.
+Turkish Cup teams can use 14 foreigners in match squad.
+Reserve teams are activated for all teams. In reserve teams , you can only use max 14 players over 23 years in match squad and no foreigner restriction.
+
+CODE: COPY TO CLIPBOARD
+
+0x3e6c11 0x75 0xeb
+0x3e6cd6 0x75 0xeb
+0x4cec6f 0xd8 0xe0
+0x4cec75 0x74 0x75
+0x4e85b5 0x0 0x0b
+0x4e8844 0x0 0x0b
+0x5021aa 0x8 0x15
+0x5021fd 0xd0 0xdc
+0x502206 0x0 0x8
+0x50221c 0x15 0x17
+0x502220 0x0 0x0e
+0x502230 0x6 0x0e
+How can I change the number of foreign players here as I want, for example, 14 foreigners can play in 14 leagues? Or how can I make them all unlimited?
+You can apply patch of 3rd and 4th option ?
+Read more ...
+Yes, I will do them too, but how can I make them all unlimited?
+Top
+Xeno
+Patch Team
+Posts: 2514
+Joined: Wed Nov 25, 2020 7:01 am
+Has thanked: 256 times
+Been thanked: 885 times
+Contact:
+Contact Xeno
+Report
+Quote
+Thanks
+
+Post
+ by Xeno » Sun Mar 09, 2025 7:54 am
+
+shatin19 wrote:
+Sun Mar 09, 2025 5:35 am
+Xeno wrote:
+Wed Nov 03, 2021 2:39 pm
+*** Foreign player limit in Turkey league patch
+
+If any issue , please feedback about Turkish leagues foreign rules and in game:
+
+Patch is here , you can follow instructions below:
+1* Open Notepad in computer and copy patch form into new Notepad file.
+2* Save this file with .patch extension ( you can also change file extension as .patch manually after saving file )
+3* Then apply it by using Nick+Co's CM0102Patcher (Tools > Apply Patchfile...)
+Nick+Co's CM0102Patcher >>> viewtopic.php?p=5214#p5214
+
+1st option
+Turkish Premier Division teams can buy 14 foreigner , can use 8 foreigners in match squad.
+Turkish 2. Division Category A teams can buy 5 foreigner , can use 4 foreigners in match squad.
+Turkish 2. Division Category B teams can not buy foreigners.
+Turkish Cup teams can use 8 foreigners in match squad.
+Reserve teams are activated for all teams. In reserve teams , you can only use max 8 players over 23 years in match squad and no foreigner restriction.
+
+CODE: COPY TO CLIPBOARD
+
+0x3e6c11 0x75 0xeb
+0x3e6cd6 0x75 0xeb
+0x4cec6f 0xd8 0xe0
+0x4cec75 0x74 0x75
+0x4e85b5 0x0 0x5
+0x4e8844 0x0 0x5
+0x5021aa 0x8 0x0e
+0x5021fd 0xd0 0xdc
+0x502206 0x0 0x4
+0x50221c 0x15 0x17
+0x502220 0x0 0x8
+0x502230 0x6 0x8
+2nd option
+Turkish Premier Division teams can buy 14 foreigner , can use 10 foreigners in match squad.
+
+[output truncated at 49974 of 58934 characters. Pass a larger max_chars (default 50000) to see more, or use read_page with a ref_id to focus on a smaller section.]
