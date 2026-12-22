@@ -20,6 +20,8 @@ function finish(catalog, orig) {
     if (TEXTS[c.id] === undefined) throw new Error('no description for ' + c.id);
     c.desc = TEXTS[c.id];
     c.name = titleCase(c.name);
+    c.group = titleCase(c.group || 'Other');
+    c.source = titleCase(c.source).replace(/Davdav/g, 'DavDav');
   }
   return catalog;
 }

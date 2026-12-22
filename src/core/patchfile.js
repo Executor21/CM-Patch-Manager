@@ -3,12 +3,13 @@
 const pt = require('./patcher');
 const hex = (a) => Buffer.from(a).toString('hex');
 
+// A byte order mark at the start (read as UTF-8 or as latin1) is dropped, so it cannot hide the first line.
 // An offset that a file lists more than once (the GK kit file lists a table of colours): the first line counts,
 // bytes.dups says how many later lines were left out.
 function parse(text) {
   const bytes = [], seen = new Set();
   bytes.dups = 0;
-  for (const line of text.split(/\r?\n/)) {
+  for (const line of text.replace(/^(?:\uFEFF|\u00EF\u00BB\u00BF)/, '').split(/\r?\n/)) {
     const m = /^\s*(?:0x)?([0-9A-Fa-f]{1,8})\s*[: ]\s*(?:0x)?([0-9A-Fa-f]{1,2})\s+(?:0x)?([0-9A-Fa-f]{1,2})\s*$/.exec(line);
     if (!m) continue;
     const o = parseInt(m[1], 16);

@@ -108,7 +108,7 @@ test('the shared code is the same as in CM Start Year', () => {
 });
 
 test('forum patches are grouped and the groups are known', () => {
-  const groups = new Set(['Screens and menus', 'Colours and kits', 'Texts', 'Economy and board', 'Game rules', 'Bug fixes', 'Database and competitions', 'Start and system', 'Base code']);
+  const groups = new Set(['Screens And Menus', 'Game Speed', 'Match Engine Fixes', 'For Testing', 'Colours And Kits', 'Texts', 'Economy And Board', 'Game Rules', 'Bug Fixes', 'Database And Competitions', 'Start And System', 'Base Code']);
   for (const p of cat.CATALOG) assert.ok(groups.has(p.group), p.id + ' has group ' + p.group);
   assert.ok(cat.CATALOG.filter(p => p.id.startsWith('fo:')).length >= 28);
 });
@@ -136,4 +136,26 @@ test('the four Rust v2.0 patches are in the catalog with the original bytes they
     assert.ok(p, id);
     for (const [o, ov] of p.edits) assert.strictEqual(Buffer.from(orig.subarray(o, o + ov.length / 2)).toString('hex'), ov, id);
   }
+});
+
+test('Agevak patches: grouped, credited, and related by their bytes', { skip }, () => {
+  const ag = cat.CATALOG.filter(p => p.id.startsWith('ag:'));
+  assert.strictEqual(ag.length, 9);
+  for (const p of ag) assert.strictEqual(p.source, 'Agevak');
+  const by = Object.fromEntries(ag.map(p => [p.id, p]));
+  assert.strictEqual(by['ag:NoPause'].group, 'Game Speed');
+  assert.strictEqual(by['ag:BenchmarkModeFull'].group, 'For Testing');
+  // the repatch is built on Tapani's bug fixes; In Match Attributes on coloured + hidden attributes
+  assert.ok(cat.relations.needs('ag:MarkingCap75Repatch').includes('cp:bugfixes'));
+  assert.ok(cat.relations.needs('ag:InMatchAttributesRaw').includes('cp:colouredattributes'));
+  // the benchmark mode where Make Your Potential 200 writes
+  assert.ok(cat.relations.clash('ag:BenchmarkModeFull').includes('cp:makeyourpotential200'));
+  // No Manager Sacking: the BOM at the start of the .patch file must not hide its first line
+  assert.deepStrictEqual(by['ag:NoManagerSacking'].edits, [[0x29b6ac, '750e', '9090']]);
+  assert.deepStrictEqual(by['ag:NoPause'].edits[0].slice(0, 3), [0x5472ce, '1027', '0100']);
+});
+
+test('a .patch file that starts with a byte order mark keeps its first line', () => {
+  assert.strictEqual(pf.parse('\uFEFF0x29b6ac 0x75 0x90\r\n0x29b6ad 0xe 0x90\r\n').length, 2);
+  assert.strictEqual(pf.parse('\u00EF\u00BB\u00BF0x29b6ac 0x75 0x90\r\n0x29b6ad 0xe 0x90\r\n').length, 2);
 });

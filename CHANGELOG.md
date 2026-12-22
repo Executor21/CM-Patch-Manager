@@ -1,17 +1,18 @@
 # Changelog — CM Patch Manager
 
-## 1.0
+## 1.0.0
 - First version: patch catalog (CM0102Patcher options, community .patch files), put in / take out with old-byte check, backup and undo, scan for unknown changes (function map and disassembly), report. Original 3.9.68 exe only.
 
-## 1.1
+## 1.1.0
 - 17 more forum patches (melanzalko: Game Settings colours, menu banner colour and font colour, dynamic goalkeeper kits v2, three text renames; Known bugs by Rudi Assauer: 6 code fixes; referee name fix). The goalkeeper kit v1 and the banner/Game Settings header patches exclude each other (found from the bytes).
 - Patches in groups with a Group filter; the search also looks in the description.
 - Same patch check as CM Start Year, with the same year information (Load All Competitions warns for an exe of a season before 2001); `data/shared.json` lists the files that are identical in both tools, and a test fails when they differ.
 - The five wrong offsets in the forum post of the banner font colour are corrected (the post's offsets are a few bytes before the instruction); the patch says so in its note.
 
-## 1.2
+## 1.1.1
 - TAPANISPACEPATCH (Nick+Co's annotated port of Tapani's changes, 1,176 bytes, from the forum General Patch Queries page 10): rewrites set_key_ids and its helpers in a shorter form, shortens the Russian Premier exchange function, 4 call changes and one table byte. All old bytes match the original 3.9.68. Nick says it is not fully tested; so is this entry. Its three small parts are also listed alone: Northern Ireland 1st Division 2 relegation places, Japan 2nd Division 2 relegation places, Scotland 3rd Division changes (1 relegation place). Group: Database and competitions.
 
+## 1.2.0
 - Four patches made from the Rust CM0102 v2.0 bug list (the list gives the place and the cause of each bug; the bytes were worked out from the original code, not tested in game): Penalty Shootout Taker Fix (signed kick counter, 0x6BE931), Injury Pace Loss Fix (acceleration instead of pace, 0x62BBF3 and 0x62BC0A), Ban Appeal Days Cut Fix (0x5570BC), Club History Competition Order Fix (comparison always returned 1, 0x444516). Group: Bug fixes. The other bugs of the list need more code or are not worth a patch; the list is in the project files (CM Patch Manager/rust-v2).
 - Every patch name now starts each word with a capital letter, and every patch has a description of what it does for the player (`tools/catalog-texts.js`). Descriptions marked "Description from the patch name" were written from the name and the code area, not from a readme.
 
@@ -19,3 +20,16 @@
 - **Windows 7 / 8 / 8.1 builds** (Electron 22, the last version that runs there): `... Win7 x64.exe` and `... Win7 x32.exe` next to the normal ones. Same program and version; build them with `npm run dist:win7`.
 - **One look for all the tools.** The same About window everywhere (name, version, short description, free and open source note with a link to the repository, and `© 2026 Executor21` last). Every label, button and heading starts each word with a capital letter, menus included.
 - Rounded version number (1.3).
+
+## 1.4
+- **Nine patches by Agevak** (github.com/agevak/CM0102; his benchmarks of the match engine), with credit in About and NOTICE and "Agevak" in the From filter:
+  - Match Engine Fixes: Positioning Marking Remove Mega Boost (removes the extra boost that made Positioning and Marking overflow in matches), Marking Cap 75 Repatch (puts the old 75 cap back on Marking instead of Off The Ball; needs Tapani's Bug Fixes). His Attribute Overflow Clamp is left out on purpose: forum users reported crashes on Continue and it is not certain.
+  - Screens And Menus: In Match Attributes (shows the real in-match values, also above 20; needs Coloured Attributes and Show Hidden Attributes, found from the bytes).
+  - Game Speed: No Pause (no pause between matches).
+  - Game Rules: No Manager Sacking.
+  - For Testing (new group, for benchmarking with his Benchmarker): No Subs, No Attribute Changes, Benchmark Mode Minimal, Benchmark Mode Full.
+  - Relations come from the bytes: Marking Cap 75 Repatch needs Tapani's Bug Fixes; the Benchmark Modes clash with Make Your Potential 200.
+- New groups **Game Speed** (No Pause, Idle Sensitivity moved here), **Match Engine Fixes** and **For Testing**.
+- Fix: a `.patch` file that starts with a byte order mark (Notepad's UTF-8) lost its first line; it is kept now (No Manager Sacking has one).
+- **The settings of CM Start Year are patches here too** (source "CM Start Year"): Game Speed 0.5 / 2 / 4 / 8 / 20 / 200 Times, No CD, and the 12 screen resolutions (720x480 up to 1920x1080). The 20 CM0102Patcher options and the 7 community patches that CM Start Year offers were already in the list. Their clashes come from the bytes (only one speed, only one resolution). The fastest speed setting of Start Year equals No Pause. Currency is not here (it needs a number you choose).
+- 108 patches. Every label, filter, group and source name starts each word with a capital letter. Not tested in game by us.

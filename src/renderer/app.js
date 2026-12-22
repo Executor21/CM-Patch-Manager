@@ -3,11 +3,13 @@ const $ = (id) => document.getElementById(id);
 let INFO = null, EXE = null, SCAN = null, SELG = null, SELR = null, ASK = null;
 const OPEN = new Set();
 const CLOSED = new Set();
-const GROUPS = ['Screens and menus', 'Colours and kits', 'Texts', 'Economy and board', 'Game rules', 'Bug fixes', 'Database and competitions', 'Start and system', 'Base code'];
+const GROUPS = ['Screens And Menus', 'Game Speed', 'Match Engine Fixes', 'Colours And Kits', 'Texts', 'Economy And Board', 'Game Rules', 'Bug Fixes', 'Database And Competitions', 'Start And System', 'For Testing', 'Base Code'];
 const GROUP_HELP = {
-  'Colours and kits': 'Colour changers by melanzalko keep their colour in a few bytes at the start of the patch; put in, then change the colour with a hex editor or save the patch as a .patch file and edit it.',
-  'Bug fixes': 'Forum fixes marked untested are code readings by the forum members and have not been played through.',
-  'Base code': 'Code that other patches need. Put in automatically when a patch needs it.',
+  'Colours And Kits': 'Colour changers by melanzalko keep their colour in a few bytes at the start of the patch; put in, then change the colour with a hex editor or save the patch as a .patch file and edit it.',
+  'Bug Fixes': 'Forum fixes marked untested are code readings by the forum members and have not been played through.',
+  'Match Engine Fixes': 'Fixes for how attributes count inside a match, benchmarked by Agevak. Positioning Marking Remove Mega Boost and Marking Cap 75 Repatch fix the same bug in two ways: use one of them.',
+  'For Testing': 'Patches for benchmarking (running many seasons by program, with the Benchmarker tool by Agevak). Not meant for normal play.',
+  'Base Code': 'Code that other patches need. Put in automatically when a patch needs it.',
 };
 
 function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
@@ -57,8 +59,8 @@ async function chooseOriginal() { const r = await window.api.chooseOriginal(); i
 
 // ------------------------------------------------------------ patches
 const STATE = {
-  on: ['on', 'In the exe'], off: ['off', 'Not in'], 'off-assumed': ['off', 'Not in'], partial: ['part', 'Partly in'],
-  'partial-other': ['bad', 'Partly in, other code too'], changed: ['bad', 'Blocked: other code is there'],
+  on: ['on', 'In The Exe'], off: ['off', 'Not In'], 'off-assumed': ['off', 'Not In'], partial: ['part', 'Partly In'],
+  'partial-other': ['bad', 'Partly In, Other Code Too'], changed: ['bad', 'Blocked: Other Code Is There'],
 };
 function renderPatches() {
   const body = $('patchBody');
@@ -96,9 +98,9 @@ function renderPatches() {
     const on = st.state === 'on';
     const [cls, txt] = STATE[st.state] || ['off', st.state];
     const rel = [];
-    if (p.needs.length) rel.push('needs ' + p.needs.map(nameOf).map(esc).join(', '));
-    if (p.clash.length) rel.push('<span class="warn">clashes with ' + p.clash.map(nameOf).map(esc).join(', ') + '</span>');
-    if (p.expand) rel.push('needs the 2 MB added section');
+    if (p.needs.length) rel.push('Needs ' + p.needs.map(nameOf).map(esc).join(', '));
+    if (p.clash.length) rel.push('<span class="warn">Clashes With ' + p.clash.map(nameOf).map(esc).join(', ') + '</span>');
+    if (p.expand) rel.push('Needs The 2 MB Added Section');
     const canPut = !on && st.state !== 'changed';
     html += '<tr class="prow" data-id="' + esc(p.id) + '"><td>' + esc(p.name) + '</td><td><span class="pill ' + cls + '">' + txt + '</span></td><td class="muted">' + (rel.join(' &middot; ') || '') + '</td><td class="act">'
       + (on || st.state.startsWith('partial') ? '<button class="btn mini" data-act="remove" data-id="' + esc(p.id) + '">Take out</button> ' : '')
@@ -140,11 +142,11 @@ async function refreshInfo() {
   INFO = await window.api.info();
   const sources = [...new Set(INFO.patches.map(p => p.source))];
   const cur = $('fSource').value;
-  $('fSource').innerHTML = '<option value="all">all sources</option>' + sources.map(s => '<option value="' + esc(s) + '">' + esc(s) + '</option>').join('');
+  $('fSource').innerHTML = '<option value="all">All Sources</option>' + sources.map(s => '<option value="' + esc(s) + '">' + esc(s) + '</option>').join('');
   $('fSource').value = sources.includes(cur) ? cur : 'all';
   const groups = [...new Set(INFO.patches.map(p => p.group))].sort((x, y) => (GROUPS.indexOf(x) + 99) % 99 - (GROUPS.indexOf(y) + 99) % 99);
   const gc = $('fGroup').value;
-  $('fGroup').innerHTML = '<option value="all">all groups</option>' + groups.map(g => '<option value="' + esc(g) + '">' + esc(g) + '</option>').join('');
+  $('fGroup').innerHTML = '<option value="all">All Groups</option>' + groups.map(g => '<option value="' + esc(g) + '">' + esc(g) + '</option>').join('');
   $('fGroup').value = groups.includes(gc) ? gc : 'all';
 }
 
@@ -266,7 +268,7 @@ async function init() {
     else if (a === 'themeDark') setTheme('dark');
     else if (a === 'themeLight') setTheme('light');
     else if (a === 'about') showModal('<b>CM Patch Manager</b><br>Version ' + esc(INFO.version) + '<br><br>Shows which patches the original Championship Manager 01/02 exe (cm0102.exe 3.9.68) has, puts patches in and takes them out after checking every old byte, and finds changes that no known patch explains.<br><br>'
-      + 'Patches: CM0102Patcher by Nick (with work by Tapani, Saturn, xeno and the champman0102.co.uk community) and the .patch files of the community, by their authors. Function names: cm0102 function map (Bosman Edition project, by maxevans60). Disassembly: Capstone.<br><br>Free and open source software (MIT license): everyone can take the code.<br><a href="https://github.com/Executor21/CM-Patch-Manager" target="_blank">github.com/Executor21/CM-Patch-Manager</a><br><br>\u00a9 2026 Executor21');
+      + 'Patches: CM0102Patcher by Nick (with work by Tapani, Saturn, xeno and the champman0102.co.uk community), the match engine, display and benchmark patches of Agevak (github.com/agevak/CM0102), and the .patch files of the community, by their authors. Function names: cm0102 function map (Bosman Edition project, by maxevans60). Disassembly: Capstone.<br><br>Free and open source software (MIT license): everyone can take the code.<br><a href="https://github.com/Executor21/CM-Patch-Manager" target="_blank">github.com/Executor21/CM-Patch-Manager</a><br><br>\u00a9 2026 Executor21');
   });
   renderExe(); renderUnknown();
   if (s.exe) { const r = await window.api.describe(s.exe); if (r) load(r); }

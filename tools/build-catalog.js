@@ -42,7 +42,7 @@ function fromLists(on, reverse) {
 const catalog = [];
 // group of each patch in the list (the forum patches say theirs in the header line)
 const GROUP = {
-  'cp:colouredattributes': 'Screens and menus', 'cp:idlesensitivity': 'Screens and menus', 'cp:showstarplayers': 'Screens and menus',
+  'cp:colouredattributes': 'Screens and menus', 'cp:idlesensitivity': 'Game Speed', 'cp:showstarplayers': 'Screens and menus',
   'cp:showhiddenattributes': 'Screens and menus', 'cp:positionintacticsview': 'Screens and menus',
   'cp:disablesplashscreen': 'Start and system', 'cp:portable': 'Start and system', 'cp:disablecdremove': 'Start and system', 'cp:allowclosewindow': 'Start and system',
   'cp:sevensubs': 'Game rules', 'cp:jobsabroadboost': 'Game rules', 'cp:manageanyteam': 'Game rules', 'cp:disableunprotectedcontracts': 'Game rules',
@@ -128,6 +128,48 @@ for (const [f, p] of [...files].sort()) {
   let old = [];
   try { old = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'catalog.json'), 'utf8')); } catch (e) { /* none */ }
   for (const e of old) if (e.id.startsWith('pf:') && !catalog.some(c => c.id === e.id)) add(e);
+}
+// ---- settings of CM Start Year that are exe patches too (made with its own code, diffed against the original)
+{
+  const diffEdits = (fn) => {
+    const b = new Uint8Array(orig.length); b.set(orig); fn(b);
+    const bytes = [];
+    for (let i = 0; i < b.length; i++) if (b[i] !== orig[i]) bytes.push([i, orig[i], b[i]]);
+    return runs(bytes);
+  };
+  const S = 'CM Start Year';
+  for (const [label, value] of [['0.5 Times', 20000], ['2 Times', 5000], ['4 Times', 2500], ['8 Times', 1250], ['20 Times', 500], ['200 Times', 50]])
+    add({ id: 'sy:speed' + value, name: 'Game Speed ' + label, source: S, group: 'Game Speed', desc: '', edits: diffEdits(b => pt.setSpeed(b, value)), needsExpanded: false });
+  add({ id: 'sy:nocd', name: 'No CD', source: S, group: 'Start And System', desc: '', edits: diffEdits(b => pt.applyNoCd(b)), needsExpanded: false });
+  for (const [w, h] of pt.RESOLUTIONS) {
+    if (w === 800 && h === 600) continue;
+    add({ id: 'sy:res' + w + 'x' + h, name: 'Screen Resolution ' + w + 'x' + h, source: S, group: 'Screens And Menus', desc: '', edits: diffEdits(b => pt.setResolution(b, w, h)), needsExpanded: false });
+  }
+}
+// ---- patches of agevak (tools/agevak/*.patch; github.com/agevak/CM0102, folder Patches)
+{
+  const AG = [
+    ['PositioningMarkingRemoveMegaBoost', 'Positioning Marking Remove Mega Boost', 'Match Engine Fixes'],
+    ['MarkingCap75Repatch', 'Marking Cap 75 Repatch', 'Match Engine Fixes'],
+    ['InMatchAttributesRaw', 'In Match Attributes', 'Screens and menus'],
+    ['NoManagerSacking', 'No Manager Sacking', 'Game rules'],
+    ['NoPause', 'No Pause', 'Game Speed'],
+    ['NoSubs', 'No Subs', 'For Testing'],
+    ['NoAttributeChanges', 'No Attribute Changes', 'For Testing'],
+    ['BenchmarkModeMinimal', 'Benchmark Mode Minimal', 'For Testing'],
+    ['BenchmarkModeFull', 'Benchmark Mode Full', 'For Testing'],
+  ];
+  const NOTE = {
+    InMatchAttributesRaw: 'The patch file was made for an exe that has Coloured Attributes and Show Hidden Attributes: it rewrites a part of their code, so both are put in first. Not tested in game by us.',
+    NoSubs: 'The author says it works only while a new game is created, not in an old save.',
+  };
+  for (const [file, name, group] of AG) {
+    const bytes = parsePatch(fs.readFileSync(path.join(__dirname, 'agevak', file + '.patch'), 'latin1'));
+    const mism = bytes.filter(([o, ov]) => (o < orig.length ? orig[o] : 0) !== ov).length;
+    add({ id: 'ag:' + file, name, source: 'Agevak', group, desc: '', edits: runs(bytes.map(([o, ov, nv]) => [o, o < orig.length ? orig[o] : 0, nv, ov])),
+      needsExpanded: bytes.some(([o]) => o >= orig.length), oldMismatch: mism,
+      note: [NOTE[file], mism && !/^(InMatchAttributesRaw|MarkingCap75Repatch)$/.test(file) ? 'The .patch file lists other old bytes than the original 3.9.68 has in ' + mism + ' places (it was made for another exe). This tool checks the original bytes.' : ''].filter(Boolean).join(' ') });
+  }
 }
 // ---- patches read from the forum (tools/forum/forum-patches.txt)
 {
