@@ -33,3 +33,9 @@
 - Fix: a `.patch` file that starts with a byte order mark (Notepad's UTF-8) lost its first line; it is kept now (No Manager Sacking has one).
 - **No CD** from CM Start Year is a patch here too (source "CM Start Year"). The 20 CM0102Patcher options and the 7 community patches that CM Start Year offers were already in the list. Game speed and screen resolution stay in CM Start Year only.
 - 90 patches. Every label, filter, group and source name starts each word with a capital letter. Not tested in game by us.
+
+## 1.5
+- **Two exe-header patches** (group Start And System, source Exe Header Change), found while checking which game limits can be lifted without any game code:
+  - Large Address Aware (4 GB Memory): switches on the "can use up to 4 GB" flag in the exe header (the original has it off), so the game is no longer held to 2 GB of memory on a 64-bit Windows. One byte (0x10E, 0F to 2F).
+  - Stack Increase (20 MB): raises the stack the game may use from 1 MB to 20 MB (header field at 0x158). The same change as the community patch of that name.
+  - Both only change a number in the header, not a single instruction; not tested in game (checked against the original 3.9.68 exe). Catalog 92.

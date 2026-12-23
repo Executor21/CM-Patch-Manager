@@ -12,8 +12,8 @@ function finish(catalog, orig) {
       return [o, ov, nv];
     });
     const i = catalog.findIndex(c => c.id === r.id);
-    const e = { id: r.id, name: r.name, source: 'Rust CM0102 v2.0 bug list', desc: r.desc, group: 'Bug fixes', edits, needsExpanded: false, requires: [],
-      note: 'Made from the Rust CM0102 v2.0 bug list (the place and the cause of the bug); the bytes were worked out from the original code. Not tested in game.' };
+    const e = { id: r.id, name: r.name, source: r.source || 'Rust CM0102 v2.0 bug list', desc: r.desc, group: r.group || 'Bug fixes', edits, needsExpanded: false, requires: [],
+      note: r.note || 'Made from the Rust CM0102 v2.0 bug list (the place and the cause of the bug); the bytes were worked out from the original code. Not tested in game.' };
     if (i >= 0) catalog[i] = e; else catalog.push(e);
   }
   for (const c of catalog) {

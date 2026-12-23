@@ -159,3 +159,16 @@ test('a .patch file that starts with a byte order mark keeps its first line', ()
   assert.strictEqual(pf.parse('\uFEFF0x29b6ac 0x75 0x90\r\n0x29b6ad 0xe 0x90\r\n').length, 2);
   assert.strictEqual(pf.parse('\u00EF\u00BB\u00BF0x29b6ac 0x75 0x90\r\n0x29b6ad 0xe 0x90\r\n').length, 2);
 });
+
+test('Exe header patches: Large Address Aware and Stack Increase', { skip }, () => {
+  const by = Object.fromEntries(cat.CATALOG.map(p => [p.id, p]));
+  assert.deepStrictEqual(by['pe:laa'].edits, [[0x10e, '0f', '2f']]);
+  assert.deepStrictEqual(by['pe:stack'].edits, [[0x158, '00001000', '00004001']]);
+  assert.strictEqual(by['pe:laa'].group, 'Start And System');
+  // no other patch touches these header bytes
+  for (const p of cat.CATALOG) if (!p.id.startsWith('pe:')) for (const [o, ov] of p.edits) {
+    const n = ov.length / 2;
+    assert.ok(o + n <= 0x10e || o >= 0x10f, p.id + ' overlaps the flag');
+    assert.ok(o + n <= 0x158 || o >= 0x15c, p.id + ' overlaps the stack field');
+  }
+});
