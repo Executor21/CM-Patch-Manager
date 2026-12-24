@@ -1,5 +1,10 @@
 # Changelog — CM Patch Manager
 
+## 2.0
+- **Fix, Names In The Exe:** a new name for the award "French Second Division Team of the Week" also changed 4 bytes of the game's code (file address 0xc61dd, the seeding of the South American cups). That address and 15 others that only looked like a name are out of the list.
+- **Unknown Changes:** every changed place is in the list, with a scroll bar (it stopped at 400). Save The Selected Place As A .patch File now saves all of them too, not only the first 400.
+- Built on cm0102-core 1.6.
+
 ## 1.9
 - **Fix:** your own patch files, read before an exe was open, are compared with the original exe once it is known (before, some showed as Blocked).
 - **Fix:** the text report lists the patches of every source, not only those of CM0102Patcher and your own files.

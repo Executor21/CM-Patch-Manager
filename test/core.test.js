@@ -170,3 +170,11 @@ test('the report lists the patches of every source', { skip }, () => {
   const text = report.build({ exePath: 'x', buf, sha: '', scan: null, orig: null, states, journal: [], version: '0' });
   for (const p of cat.CATALOG.filter(p => !p.hidden)) assert.ok(text.includes('] ' + p.name + '\r\n'), p.name);
 });
+
+test('no address of a name is in the table of random numbers or inside other code', () => {
+  const N = require('../src/cm0102-core/exe/data/names.json');
+  for (const [at] of Object.values(N.sites).flat()) {
+    assert.ok(at !== 0xc61dd, '0x4c61dd is code of ConmebolSeeding::update_for_new_season');
+    assert.ok(at < 0x567000 || at % 4 === 0, '0x' + at.toString(16) + ' is not an aligned pointer');
+  }
+});

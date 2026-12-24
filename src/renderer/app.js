@@ -184,12 +184,17 @@ function renderGroup() {
   if (!g) { d.innerHTML = '<div class="muted">Choose a place on the left.</div>'; return; }
   let h = '<div class="sum"><b>' + esc(g.name) + '</b>' + (g.file ? ' <span class="muted">(' + esc(g.file) + ')</span>' : '') + '<br>' + (g.purpose ? esc(g.purpose) + (g.conf && g.conf !== 'high' ? ' <span class="muted">(name ' + esc(g.conf) + ' confidence)</span>' : '') : '<span class="muted">No function or variable of the map is here.</span>')
     + '<br><span class="muted">' + size(g.bytes) + ' changed bytes in ' + g.count + ' place' + (g.count === 1 ? '' : 's') + '</span></div>';
-  h += '<div class="rangeList"><table class="list"><thead><tr><th>File offset</th><th>Address</th><th>Size</th></tr></thead><tbody>'
-    + g.ranges.map(r => '<tr class="prow' + (SELR === r.off ? ' sel' : '') + '" data-off="' + r.off + '" data-len="' + r.len + '"><td class="mono">' + hx(r.off) + '</td><td class="mono">' + (r.va ? hx(r.va) : '') + '</td><td>' + r.len + ' bytes</td></tr>').join('')
-    + '</tbody></table></div>' + (g.more ? '<div class="muted small">... and ' + size(g.more) + ' more places (save the .patch file to get them all).</div>' : '');
+  h += '<div class="rangeList"><table class="list"><thead><tr><th>File offset</th><th>Address</th><th>Size</th></tr></thead><tbody id="rangeBody"></tbody></table></div>';
   h += '<div id="rangeDetail"></div>';
   d.innerHTML = h;
-  d.querySelectorAll('tr.prow').forEach(tr => tr.addEventListener('click', () => showRange(Number(tr.dataset.off), Number(tr.dataset.len))));
+  // every place, with a scroll bar
+  longList($('rangeBody'), { total: g.ranges.length, key: 'ranges', sig: g.key, row: (i) => {
+    const r = g.ranges[i], tr = document.createElement('tr');
+    tr.className = 'prow' + (SELR === r.off ? ' sel' : ''); tr.dataset.off = r.off;
+    tr.innerHTML = '<td class="mono">' + hx(r.off) + '</td><td class="mono">' + (r.va ? hx(r.va) : '') + '</td><td>' + r.len + ' bytes</td>';
+    tr.addEventListener('click', () => showRange(r.off, r.len));
+    return tr;
+  } }).refresh();
   if (SELR !== null) { const r = g.ranges.find(x => x.off === SELR); if (r) showRange(r.off, r.len); }
 }
 function codeBlock(lines) {

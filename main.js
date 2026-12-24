@@ -171,7 +171,7 @@ function runScan() {
   return {
     size: s.size, diffBytes: s.diffBytes, unknownBytes: s.unknownBytes, explained: s.explained,
     groups: s.groups.map(g => ({ key: g.key, kind: g.kind, name: g.name, file: g.file, purpose: g.purpose, conf: g.conf, addr: g.addr, bytes: g.bytes,
-      ranges: g.ranges.slice(0, 400).map(r => ({ off: r.off, len: r.len, va: r.va, section: r.section, changed: r.changed })), more: Math.max(0, g.ranges.length - 400), count: g.ranges.length })),
+      ranges: g.ranges.map(r => ({ off: r.off, len: r.len, va: r.va, section: r.section, changed: r.changed })), count: g.ranges.length })),
   };
 }
 
