@@ -146,6 +146,8 @@ function describe(p) {
   const sh = sha256(buf);
   const original = sh === exeu.ORIGINAL_SHA256;
   ORIG = findOriginal(p, buf);
+  // the user's patch files are read against the original exe: again when it was found (or lost) after they were read
+  if (!!ORIG !== userPatchesWithOrig) { loadUserPatches(); out.catalogChanged = true; }
   CUR = { path: p, buf, scan: null };
   const states = cat.stateAll(buf);
   const patches = {};
@@ -323,7 +325,9 @@ ipcMain.handle('exe:restoreBackup', async () => {
 });
 
 // ---- patch files
+let userPatchesWithOrig = false;
 function loadUserPatches() {
+  userPatchesWithOrig = !!ORIG;
   try {
     for (const f of fs.readdirSync(userPatchDir())) {
       if (!f.endsWith('.patch')) continue;

@@ -164,3 +164,9 @@ test('Exe header patches: Large Address Aware and Stack Increase', { skip }, () 
     assert.ok(o + n <= 0x158 || o >= 0x15c, p.id + ' overlaps the stack field');
   }
 });
+
+test('the report lists the patches of every source', { skip }, () => {
+  const report = require('../src/core/report'), buf = new Uint8Array(fs.readFileSync(EXE)), states = cat.stateAll(buf);
+  const text = report.build({ exePath: 'x', buf, sha: '', scan: null, orig: null, states, journal: [], version: '0' });
+  for (const p of cat.CATALOG.filter(p => !p.hidden)) assert.ok(text.includes('] ' + p.name + '\r\n'), p.name);
+});

@@ -1,5 +1,10 @@
 # Changelog — CM Patch Manager
 
+## 1.9
+- **Fix:** your own patch files, read before an exe was open, are compared with the original exe once it is known (before, some showed as Blocked).
+- **Fix:** the text report lists the patches of every source, not only those of CM0102Patcher and your own files.
+- Built on cm0102-core 1.4.
+
 ## 1.8
 - No change for users: the patch check (`check.js`) now comes from the shared library cm0102-core 1.3 (it was a copy of the one in CM Start Year, guarded by `data/shared.json`, which is gone). Checked on the original 3.9.68 exe: all 668 results (every patch alone, all patches together, start years, options) have the same SHA-256 as 1.7.
 

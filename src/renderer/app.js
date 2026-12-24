@@ -51,6 +51,7 @@ function renderExe() {
 
 async function load(r) {
   EXE = r; SCAN = null; SELG = null; SELR = null;
+  if (r && r.catalogChanged) await refreshInfo();
   renderExe(); renderUnknown();
   if (r && r.ok && !$('page-unknown').classList.contains('hidden')) rescan();
 }

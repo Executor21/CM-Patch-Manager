@@ -13,9 +13,8 @@ function build({ exePath, buf, sha, scan, orig, states, journal, version }) {
   L.push('');
   L.push('PATCHES (' + cat.CATALOG.filter(p => !p.hidden).length + ' known)');
   const label = { on: 'IN', off: 'out', partial: 'PARTLY IN', 'partial-other': 'PARTLY IN (other code too)', changed: 'BLOCKED (other code there)', 'off-assumed': 'out' };
-  for (const src of ['CM0102Patcher', 'Patch file', 'Your patch file']) {
+  for (const src of new Set(cat.CATALOG.filter(p => !p.hidden).map(p => p.source))) {
     const list = cat.CATALOG.filter(p => p.source === src && !p.hidden);
-    if (!list.length) continue;
     L.push('');
     L.push('  ' + src);
     for (const p of list) L.push('    [' + (label[states[p.id].state] || states[p.id].state) + '] ' + p.name);
