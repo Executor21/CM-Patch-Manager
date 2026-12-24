@@ -5,11 +5,11 @@
 // file when those are not the original ones]. Bytes past the end of the original exe are 0.
 const CATALOG = require('../../data/catalog.json');
 const pt = require('../cm0102-core/exe/core/patcher');
-const check = require('./check');
+const check = require('../cm0102-core/exe/core/check');
 const exe = require('./exe');
 const sy = require('../cm0102-core/exe/core/startyear');
 
-// the same context CM Start Year gives the patch check (data/shared.json lists the code both tools share)
+// the same context CM Start Year gives the patch check (the check code is in cm0102-core)
 const ctxOf = (b) => ({ year: sy.currentYear(b) });
 // problems that the plan brings: 'stop' ones are errors, the others are warnings
 function checkPlan(before, after, errors, warnings) {

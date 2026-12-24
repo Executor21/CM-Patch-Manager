@@ -99,14 +99,6 @@ test('exes made by CM Start Year are fully explained', { skip: process.env.CMSY_
   assert.strictEqual(s.unknownBytes, 0);
 });
 
-test('the shared code is the same as in CM Start Year', () => {
-  const crypto = require('crypto');
-  const shared = require('../data/shared.json');
-  for (const [f, h] of Object.entries(shared.sha256)) {
-    assert.strictEqual(crypto.createHash('sha256').update(fs.readFileSync(require('path').join(__dirname, '..', 'src', 'core', f + '.js'))).digest('hex'), h, f + '.js differs from ' + shared.from);
-  }
-});
-
 test('forum patches are grouped and the groups are known', () => {
   const groups = new Set(['Screens And Menus', 'Game Speed', 'Match Engine Fixes', 'For Testing', 'Colours And Kits', 'Texts', 'Economy And Board', 'Game Rules', 'Bug Fixes', 'Database And Competitions', 'Start And System', 'Base Code']);
   for (const p of cat.CATALOG) assert.ok(groups.has(p.group), p.id + ' has group ' + p.group);

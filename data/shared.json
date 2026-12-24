@@ -1,7 +1,0 @@
-{
- "from": "CM Start Year 2.4",
- "note": "check.js holds the same code as in CM Start Year (patch check). The patcher, guard and start-year code come from the shared library cm0102-core (src/cm0102-core). A change to check.js goes into both tools or into neither.",
- "sha256": {
-  "check": "1b96933716d082c117b62b5003cfe815bfbc3b71097cd3984cd04c0bf20e895d"
- }
-}
