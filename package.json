@@ -1,7 +1,7 @@
 {
   "name": "cm-patch-manager",
   "productName": "CM Patch Manager",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "CM Patch Manager - shows, adds and removes patches of the original Championship Manager 01/02 cm0102.exe (3.9.68), and finds changes that no known patch explains",
   "main": "main.js",
   "author": "Executor21",

@@ -2,8 +2,8 @@
 // Which bytes of an exe are explained by something known, and by what: a patch of the catalog, or one of
 // the settings that CM0102Patcher and CM Start Year write (start year, season texts, date-shift code,
 // speed, currency, resolution, NO-CD, the added section). Returns Map(offset -> label).
-const sy = require('./startyear');
-const pt = require('./patcher');
+const sy = require('../cm0102-core/exe/core/startyear');
+const pt = require('../cm0102-core/exe/core/patcher');
 const cat = require('./catalog');
 const P = pt.P;
 

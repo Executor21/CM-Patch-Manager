@@ -1,7 +1,7 @@
 'use strict';
 // A text report: what an exe differs in from the original 3.9.68.
 const cat = require('./catalog');
-const sy = require('./startyear');
+const sy = require('../cm0102-core/exe/core/startyear');
 const hx = (n) => '0x' + n.toString(16);
 
 function build({ exePath, buf, sha, scan, orig, states, journal, version }) {

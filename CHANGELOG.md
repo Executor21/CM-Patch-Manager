@@ -39,3 +39,6 @@
   - Large Address Aware (4 GB Memory): switches on the "can use up to 4 GB" flag in the exe header (the original has it off), so the game is no longer held to 2 GB of memory on a 64-bit Windows. One byte (0x10E, 0F to 2F).
   - Stack Increase (20 MB): raises the stack the game may use from 1 MB to 20 MB (header field at 0x158). The same change as the community patch of that name.
   - Both only change a number in the header, not a single instruction; not tested in game (checked against the original 3.9.68 exe). Catalog 92.
+
+## 1.6
+- No change for users: the patcher, guard and start-year code now come from the shared library cm0102-core 1.0 (`src/cm0102-core`, copied by its vendor script) instead of an own copy that CM Start Year had too. Checked on the original 3.9.68 exe: every patch alone, all patches together, and every patcher option, speed, currency, resolution and start year give exactly the same bytes as 1.5.

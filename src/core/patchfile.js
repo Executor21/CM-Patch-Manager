@@ -1,6 +1,6 @@
 'use strict';
 // .patch files: lines "0xOFFSET 0xOLD 0xNEW" (CM0102Patcher / community) or "OFFSET: OLD NEW" (hex, file offsets).
-const pt = require('./patcher');
+const pt = require('../cm0102-core/exe/core/patcher');
 const hex = (a) => Buffer.from(a).toString('hex');
 
 // A byte order mark at the start (read as UTF-8 or as latin1) is dropped, so it cannot hide the first line.

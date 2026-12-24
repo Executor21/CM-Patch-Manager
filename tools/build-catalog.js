@@ -11,8 +11,8 @@ const [, , origPath, patchDir] = process.argv;
 const orig = new Uint8Array(fs.readFileSync(origPath));
 const sha = crypto.createHash('sha256').update(orig).digest('hex');
 if (sha !== '0c78e7da6d0bcb4603fa179449bbe6d1b6b5e1c627a22c445d14d489bd9bff86') throw new Error('not the original 3.9.68 exe');
-const P = require('../data/patches.json');
-const pt = require('../src/core/patcher');
+const P = require('../src/cm0102-core/exe/data/patches.json');
+const pt = require('../src/cm0102-core/exe/core/patcher');
 const hex = (a) => Buffer.from(a).toString('hex');
 const pristine = (o, n) => { const out = new Uint8Array(n); for (let i = 0; i < n; i++) out[i] = o + i < orig.length ? orig[o + i] : 0; return out; };
 

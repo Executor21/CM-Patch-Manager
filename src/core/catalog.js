@@ -4,10 +4,10 @@
 // An edit is [file offset, old bytes (the original 3.9.68 bytes), new bytes, old bytes listed in the .patch
 // file when those are not the original ones]. Bytes past the end of the original exe are 0.
 const CATALOG = require('../../data/catalog.json');
-const pt = require('./patcher');
+const pt = require('../cm0102-core/exe/core/patcher');
 const check = require('./check');
 const exe = require('./exe');
-const sy = require('./startyear');
+const sy = require('../cm0102-core/exe/core/startyear');
 
 // the same context CM Start Year gives the patch check (data/shared.json lists the code both tools share)
 const ctxOf = (b) => ({ year: sy.currentYear(b) });
