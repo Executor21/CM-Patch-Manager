@@ -42,3 +42,7 @@
 
 ## 1.6
 - No change for users: the patcher, guard and start-year code now come from the shared library cm0102-core 1.0 (`src/cm0102-core`, copied by its vendor script) instead of an own copy that CM Start Year had too. Checked on the original 3.9.68 exe: every patch alone, all patches together, and every patcher option, speed, currency, resolution and start year give exactly the same bytes as 1.5.
+
+## 1.7
+- Test fix: the hash of check.js in data/shared.json was out of date since 1.6 (the file is identical to CM Start Year 2.4); now correct.
+- Function map updated to the current CM 01/02 function map by maxevans60 (github.com/maxevans60/cm0102-function-map, CC BY 4.0), with the credit the licence asks for in About, README and NOTICE. The map names the same 6,863 functions and 4,428 variables as before (5,702 functions and 3,808 variables with high confidence), so the unknown-change scan explains the same places as in 1.6; the converted data file is byte-identical.
