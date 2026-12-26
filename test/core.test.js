@@ -178,3 +178,75 @@ test('no address of a name is in the table of random numbers or inside other cod
     assert.ok(at < 0x567000 || at % 4 === 0, '0x' + at.toString(16) + ' is not an aligned pointer');
   }
 });
+
+// ---- changes of the other CM tools (core 2.3)
+const sy = require('../src/cm0102-core/exe/core/startyear');
+const builder = require('../src/core/builder');
+const known = require('../src/core/known');
+const D = builder.DATA;
+const u32le = (v) => { const b = Buffer.alloc(4); b.writeUInt32LE(v); return b; };
+const labels = (s) => s.explained.map(e => e.label);
+
+test('CM Start Year: the 1997 date of the transfer lists is explained for a start before 2001', { skip }, () => {
+  for (const year of [1970, 1980, 1996, 2000]) {
+    const b = Uint8Array.from(orig);
+    sy.writeYear(b, year); sy.writeLongAgo(b, year);
+    const s = scan.scan(b, orig, { maker: false });
+    assert.strictEqual(s.unknownBytes, 0, String(year));
+    // another number in that place is not ours
+    b[sy.LONG_AGO[0]] ^= 0x10;
+    assert.strictEqual(scan.scan(b, orig, { maker: false }).unknownBytes, 1, String(year));
+  }
+  const b = Uint8Array.from(orig); sy.writeYear(b, 2026); sy.writeLongAgo(b, 2026);
+  assert.strictEqual(scan.scan(b, orig, { maker: false }).unknownBytes, 0);
+});
+
+test('CM Database Builder: every league size is explained, alone and all together with a start in 1980, and half of one is not', { skip }, () => {
+  const put = (b, place) => { for (const [o, old, nw] of D.sizes[place]) { assert.strictEqual(Buffer.from(orig.subarray(o, o + old.length / 2)).toString('hex'), old, place + ' 0x' + o.toString(16)); b.set(Buffer.from(nw, 'hex'), o); } };
+  const all = Uint8Array.from(orig);
+  for (const place of Object.keys(D.sizes)) {
+    const b = Uint8Array.from(orig); put(b, place); put(all, place);
+    const s = scan.scan(b, orig);
+    assert.strictEqual(s.unknownBytes, 0, place);
+    assert.deepStrictEqual(labels(s), ['League sizes of 1980-81: ' + place + ' (CM Database Builder)']);
+    for (const p of cat.CATALOG) assert.ok(['off', 'off-assumed'].includes(cat.stateOf(b, p).state), place + ': ' + p.id);
+    const [o, old] = D.sizes[place].find(x => x[1] !== x[2]);
+    b.set(Buffer.from(old, 'hex'), o);
+    const half = scan.scan(b, orig, { maker: false });
+    assert.ok(half.unknownBytes > 0 && half.unknownBytes === half.diffBytes, place + ' half');
+  }
+  sy.writeYear(all, 1980); sy.writeLongAgo(all, 1980);
+  const s = scan.scan(all, orig);
+  assert.strictEqual(s.unknownBytes, 0);
+  assert.strictEqual(labels(s).filter(l => /^League sizes/.test(l)).length, Object.keys(D.sizes).length);
+});
+
+test('a patch and the league sizes do not touch the same bytes: every patch still goes in and comes out', { skip }, () => {
+  const b = Uint8Array.from(orig);
+  for (const l of Object.values(D.sizes)) for (const [o, , nw] of l) b.set(Buffer.from(nw, 'hex'), o);
+  for (const p of cat.CATALOG) {
+    if (p.hidden) continue;
+    const ids = need(p.id), plan = cat.planApply(b, ids);
+    assert.ok(plan.ok, p.id + ': ' + plan.errors.join(' | '));
+    const s = scan.scan(plan.buf, orig, { maker: false });
+    assert.strictEqual(s.unknownBytes, 0, p.id);
+    const rm = cat.planRemove(plan.buf, ids.slice().reverse());
+    assert.ok(rm.ok && b.every((v, i) => i < 0x400 || rm.buf[i] === v), p.id);
+  }
+});
+
+test('European cup places, nation swaps and switched-off competitions are explained; other values there are not', { skip }, () => {
+  const b = Uint8Array.from(orig);
+  assert.deepStrictEqual(builder.find(orig), []);
+  // 3.9.68 holds what the lists say
+  for (const [place, p] of Object.entries(D.places)) for (const o of p.sites) assert.ok(Buffer.from(orig.subarray(o, o + 4)).equals(u32le(D.nations[place.toLowerCase()])), place);
+  for (const o of D.switches) assert.strictEqual(orig[o], 0x74);
+  for (const o of D.places.Croatia.sites) b.set(u32le(D.nations.yugoslavia), o);
+  for (const [o, v] of [[0x5043ed, 12], [0x50440f, 31], [0x503d48, 31]]) b[o] = v;
+  b[D.switches[0]] = b[D.switches[5]] = 0xeb;
+  const s = scan.scan(b, orig, { maker: false });
+  assert.strictEqual(s.unknownBytes, 0);
+  assert.ok(labels(s).includes('Nation swap: Yugoslavia in the place of Croatia (CM Database Builder or Database Tool)'), labels(s).join());
+  b[0x5043ed] = 13;
+  assert.strictEqual(scan.scan(b, orig, { maker: false }).unknownBytes, 3);
+});

@@ -1,5 +1,12 @@
 # Changelog — CM Patch Manager
 
+## 2.1
+- **Start years before 2001:** the two numbers that CM Start Year 2.8 writes for the transfer lists (the fixed date of 1997) are named in the scan; they were an unknown change. An exe with an old start year that still has 1997 there gets a note in Patch Check, because such a game can stop with "transfer_manager..cpp 10691". CM Start Year puts it right.
+- **CM Database Builder and CM Database Tool:** the changes that these two make for a database have a name in the scan and in the report: league sizes of 1980-81, places in the European cups, nation swaps, competitions switched off, leagues hidden on the start screen. They were unknown changes. This tool does not write them.
+- The table of Unknown Changes stays as wide as its frame.
+- LICENSE file (MIT, as before). No patch was added, changed or taken out.
+- Built on cm0102-core 2.3.
+
 ## 2.0
 - **Fix, Names In The Exe:** a new name for the award "French Second Division Team of the Week" also changed 4 bytes of the game's code (file address 0xc61dd, the seeding of the South American cups). That address and 15 others that only looked like a name are out of the list.
 - **Unknown Changes:** every changed place is in the list, with a scroll bar (it stopped at 400). Save The Selected Place As A .patch File now saves all of them too, not only the first 400.

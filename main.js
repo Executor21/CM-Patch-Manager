@@ -138,6 +138,9 @@ function findBosman(exe) {
   return null;
 }
 
+// a start before 2001 written by CM0102Patcher or by CM Start Year 2.7 and older: the 1997 of the transfer lists did not move
+const longAgoStays = (buf) => !sy.longAgoRight(buf) && sy.longAgo(buf).every(y => y === 1997);
+
 function describe(p) {
   const out = { path: p, ok: false };
   let buf;
@@ -153,6 +156,7 @@ function describe(p) {
   const patches = {};
   for (const [id, s] of Object.entries(states)) patches[id] = { state: s.state, total: s.total, nw: s.nw, old: s.old, other: s.other };
   const problems = check.checkExe(buf, {}).map(x => ({ level: x.level, text: check.describe(x) }));
+  if (longAgoStays(buf)) problems.push({ level: 'warn', text: 'The game starts in ' + sy.currentYear(buf) + ', but a fixed date of the transfer lists is still 1997: a game like this can stop with "transfer_manager..cpp 10691". CM Start Year 2.8 or newer puts it right: open this exe there and apply the same start year again.' });
   Object.assign(out, {
     ok: true, size: buf.length, sha: sh, original, expanded: pt.isExpanded(buf), tapani: pt.isTapani(buf), bosman: findBosman(p),
     year: sy.currentYear(buf), patches, problems,

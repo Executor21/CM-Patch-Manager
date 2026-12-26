@@ -1,10 +1,12 @@
 'use strict';
 // Which bytes of an exe are explained by something known, and by what: a patch of the catalog, or one of
 // the settings that CM0102Patcher and CM Start Year write (start year, season texts, date-shift code,
-// speed, currency, resolution, NO-CD, the added section). Returns Map(offset -> label).
+// speed, currency, resolution, NO-CD, the added section), or a change that CM Database Builder and CM Database
+// Tool make for a database (builder.js). Returns Map(offset -> label).
 const sy = require('../cm0102-core/exe/core/startyear');
 const pt = require('../cm0102-core/exe/core/patcher');
 const cat = require('./catalog');
+const builder = require('./builder');
 const P = pt.P;
 
 function settings(buf) {
@@ -17,6 +19,7 @@ function settings(buf) {
   if (year !== sy.BASE_YEAR && year >= sy.MIN_YEAR && year <= sy.MAX_YEAR) {
     const rec = new Map();
     sy.writeYear(Uint8Array.from(buf), year, rec);
+    sy.writeLongAgo(Uint8Array.from(buf), year, rec);
     for (const [o, v] of rec) label(o, v, 'Start year ' + year);
   }
   const t = sy.titles(buf);
@@ -40,6 +43,7 @@ function settings(buf) {
   keep(0x5472cd, 5, 'Game speed');
   for (const o of pt.findAll(buf, pt.NOCD_DONE)) { keep(o, 2, 'NO-CD'); keep(o + 19, 3, 'NO-CD'); }
   if (pt.isExpanded(buf)) list(P.addextraspaceheader, 'The 2 MB added section (exe header)');
+  for (const c of builder.find(buf)) for (const [o, b] of c.runs) b.forEach((v, i) => label(o + i, v, c.label));
   return out;
 }
 
