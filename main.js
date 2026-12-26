@@ -13,6 +13,8 @@ const describer = require('./src/core/describe');
 const pf = require('./src/core/patchfile');
 const journal = require('./src/core/journal');
 const report = require('./src/core/report');
+const known = require('./src/core/known');
+const EL = require('./src/renderer/lang_el');
 
 const APP_NAME = 'CM Patch Manager';
 app.setName(APP_NAME);
@@ -30,35 +32,41 @@ function patchSettings(p) { const s = { ...readSettings(), ...p }; writeSettings
 const userPatchDir = () => path.join(app.getPath('userData'), 'patches');
 
 const send = (action) => { if (win && !win.isDestroyed()) win.webContents.send('menu', action); };
+// texts of the menu bar and of the windows of Windows that choose a file; everything else is translated in the window
+const T = (t) => (readSettings().lang === 'el' && EL.text[t]) || t;
 function buildMenu() {
+  const s = readSettings(), dark = s.theme !== 'light', el = s.lang === 'el';
   Menu.setApplicationMenu(Menu.buildFromTemplate([
-    { label: '&File', submenu: [
-      { label: '&Open cm0102.exe…', accelerator: 'CmdOrCtrl+O', click: () => send('open') },
-      { label: 'Open The Game &Folder', click: () => send('openFolder') },
+    { label: T('&File'), submenu: [
+      { label: T('&Open cm0102.exe…'), accelerator: 'CmdOrCtrl+O', click: () => send('open') },
+      { label: T('Open The Game &Folder'), click: () => send('openFolder') },
       { type: 'separator' },
-      { label: 'Choose The &Original Exe For The Comparison…', click: () => send('chooseOriginal') },
-      { label: '&Add A .patch File…', click: () => send('addPatch') },
+      { label: T('Choose The &Original Exe For The Comparison…'), click: () => send('chooseOriginal') },
+      { label: T('&Add A .patch File…'), click: () => send('addPatch') },
       { type: 'separator' },
-      { label: '&Save The Report…', accelerator: 'CmdOrCtrl+S', click: () => send('report') },
-      { label: 'Save The Unknown Changes As A &.patch File…', click: () => send('exportUnknown') },
+      { label: T('&Save The Report…'), accelerator: 'CmdOrCtrl+S', click: () => send('report') },
+      { label: T('Save The Unknown Changes As A &.patch File…'), click: () => send('exportUnknown') },
       { type: 'separator' },
-      { label: 'E&xit', click: () => app.quit() },
+      { label: T('E&xit'), click: () => app.quit() },
     ] },
-    { label: '&Edit', submenu: [
-      { label: '&Undo The Last Change', accelerator: 'CmdOrCtrl+Z', click: () => send('undo') },
-      { label: '&Restore The Backup', click: () => send('restore') },
+    { label: T('&Edit'), submenu: [
+      { label: T('&Undo The Last Change'), accelerator: 'CmdOrCtrl+Z', click: () => send('undo') },
+      { label: T('&Restore The Backup'), click: () => send('restore') },
       { type: 'separator' },
-      { label: '&Scan Again', accelerator: 'F5', click: () => send('rescan') },
+      { label: T('&Scan Again'), accelerator: 'F5', click: () => send('rescan') },
     ] },
-    { label: '&View', submenu: [
-      { label: '&Patches', accelerator: 'CmdOrCtrl+1', click: () => send('tabPatches') },
-      { label: '&Unknown Changes', accelerator: 'CmdOrCtrl+2', click: () => send('tabUnknown') },
-      { label: '&History', accelerator: 'CmdOrCtrl+3', click: () => send('tabHistory') },
+    { label: T('&View'), submenu: [
+      { label: T('&Patches'), accelerator: 'CmdOrCtrl+1', click: () => send('tabPatches') },
+      { label: T('&Unknown Changes'), accelerator: 'CmdOrCtrl+2', click: () => send('tabUnknown') },
+      { label: T('&History'), accelerator: 'CmdOrCtrl+3', click: () => send('tabHistory') },
       { type: 'separator' },
-      { label: '&Dark Theme', click: () => send('themeDark') },
-      { label: '&Light Theme', click: () => send('themeLight') },
+      { label: T('&Dark Theme'), type: 'radio', checked: dark, click: () => send('themeDark') },
+      { label: T('&Light Theme'), type: 'radio', checked: !dark, click: () => send('themeLight') },
+      { type: 'separator' },
+      { label: 'English', type: 'radio', checked: !el, click: () => send('langEn') },
+      { label: 'Ελληνικά', type: 'radio', checked: el, click: () => send('langEl') },
     ] },
-    { label: '&Help', submenu: [{ label: '&About ' + APP_NAME, click: () => send('about') }] },
+    { label: T('&Help'), submenu: [{ label: T('&How To Use'), accelerator: 'F1', click: () => send('guide') }, { type: 'separator' }, { label: T('&About ') + APP_NAME, click: () => send('about') }] },
   ]));
 }
 
@@ -152,9 +160,9 @@ function describe(p) {
   // the user's patch files are read against the original exe: again when it was found (or lost) after they were read
   if (!!ORIG !== userPatchesWithOrig) { loadUserPatches(); out.catalogChanged = true; }
   CUR = { path: p, buf, scan: null };
-  const states = cat.stateAll(buf);
+  const { labels, states } = known.explain(buf);
   const patches = {};
-  for (const [id, s] of Object.entries(states)) patches[id] = { state: s.state, total: s.total, nw: s.nw, old: s.old, other: s.other };
+  for (const [id, s] of Object.entries(states)) patches[id] = { state: s.state, total: s.total, nw: s.nw, old: s.old, other: s.other, by: s.other ? known.blockers(buf, cat.byId.get(id), labels) : [] };
   const problems = check.checkExe(buf, {}).map(x => ({ level: x.level, text: check.describe(x) }));
   if (longAgoStays(buf)) problems.push({ level: 'warn', text: 'The game starts in ' + sy.currentYear(buf) + ', but a fixed date of the transfer lists is still 1997: a game like this can stop with "transfer_manager..cpp 10691". CM Start Year 2.8 or newer puts it right: open this exe there and apply the same start year again.' });
   Object.assign(out, {
@@ -181,7 +189,7 @@ function runScan() {
 
 // ---------------------------------------------------------------- IPC
 ipcMain.handle('settings:get', () => readSettings());
-ipcMain.handle('settings:set', (_e, p) => patchSettings(p));
+ipcMain.handle('settings:set', (_e, p) => { const s = patchSettings(p); if (p && (p.lang || p.theme)) buildMenu(); return s; });
 ipcMain.handle('app:info', () => ({
   version: app.getVersion().replace(/\.0$/, ''),
   patches: cat.CATALOG.filter(p => !p.hidden).map(p => ({ id: p.id, name: p.name, source: p.source, group: p.group || 'Other', desc: p.desc || '', note: p.note || '', file: p.file || '',
@@ -192,8 +200,8 @@ ipcMain.handle('app:info', () => ({
 ipcMain.handle('exe:choose', async () => {
   const s = readSettings();
   const r = await dialog.showOpenDialog(win, {
-    title: 'Choose the game\'s cm0102.exe', defaultPath: s.exe ? path.dirname(s.exe) : undefined,
-    filters: [{ name: 'cm0102.exe', extensions: ['exe'] }, { name: 'All files', extensions: ['*'] }], properties: ['openFile'],
+    title: T('Choose the game\'s cm0102.exe'), defaultPath: s.exe ? path.dirname(s.exe) : undefined,
+    filters: [{ name: 'cm0102.exe', extensions: ['exe'] }, { name: T('All files'), extensions: ['*'] }], properties: ['openFile'],
   });
   if (r.canceled || !r.filePaths.length) return null;
   patchSettings({ exe: r.filePaths[0] });
@@ -203,8 +211,8 @@ ipcMain.handle('exe:describe', (_e, p) => (p && fs.existsSync(p) ? describe(p) :
 ipcMain.handle('exe:openFolder', (_e, p) => { if (p && fs.existsSync(p)) shell.showItemInFolder(p); });
 ipcMain.handle('orig:choose', async () => {
   const s = readSettings();
-  const r = await dialog.showOpenDialog(win, { title: 'Choose the original cm0102.exe (3.9.68, untouched)', defaultPath: s.original ? path.dirname(s.original) : (CUR ? path.dirname(CUR.path) : undefined),
-    filters: [{ name: 'cm0102.exe', extensions: ['exe'] }, { name: 'All files', extensions: ['*'] }], properties: ['openFile'] });
+  const r = await dialog.showOpenDialog(win, { title: T('Choose the original cm0102.exe (3.9.68, untouched)'), defaultPath: s.original ? path.dirname(s.original) : (CUR ? path.dirname(CUR.path) : undefined),
+    filters: [{ name: 'cm0102.exe', extensions: ['exe'] }, { name: T('All files'), extensions: ['*'] }], properties: ['openFile'] });
   if (r.canceled || !r.filePaths.length) return null;
   const p = r.filePaths[0];
   let b; try { b = readExe(p); } catch (e) { await tell('Cannot read this file', friendly(e), 'warning'); return null; }
@@ -340,7 +348,7 @@ function loadUserPatches() {
   } catch (e) { /* no folder yet */ }
 }
 ipcMain.handle('patchfile:add', async () => {
-  const r = await dialog.showOpenDialog(win, { title: 'Add a .patch file', filters: [{ name: 'Patch files', extensions: ['patch', 'txt'] }, { name: 'All files', extensions: ['*'] }], properties: ['openFile', 'multiSelections'] });
+  const r = await dialog.showOpenDialog(win, { title: T('Add a .patch file'), filters: [{ name: T('Patch files'), extensions: ['patch', 'txt'] }, { name: T('All files'), extensions: ['*'] }], properties: ['openFile', 'multiSelections'] });
   if (r.canceled) return false;
   let added = 0;
   for (const p of r.filePaths) {
@@ -367,7 +375,7 @@ ipcMain.handle('patchfile:remove', async (_e, id) => {
 ipcMain.handle('patch:export', async (_e, id) => {
   const p = cat.byId.get(id);
   if (!p) return false;
-  const r = await dialog.showSaveDialog(win, { title: 'Save as a .patch file', defaultPath: p.name + '.patch', filters: [{ name: 'Patch file', extensions: ['patch'] }] });
+  const r = await dialog.showSaveDialog(win, { title: T('Save as a .patch file'), defaultPath: p.name + '.patch', filters: [{ name: T('Patch file'), extensions: ['patch'] }] });
   if (r.canceled || !r.filePath) return false;
   const edits = p.runs.map(x => ({ o: x.o, before: x.old, after: x.nw }));
   fs.writeFileSync(r.filePath, pf.toText(edits), 'latin1');
@@ -376,7 +384,7 @@ ipcMain.handle('patch:export', async (_e, id) => {
 ipcMain.handle('unknown:export', async (_e, offs) => {
   if (!CUR || !CUR.scan || !ORIG) return false;
   const ranges = offs ? CUR.scan.ranges.filter(r => offs.includes(r.off)) : CUR.scan.ranges;
-  const r = await dialog.showSaveDialog(win, { title: 'Save the unknown changes as a .patch file', defaultPath: 'unknown changes.patch', filters: [{ name: 'Patch file', extensions: ['patch'] }] });
+  const r = await dialog.showSaveDialog(win, { title: T('Save the unknown changes as a .patch file'), defaultPath: 'unknown changes.patch', filters: [{ name: T('Patch file'), extensions: ['patch'] }] });
   if (r.canceled || !r.filePath) return false;
   const edits = ranges.map(x => ({ o: x.off, before: Uint8Array.from({ length: x.len }, (_, i) => (x.off + i < ORIG.buf.length ? ORIG.buf[x.off + i] : 0)), after: CUR.buf.subarray(x.off, x.off + x.len) }));
   fs.writeFileSync(r.filePath, pf.toText(edits), 'latin1');
@@ -386,7 +394,7 @@ ipcMain.handle('report:save', async () => {
   if (!CUR) return false;
   if (!CUR.scan && ORIG) runScan();
   const text = report.build({ exePath: CUR.path, buf: CUR.buf, sha: sha256(CUR.buf), scan: CUR.scan, orig: ORIG, states: cat.stateAll(CUR.buf), journal: journal.history(CUR.path), version: app.getVersion() });
-  const r = await dialog.showSaveDialog(win, { title: 'Save the report', defaultPath: 'cm0102 exe report.txt', filters: [{ name: 'Text', extensions: ['txt'] }] });
+  const r = await dialog.showSaveDialog(win, { title: T('Save the report'), defaultPath: 'cm0102 exe report.txt', filters: [{ name: T('Text'), extensions: ['txt'] }] });
   if (r.canceled || !r.filePath) return false;
   fs.writeFileSync(r.filePath, text, 'utf8');
   return true;

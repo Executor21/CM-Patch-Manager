@@ -1,5 +1,14 @@
 # Changelog — CM Patch Manager
 
+## 2.3
+- **Greek.** The whole window, the menu, the questions and what every patch does. English stays the default: choose EN or ΕΛ at the top right, or View. The names of the patches, the report and the texts of the function map stay in English.
+- **Easier to use:** a guide (How To Use, F1), a line on every page that says what it is for, what a patch does right under its name, dark and light theme at the top right. When a patch is blocked, a click on it says what is in its place.
+- **CM Database Builder 3.1 to 3.3:** its new changes have a name in the scan: promotion and relegation (20 nations), cups (51 cups, with what was changed: number of clubs, rounds, prize money, draw), Germany in League Sizes, the German Cup, and the Time Machine (two points for a win, World Cups and European Championships). They were unknown changes. Checked with five exes made by the Builder: no unknown byte is left. The list shows one line for each kind, and a click opens it.
+- **New protection:** a patch is not put in, and not taken out, where CM Database Builder or CM Database Tool wrote something for a database. The message names the change and the tool.
+- **Fix:** a patch of which the exe has a few bytes only by chance shows as Blocked, not as Partly In, and it no longer takes the name of a change that another tool made.
+- **Fix:** the bar of explained and unknown bytes shows the right part, and the spaces around the boxes are back.
+- No patch was added, changed or taken out. Built on cm0102-core 2.7.
+
 ## 2.2
 - **New patch, More Staff Rows** (group Database And Competitions): big databases can start with every league selected. The original adds 23,000 empty staff rows at the start of a new game and stops with "Database.cpp 1844" when they run out; the patch raises them to 46,000. Seven databases of 2007 to 2013 stopped without it and started with it. Tested by running the code of the original game outside Windows, not on Windows yet. Fault found by maxevans60 (CM 01/02 Bosman Edition).
 

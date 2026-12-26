@@ -8,6 +8,7 @@ const pt = require('../cm0102-core/exe/core/patcher');
 const check = require('../cm0102-core/exe/core/check');
 const exe = require('./exe');
 const sy = require('../cm0102-core/exe/core/startyear');
+const builder = require('./builder');
 
 // the same context CM Start Year gives the patch check (the check code is in cm0102-core)
 const ctxOf = (b) => ({ year: sy.currentYear(b) });
@@ -79,7 +80,7 @@ function stateOf(buf, p) {
   else if (c.nw === 0 && c.other === 0 && c.fileOld === 0) state = 'off';
   else if (c.nw === 0 && c.other === 0) state = 'off-assumed';   // only the bytes another patch would put there
   else if (c.nw > 0 && c.other === 0) state = 'partial';
-  else if (c.nw > 0) state = 'partial-other';
+  else if (c.nw * 20 >= c.total) state = 'partial-other';   // fewer: the same bytes by chance, other code is there
   else state = 'changed';   // bytes that are neither the original nor the patch: other code is there
   return { ...c, state };
 }
@@ -130,16 +131,24 @@ function expandedNeeded(buf, p) { return p.runs.some(r => r.o + r.nw.length > bu
 
 // ids: the patches to put in, in order (the caller adds the ones that are needed). Returns
 // { ok, errors:[text], warnings:[text], edits:[{o,before,after}], buf (the new exe), expand }
+// CM Database Builder and CM Database Tool wrote at a place of this patch: changing it would break the game that goes with
+// that database. Returns the name of their change, or ''.
+function ownedBy(owner, p, writes) {
+  for (const r of p.runs) for (let i = 0; i < r.nw.length; i++) if (changes(r, i) && owner.has(r.o + i) && writes(r, i)) return owner.get(r.o + i);
+  return '';
+}
 function planApply(buf, ids, ctx = {}) {
   const errors = [], warnings = [], edits = [];
   let work = Uint8Array.from(buf);
   let expand = false;
-  const done = new Set();
+  const done = new Set(), owner = builder.owners(buf);
   for (const id of ids) {
     const p = byId.get(id);
     if (!p) { errors.push('Unknown patch ' + id); continue; }
     const st = stateOf(work, p);
     if (st.state === 'on') { warnings.push(p.name + ' is already in the exe.'); done.add(id); continue; }
+    const mine = ownedBy(owner, p, (r, i) => cur(work, r.o + i) !== r.nw[i]);
+    if (mine) { errors.push(p.name + ' is not written: a change of this database is there. ' + mine + '. Change it in the tool that made it.'); continue; }
     if (st.state === 'changed' || st.state === 'partial-other') {
       const bad = [];
       for (const r of p.runs) for (let i = 0; i < r.nw.length && bad.length < 4; i++) {
@@ -182,11 +191,13 @@ function planApply(buf, ids, ctx = {}) {
 function planRemove(buf, ids) {
   const errors = [], warnings = [], edits = [];
   const work = Uint8Array.from(buf);
-  const removing = new Set(ids);
+  const removing = new Set(ids), owner = builder.owners(buf);
   for (const id of ids) {
     const p = byId.get(id);
     const st = stateOf(work, p);
     if (st.state === 'off' || st.state === 'off-assumed') { warnings.push(p.name + ' is not in the exe.'); continue; }
+    const mine = ownedBy(owner, p, (r, i) => cur(work, r.o + i) === r.nw[i]);
+    if (mine) { errors.push(p.name + ' is not taken out: a change of this database is there. ' + mine + '. Change it in the tool that made it.'); continue; }
     for (const q of relations.neededBy(id)) {
       const qp = byId.get(q);
       if (!removing.has(q) && stateOf(work, qp).state === 'on') errors.push(qp.name + ' needs ' + p.name + '; take ' + qp.name + ' out first.');

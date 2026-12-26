@@ -74,10 +74,11 @@ function explain(buf) {
   const out = new Map(settings(buf));
   const states = cat.stateAll(buf);
   for (const p of cat.CATALOG) {
-    if (states[p.id].state === 'off') continue;
+    if (states[p.id].state === 'off' || states[p.id].state === 'changed') continue;
     for (const r of p.runs) for (let i = 0; i < r.nw.length; i++) {
       const o = r.o + i;
-      if (r.old[i] !== r.nw[i] && o < buf.length && buf[o] === r.nw[i]) out.set(o, p.name);
+      // a patch that is not whole in the exe can have the same byte by chance: a setting or a change of the Builder comes first
+      if (r.old[i] !== r.nw[i] && o < buf.length && buf[o] === r.nw[i] && (states[p.id].state === 'on' || !out.has(o))) out.set(o, p.name);
     }
   }
   const areas = namesAreas(buf);
@@ -85,4 +86,15 @@ function explain(buf) {
   return { labels: out, states, namesAreas: areas };
 }
 
-module.exports = { explain, settings, NAMES_LABEL };
+// what is in the way of a patch that cannot go in: the names of the changes at its places
+function blockers(buf, p, labels) {
+  const out = new Set();
+  for (const r of p.runs) for (let i = 0; i < r.nw.length; i++) {
+    const o = r.o + i;
+    if (r.old[i] === r.nw[i] || o >= buf.length || buf[o] === r.old[i] || buf[o] === r.nw[i]) continue;
+    if (labels.has(o) && labels.get(o) !== p.name) out.add(labels.get(o));
+  }
+  return [...out];
+}
+
+module.exports = { explain, settings, blockers, NAMES_LABEL };

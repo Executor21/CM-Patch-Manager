@@ -122,3 +122,26 @@ tr.sel td { background:rgba(63,167,255,.18) !important; }
 table.list tr.grp td { background:var(--bg); color:var(--hi); font-weight:600; cursor:pointer; padding-top:8px; }
 table.list tr.grp .arrow { display:inline-block; width:14px; }
 table.list tr.grp .ghelp { font-weight:400; margin-top:2px; }
+
+.hint { color:var(--muted); line-height:1.5; margin-bottom:8px; padding-left:8px; border-left:3px solid var(--accent); }
+.steps { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:10px; line-height:1.55; color:var(--muted); }
+.steps b { display:block; color:var(--text); margin-bottom:2px; }
+.steps.hidden { display:none; }
+.tabs .btn.tiny { align-self:center; margin:0 6px 4px 0; padding:3px 10px; }
+.pick { display:inline-flex; align-self:center; margin:0 0 4px 6px; border:1px solid var(--btnLine); border-radius:3px; overflow:hidden; }
+.pick button { border:0; padding:3px 9px; font:12px var(--font); background:var(--btn); color:var(--muted); cursor:default; }
+.pick button.on { background:var(--accent); color:#fff; font-weight:600; }
+.pdesc { color:var(--muted); font-size:12px; line-height:1.4; }
+.explained details > div { padding-left:14px; }
+.explained summary { cursor:default; }
+.explained summary .n, .explained .one .n { display:inline-block; }
+.explained { max-height:260px; }
+.dlg.guide { max-width:680px; }
+.guideText { max-height:68vh; overflow:auto; }
+.guideText h3 { margin:12px 0 3px; font:600 13px var(--font); color:var(--hi); }
+.guideText h3:first-child { margin-top:0; }
+.toolbar select { max-width:210px; } .toolbar input[type=text] { width:130px; }
+#unknownBox.hidden { display:none; }
+.top { padding:12px 12px 0; } .toolbar.gap, .code.gap { margin-top:8px; }
+.bar .k, .bar .u { min-width:0; }
+.bar .u { min-width:2px; }

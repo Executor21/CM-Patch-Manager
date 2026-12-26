@@ -7,31 +7,40 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div style="padding:12px 12px 0">
+<div class="top">
   <section class="box">
-    <h2>Game exe</h2>
+    <h2>Your Game</h2>
     <div class="row">
       <input id="exePath" type="text" readonly placeholder="Choose the game's cm0102.exe (the original, version 3.9.68)">
       <button id="bChoose" class="btn def">Choose…</button>
     </div>
-    <div id="exeInfo" class="info"></div>
+    <div id="exeInfo" class="info notitle"></div>
+    <div id="startBox" class="steps">
+      <div><b>What This Tool Does</b>A patch is a small change in the game's exe: a fix, a new button, another rule. Here you see which ones your game has, and you put them in or take them out with one click.</div>
+      <div><b>How To Start</b>Click Choose and find the cm0102.exe in the folder of your game. Then the list of patches opens. A backup is kept before the first change, and every change can be undone.</div>
+    </div>
   </section>
 </div>
 <div class="tabs">
   <button class="tab on" data-tab="patches">Patches</button>
   <button class="tab" data-tab="unknown">Unknown changes</button>
   <button class="tab" data-tab="history">History</button>
+  <span class="grow"></span>
+  <button id="bHelp" class="btn tiny">How To Use</button>
+  <span class="pick" id="pTheme"><button data-v="dark" title="Dark Theme">Dark</button><button data-v="light" title="Light Theme">Light</button></span>
+  <span class="pick notr" id="pLang"><button data-v="en" title="English">EN</button><button data-v="el" title="Ελληνικά">ΕΛ</button></span>
 </div>
 <main>
   <div id="page-patches" class="page">
     <section class="box">
+      <div class="hint">Click a patch to read what it does. Put In adds it to your game, Take Out brings the original code back. You are asked before anything is written.</div>
       <div class="toolbar">
         <label class="inline">Show <select id="fState"><option value="all">All Patches</option><option value="in">Only Those In The Exe</option><option value="out">Only Those Not In The Exe</option></select></label>
         <label class="inline">Group <select id="fGroup"><option value="all">All Groups</option></select></label>
         <label class="inline">From <select id="fSource"><option value="all">All Sources</option></select></label>
         <label class="inline">Find <input id="fFind" type="text" placeholder="a name"></label>
         <span class="grow"></span>
-        <button id="bAddPatch" class="btn" title="Add a .patch file to the list">Add a .patch file...</button>
+        <button id="bAddPatch" class="btn" title="Add a .patch file that you downloaded to the list">Add a .patch file...</button>
       </div>
       <div id="patchNote" class="info small"></div>
       <table class="list" id="patchTable"><thead><tr><th>Patch</th><th>In the exe?</th><th>Needs / clashes with</th><th></th></tr></thead><tbody id="patchBody"></tbody></table>
@@ -39,13 +48,14 @@
   </div>
   <div id="page-unknown" class="page hidden">
     <section class="box">
+      <div class="hint">This page only shows, it changes nothing. It compares your exe with the original 3.9.68 and says who made each change.</div>
       <h2>What differs from the original 3.9.68 <button id="bRescan" class="btn tiny">Scan again</button></h2>
       <div id="scanInfo" class="info"></div>
     </section>
     <section class="box" id="unknownBox">
       <h2>Unknown changes</h2>
-      <div class="muted small" id="unknownHelp">Bytes that differ from the original and that no known patch or setting explains, in the places of the game's code where they sit. What each one probably does is a guess from the code (cm0102 function map and the disassembly), not a proof.</div>
-      <div class="toolbar" style="margin-top:8px">
+      <div class="muted small" id="unknownHelp">Changes that this tool does not know. Choose a place on the left to see what is probably there. It is a guess from the code (cm0102 function map and the disassembly), not a proof.</div>
+      <div class="toolbar gap">
         <button id="bExportAll" class="btn">Save all as a .patch file...</button>
         <button id="bExportOne" class="btn" disabled>Save the selected place as a .patch file...</button>
       </div>
@@ -58,6 +68,7 @@
   <div id="page-history" class="page hidden">
     <section class="box">
       <h2>Changes made by this tool</h2>
+      <div class="hint">Undo The Last Change takes one step back. Restore The Backup brings the exe back to what it was before the first change.</div>
       <div id="histInfo" class="info small"></div>
       <table class="list"><thead><tr><th>When</th><th>What</th><th>Bytes</th></tr></thead><tbody id="histBody"></tbody></table>
       <div class="row"><button id="bUndo" class="btn" disabled>Undo the last change</button><button id="bRestore" class="btn" disabled>Restore the backup</button></div>
@@ -68,6 +79,9 @@
 <div id="ask" class="hidden"><div class="dlg ask"><div class="askHead"><span id="askIcon" class="askIcon"></span><span id="askMsg"></span></div><div id="askDetail" class="askDetail"></div><div id="askButtons" class="actions"></div></div></div>
 <script src="titlecase.js"></script>
 <script src="longlist.js"></script>
+<script src="lang_el.js"></script>
+<script src="patches_el.js"></script>
+<script src="i18n.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

@@ -15,8 +15,16 @@ const GROUP_HELP = {
 function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 const hx = (n) => '0x' + Number(n).toString(16);
 const size = (n) => n.toLocaleString('en-US');
-function setTheme(t) { document.documentElement.dataset.theme = t; window.api.setSettings({ theme: t }); }
-function showModal(html) { $('modalBody').innerHTML = html; $('modal').classList.remove('hidden'); $('modalOk').focus(); }
+const bytesOf = (n) => size(n) + (n === 1 ? ' byte' : ' bytes');
+const picked = (id, v) => document.querySelectorAll('#' + id + ' button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+function setTheme(t) { document.documentElement.dataset.theme = t; picked('pTheme', t); window.api.setSettings({ theme: t }); }
+function setLang(l) { I18N.set(l); picked('pLang', l); window.api.setSettings({ lang: l }); if (INFO) { renderExe(); renderUnknown(); } }
+document.querySelectorAll('#pTheme button').forEach(b => b.addEventListener('click', () => setTheme(b.dataset.v)));
+document.querySelectorAll('#pLang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.v)));
+// what a patch does, in the language of the window
+const descOf = (p) => (I18N.lang() === 'el' && PATCHES_EL[p.id]) || p.desc;
+const firstSentence = (s) => { const m = /^.*?[.!;](?= [A-ZΑ-ΩΆΈΉΊΌΎΏ(]|$)/.exec(s); return m ? m[0] : s; };
+function showModal(html, guide) { $('modal').firstElementChild.classList.toggle('guide', !!guide); $('modalBody').innerHTML = html; $('modal').classList.remove('hidden'); $('modalOk').focus(); }
 $('modalOk').addEventListener('click', () => $('modal').classList.add('hidden'));
 const nameOf = (id) => { const p = INFO.patches.find(x => x.id === id); return p ? p.name : id; };
 
@@ -24,6 +32,7 @@ const nameOf = (id) => { const p = INFO.patches.find(x => x.id === id); return p
 function tab(name) {
   document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.tab === name));
   document.querySelectorAll('.page').forEach(p => p.classList.toggle('hidden', p.id !== 'page-' + name));
+  document.querySelector('main').scrollTop = 0;
   if (name === 'unknown' && EXE && EXE.ok && !SCAN) rescan();
 }
 document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => tab(b.dataset.tab)));
@@ -31,19 +40,20 @@ document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () =>
 // ------------------------------------------------------------ exe
 function renderExe() {
   const box = $('exeInfo');
+  $('startBox').classList.toggle('hidden', !!(EXE && EXE.ok));
   if (!EXE) { $('exePath').value = ''; box.innerHTML = ''; renderPatches(); renderHistory(); return; }
   $('exePath').value = EXE.path;
   if (!EXE.ok) { box.innerHTML = '<span class="err">' + esc(EXE.error || 'Cannot read this file.') + '</span>'; renderPatches(); renderHistory(); return; }
   const L = [];
-  L.push('<span class="k">Version</span><span class="ok">3.9.68</span> &middot; ' + size(EXE.size) + ' bytes' + (EXE.original ? ' &middot; <span class="ok">the untouched original</span>' : ' &middot; changed (patched)')
-    + (EXE.expanded ? ' &middot; with the 2 MB added section' : '') + (EXE.tapani ? ' &middot; <span class="warn">Tapani patch found</span>' : ''));
+  L.push('<span class="k">Version</span><span class="ok">3.9.68</span> &middot; ' + size(EXE.size) + ' bytes &middot; ' + (EXE.original ? '<span class="ok">the untouched original</span>' : '<span>changed (patched)</span>')
+    + (EXE.expanded ? ' &middot; <span>with the 2 MB added section</span>' : '') + (EXE.tapani ? ' &middot; <span class="warn">Tapani patch found</span>' : ''));
   L.push('<span class="k">Original for comparison</span>' + (EXE.originalRef ? '<span class="ok">found</span>: ' + esc(EXE.originalRef.self ? 'this exe' : EXE.originalRef.path)
-    : '<span class="warn">not found</span> - the unknown changes cannot be listed without it. <button id="bOrig" class="btn tiny">Choose it...</button>'));
+    : '<span class="warn">not found</span>. <span>Without it the Unknown Changes page is empty.</span> <button id="bOrig" class="btn tiny">Choose it...</button>'));
   if (EXE.bosman) L.push('<span class="k">Bosman Edition</span><span class="warn">This folder belongs to CM 01-02 Bosman Edition. Its launcher only starts an untouched cm0102.exe, so patches do not belong in it.</span>');
   const pr = EXE.problems || [];
   L.push('<span class="k">Patch check</span>' + (pr.length ? pr.map(p => '<span class="' + (p.level === 'stop' ? 'err' : 'warn') + '">' + esc(p.text) + '</span>').join('<br><span class="k"></span>')
-    : '<span class="ok">no problem found</span> (no jump into missing code)'));
-  L.push('<span class="k">Backup</span>' + (EXE.backup ? esc(EXE.backup.split(/[\\/]/).pop()) : 'none yet (made at the first change)'));
+    : '<span class="ok">no problem found</span>'));
+  L.push('<span class="k">Backup</span>' + (EXE.backup ? '<span class="notr">' + esc(EXE.backup.split(/[\\/]/).pop()) + '</span>' : '<span>none yet (made at the first change)</span>'));
   box.innerHTML = L.join('<br>');
   const b = $('bOrig'); if (b) b.addEventListener('click', chooseOriginal);
   renderPatches(); renderHistory();
@@ -68,7 +78,7 @@ function renderPatches() {
   if (!EXE || !EXE.ok || !INFO) { body.innerHTML = '<tr><td colspan="4" class="muted">Choose the game\'s cm0102.exe.</td></tr>'; $('patchNote').innerHTML = ''; return; }
   const fs = $('fState').value, src = $('fSource').value, q = $('fFind').value.trim().toLowerCase();
   const inCount = INFO.patches.filter(p => EXE.patches[p.id] && EXE.patches[p.id].state === 'on').length;
-  $('patchNote').innerHTML = inCount + ' of ' + INFO.patches.length + ' known patches are in this exe. A patch is only written when every old byte is what the patch expects.';
+  $('patchNote').innerHTML = inCount + ' of ' + INFO.patches.length + ' known patches are in this exe.';
   const grp = $('fGroup').value;
   // group by group, in the order of GROUPS; a group header opens and closes its patches (a search or a filter opens all)
   const rows = new Map();
@@ -79,7 +89,7 @@ function renderPatches() {
     if (fs === 'out' && (on)) continue;
     if (src !== 'all' && p.source !== src) continue;
     if (grp !== 'all' && p.group !== grp) continue;
-    if (q && !p.name.toLowerCase().includes(q) && !p.desc.toLowerCase().includes(q)) continue;
+    if (q && !p.name.toLowerCase().includes(q) && !descOf(p).toLowerCase().includes(q)) continue;
     if (!rows.has(p.group)) rows.set(p.group, []);
     rows.get(p.group).push(p);
   }
@@ -99,18 +109,21 @@ function renderPatches() {
     const on = st.state === 'on';
     const [cls, txt] = STATE[st.state] || ['off', st.state];
     const rel = [];
-    if (p.needs.length) rel.push('Needs ' + p.needs.map(nameOf).map(esc).join(', '));
-    if (p.clash.length) rel.push('<span class="warn">Clashes With ' + p.clash.map(nameOf).map(esc).join(', ') + '</span>');
-    if (p.expand) rel.push('Needs The 2 MB Added Section');
+    if (p.needs.length) rel.push('<span>Needs ' + p.needs.map(nameOf).map(esc).join(', ') + '</span>');
+    if (p.clash.length) rel.push('<span class="warn">Clashes With '  + p.clash.map(nameOf).map(esc).join(', ') + '</span>');
+    if (p.expand) rel.push('<span>Needs The 2 MB Added Section</span>');
     const canPut = !on && st.state !== 'changed';
-    html += '<tr class="prow" data-id="' + esc(p.id) + '"><td>' + esc(p.name) + '</td><td><span class="pill ' + cls + '">' + txt + '</span></td><td class="muted">' + (rel.join(' &middot; ') || '') + '</td><td class="act">'
+    html += '<tr class="prow" data-id="' + esc(p.id) + '"><td><b class="notr">' + esc(p.name) + '</b>' + (OPEN.has(p.id) ? '' : '<div class="pdesc notr">' + esc(firstSentence(descOf(p))) + '</div>') + '</td><td><span class="pill ' + cls + '">' + txt + '</span></td><td class="muted">' + (rel.join(' &middot; ') || '') + '</td><td class="act">'
       + (on || st.state.startsWith('partial') ? '<button class="btn mini" data-act="remove" data-id="' + esc(p.id) + '">Take out</button> ' : '')
       + (canPut ? '<button class="btn mini def" data-act="apply" data-id="' + esc(p.id) + '">Put in</button>' : '') + '</td></tr>';
     if (OPEN.has(p.id)) {
       const d = [];
-      if (p.desc) d.push(esc(p.desc));
-      d.push('Changes ' + size(p.bytes) + ' bytes in ' + p.edits + ' place' + (p.edits === 1 ? '' : 's') + (p.file ? ' (file ' + esc(p.file) + ')' : '') + '.');
-      if (st.total) d.push('In this exe: ' + st.nw + ' of ' + st.total + ' bytes are the patch\'s, ' + st.old + ' are original' + (st.other ? ', <span class="err">' + st.other + ' are something else</span>' : '') + '.');
+      if (p.desc) d.push('<span class="notr">' + esc(descOf(p)) + '</span>');
+      if (st.by && st.by.length) d.push('<span class="err">Why it cannot go in: this exe has other changes in the same place.</span><br><span class="err">' + st.by.map(esc).join('</span><br><span class="err">') + '</span>');
+      else if (st.state === 'changed') d.push('<span class="err">Why it cannot go in: this exe has other changes in the same place.</span>');
+      d.push('Changes ' + size(p.bytes) + (p.bytes === 1 ? ' byte in ' : ' bytes in ') + p.edits + ' place' + (p.edits === 1 ? '' : 's') + (p.file ? ' (file ' + esc(p.file) + ')' : '') + '.');
+
+      if (st.total) d.push('In this exe: ' + st.nw + ' of ' + st.total + ' bytes are the patch\'s, ' + st.old + ' are original, ' + st.other + ' are something else.');
       if (p.note) d.push('<span class="warn">' + esc(p.note) + '</span>');
       if (p.neededBy.length) d.push('Needed by ' + p.neededBy.map(nameOf).map(esc).join(', ') + '.');
       d.push('<button class="btn mini" data-act="export" data-id="' + esc(p.id) + '">Save as a .patch file...</button>' + (p.user ? ' <button class="btn mini" data-act="forget" data-id="' + esc(p.id) + '">Forget this file</button>' : ''));
@@ -158,21 +171,44 @@ async function rescan() {
   SCAN = await window.api.scan();
   renderUnknown();
 }
+// the changes that a tool makes for a database can be many (51 cups): one line for each kind, that opens
+const KIND = [[/^League sizes of ([\d-]+): (.+)$/, 'League Sizes', m => m[2] + ', ' + m[1]], [/^Promotion and relegation: (.+)$/, 'Promotion And Relegation'], [/^Cup: ([^,]+)(?:, (.+))?$/, 'Cups', m => m[1] + (m[2] ? ': ' + m[2] : '')],
+  [/^Nation swap: (.+)$/, 'Nation Swaps'], [/^Time Machine ([\d-]+): (.+)$/, m => 'Time Machine ' + m[1], m => m[2]]];
+const OPENED = new Set();
+function explainedHtml(list) {
+  const lines = new Map();
+  for (const e of list) {
+    const tool = / \((CM Database [^)]+)\)$/.exec(e.label), text = tool ? e.label.slice(0, tool.index) : e.label;
+    let head = null, item = null;
+    if (tool) for (const [re, h, i] of KIND) { const m = re.exec(text); if (m) { head = (typeof h === 'function' ? h(m) : h); item = i ? i(m) : m[1]; break; } }
+    const key = head || e.label; if (!lines.has(key)) lines.set(key, { head, by: tool ? tool[1] : '', bytes: 0, items: [], text });
+    const l = lines.get(key); l.bytes += e.bytes; if (item) l.items.push([e.bytes, item]);
+  }
+  const n = (v) => '<span class="n">' + size(v) + '</span>', by = (l) => (l.by ? ' <span class="muted">(' + esc(l.by) + ')</span>' : '');
+  return [...lines.values()].sort((a, b) => b.bytes - a.bytes).map(l => l.head
+    ? '<details data-key="' + esc(l.head) + '"' + (OPENED.has(l.head) ? ' open' : '') + '><summary>' + n(l.bytes) + ' <span>' + esc(l.head) + '</span> <span class="muted">' + l.items.length + '</span>' + by(l) + '</summary>' + l.items.map(([v, t]) => '<div>' + n(v) + '<span>' + esc(t) + '</span></div>').join('') + '</details>'
+    : '<div>' + n(l.bytes) + '<span><span>' + esc(l.text) + '</span>' + by(l) + '</span></div>').join('');
+}
+$('scanInfo').addEventListener('toggle', (e) => { const k = e.target.dataset && e.target.dataset.key; if (k) { if (e.target.open) OPENED.add(k); else OPENED.delete(k); } }, true);
 function renderUnknown() {
   const box = $('scanInfo');
+  $('unknownBox').classList.toggle('hidden', !(SCAN && SCAN.unknownBytes));
   $('bExportAll').disabled = true; $('bExportOne').disabled = true;
   if (!EXE || !EXE.ok) { box.innerHTML = '<span class="muted">Choose the game\'s cm0102.exe.</span>'; $('groupBody').innerHTML = ''; $('groupDetail').innerHTML = ''; return; }
   if (!SCAN) { box.innerHTML = '<span class="muted">Scan to compare this exe with the original.</span>'; $('groupBody').innerHTML = ''; $('groupDetail').innerHTML = ''; return; }
   if (SCAN.noOriginal) { box.innerHTML = '<span class="warn">The original exe was not found next to this one. Choose it, then scan again.</span> <button id="bOrig2" class="btn tiny">Choose it...</button>'; $('bOrig2').addEventListener('click', chooseOriginal); $('groupBody').innerHTML = ''; $('groupDetail').innerHTML = ''; return; }
   const known = SCAN.diffBytes - SCAN.unknownBytes;
   const L = [];
-  L.push('<div class="sum"><b>' + size(SCAN.diffBytes) + '</b> bytes differ from the original. <span class="ok">' + size(known) + ' explained</span>, <span class="' + (SCAN.unknownBytes ? 'warn' : 'ok') + '">' + size(SCAN.unknownBytes) + ' unknown</span>.</div>');
-  if (SCAN.diffBytes) L.push('<div class="bar"><i class="k" style="width:' + (100 * known / SCAN.diffBytes) + '%"></i><i class="u" style="width:' + (100 * SCAN.unknownBytes / SCAN.diffBytes) + '%"></i></div>');
-  L.push('<div class="explained">' + SCAN.explained.map(e => '<div><span class="n">' + size(e.bytes) + '</span><span>' + esc(e.label) + '</span></div>').join('') + '</div>');
+  if (SCAN.diffBytes && !SCAN.unknownBytes) L.push('<div class="ok">Every changed byte is explained.</div>');
+  L.push('<div class="sum"><b>' + size(SCAN.diffBytes) + ' bytes differ from the original.</b> <span class="ok">' + size(known) + ' explained</span> &middot; <span class="' + (SCAN.unknownBytes ? 'warn' : 'ok') + '">' + size(SCAN.unknownBytes) + ' unknown</span></div>');
+  if (SCAN.diffBytes) L.push('<div class="bar"><i class="k"></i><i class="u"></i></div>');
+  if (SCAN.explained.length) L.push('<div class="muted small">Who made them, with the number of bytes. Click a line with an arrow to open it.</div><div class="explained">' + explainedHtml(SCAN.explained) + '</div>');
   box.innerHTML = L.join('');
+  // the page does not allow style in the text of the HTML
+  const bar = box.querySelector('.bar'); if (bar) { bar.children[0].style.width = 100 * known / SCAN.diffBytes + '%'; bar.children[1].style.width = 100 * SCAN.unknownBytes / SCAN.diffBytes + '%'; }
   $('bExportAll').disabled = !SCAN.unknownBytes;
   const gb = $('groupBody');
-  gb.innerHTML = SCAN.groups.map(g => '<tr class="prow' + (SELG === g.key ? ' sel' : '') + '" data-key="' + esc(g.key) + '"><td>' + esc(g.name) + '<div class="muted small">' + esc(g.kind === 'function' ? g.file : g.kind === 'global' ? 'data' : 'area') + '</div></td><td>' + size(g.bytes) + '</td></tr>').join('')
+  gb.innerHTML = SCAN.groups.map(g => '<tr class="prow' + (SELG === g.key ? ' sel' : '') + '" data-key="' + esc(g.key) + '"><td><span class="notr">' + esc(g.name) + '</span><div class="muted small">' + esc(g.kind === 'function' ? g.file : g.kind === 'global' ? 'data' : 'area') + '</div></td><td>' + size(g.bytes) + '</td></tr>').join('')
     || '<tr><td colspan="2" class="ok">Every changed byte is explained.</td></tr>';
   renderGroup();
 }
@@ -182,7 +218,7 @@ function renderGroup() {
   const g = SCAN && SCAN.groups.find(x => x.key === SELG);
   $('bExportOne').disabled = !g;
   if (!g) { d.innerHTML = '<div class="muted">Choose a place on the left.</div>'; return; }
-  let h = '<div class="sum"><b>' + esc(g.name) + '</b>' + (g.file ? ' <span class="muted">(' + esc(g.file) + ')</span>' : '') + '<br>' + (g.purpose ? esc(g.purpose) + (g.conf && g.conf !== 'high' ? ' <span class="muted">(name ' + esc(g.conf) + ' confidence)</span>' : '') : '<span class="muted">No function or variable of the map is here.</span>')
+  let h = '<div class="sum"><b class="notr">' + esc(g.name) + '</b>' + (g.file ? ' <span class="muted notr">(' + esc(g.file) + ')</span>' : '') + '<br>' + (g.purpose ? '<span class="notr">' + esc(g.purpose) + '</span>' + (g.conf && g.conf !== 'high' ? ' <span class="muted">(name ' + esc(g.conf) + ' confidence)</span>' : '') : '<span class="muted">No function or variable of the map is here.</span>')
     + '<br><span class="muted">' + size(g.bytes) + ' changed bytes in ' + g.count + ' place' + (g.count === 1 ? '' : 's') + '</span></div>';
   h += '<div class="rangeList"><table class="list"><thead><tr><th>File offset</th><th>Address</th><th>Size</th></tr></thead><tbody id="rangeBody"></tbody></table></div>';
   h += '<div id="rangeDetail"></div>';
@@ -191,7 +227,7 @@ function renderGroup() {
   longList($('rangeBody'), { total: g.ranges.length, key: 'ranges', sig: g.key, row: (i) => {
     const r = g.ranges[i], tr = document.createElement('tr');
     tr.className = 'prow' + (SELR === r.off ? ' sel' : ''); tr.dataset.off = r.off;
-    tr.innerHTML = '<td class="mono">' + hx(r.off) + '</td><td class="mono">' + (r.va ? hx(r.va) : '') + '</td><td>' + r.len + ' bytes</td>';
+    tr.innerHTML = '<td class="mono">' + hx(r.off) + '</td><td class="mono">' + (r.va ? hx(r.va) : '') + '</td><td>' + bytesOf(r.len) + '</td>';
     tr.addEventListener('click', () => showRange(r.off, r.len));
     return tr;
   } }).refresh();
@@ -207,13 +243,13 @@ async function showRange(off, len) {
   const box = $('rangeDetail'); box.innerHTML = '<div class="muted">Reading the code...</div>';
   const r = await window.api.describeRange(off, len);
   if (!r) { box.innerHTML = ''; return; }
-  let h = '<div class="sum"><b>' + hx(off) + '</b>, ' + len + ' bytes' + (r.va ? ' (address ' + hx(r.va) + ', ' + esc(r.section) + ')' : '') + '<br>' + esc(r.summary) + '</div>';
+  let h = '<div class="sum"><b>' + hx(off) + '</b>, ' + bytesOf(len) + (r.va ? ' (address ' + hx(r.va) + ', ' + esc(r.section) + ')' : '') + '<br>' + esc(r.summary) + '</div>';
   for (const n of r.notes) h += '<div class="sum">' + esc(n) + '</div>';
-  h += '<div class="hexline">Before: ' + esc(r.bytesBefore) + '<br>Now: ' + esc(r.bytesAfter) + '</div>';
-  if (r.before.length || r.after.length) h += '<div class="code"><div><h3>Original code</h3><pre>' + codeBlock(r.before) + '</pre></div><div><h3>Code now</h3><pre>' + codeBlock(r.after) + '</pre></div></div>';
+  h += '<div class="hexline"><span>Before:</span> ' + esc(r.bytesBefore) + '<br><span>Now:</span> ' + esc(r.bytesAfter) + '</div>';
+  if (r.before.length || r.after.length) h += '<div class="code"><div><h3>Original code</h3><pre class="notr">' + codeBlock(r.before) + '</pre></div><div><h3>Code now</h3><pre class="notr">' + codeBlock(r.after) + '</pre></div></div>';
   const tx = (list) => list.map(t => (t.va ? hx(t.va) + ' ' : '') + (t.name ? t.name + ' ' : '') + (t.text ? '"' + t.text + '"' : '')).join('<br>');
   const tb = r.texts.before.length ? tx(r.texts.before.map(t => ({ ...t, name: esc(t.name || ''), text: esc(t.text || '') }))) : '', ta = r.texts.after.length ? tx(r.texts.after.map(t => ({ ...t, name: esc(t.name || ''), text: esc(t.text || '') }))) : '';
-  if (tb || ta) h += '<div class="code" style="margin-top:8px"><div><h3>Texts it touched</h3><div class="hexline">' + (tb || '-') + '</div></div><div><h3>Texts it touches now</h3><div class="hexline">' + (ta || '-') + '</div></div></div>';
+  if (tb || ta) h += '<div class="code gap"><div><h3>Texts it touched</h3><div class="hexline notr">' + (tb || '-') + '</div></div><div><h3>Texts it touches now</h3><div class="hexline notr">' + (ta || '-') + '</div></div></div>';
   box.innerHTML = h;
   box.scrollIntoView({ block: 'nearest' });
 }
@@ -225,7 +261,7 @@ $('bExportOne').addEventListener('click', () => { const g = SCAN && SCAN.groups.
 function renderHistory() {
   const h = EXE && EXE.ok ? EXE.history : [];
   $('histBody').innerHTML = h.length ? h.slice().reverse().map(e => '<tr><td>' + esc(new Date(e.time).toLocaleString()) + '</td><td>' + esc(e.label) + '</td><td>' + size(e.bytes) + '</td></tr>').join('') : '<tr><td colspan="3" class="muted">Nothing was changed by this tool yet.</td></tr>';
-  $('histInfo').textContent = EXE && EXE.ok ? 'Every change keeps the bytes before and after, so the last one can be undone. The first change also keeps a backup of the whole exe next to it.' : '';
+  $('histInfo').textContent = EXE && EXE.ok ? 'The backup is a copy of the whole exe, in the same folder.' : '';
   $('bUndo').disabled = !h.length; $('bRestore').disabled = !(EXE && EXE.backup);
 }
 $('bUndo').addEventListener('click', async () => { const r = await window.api.undo(); if (r) load(r); });
@@ -253,9 +289,20 @@ function showAsk(q) {
 function answerAsk(i) { if (!ASK) return; const id = ASK.id; ASK = null; $('ask').classList.add('hidden'); window.api.answer(id, i); }
 document.addEventListener('keydown', (e) => { if (ASK && e.key === 'Escape') answerAsk(ASK.cancelId); });
 
+const GUIDE = [
+  ['Put A Patch In', ['Choose the cm0102.exe of your game.', 'In Patches, click a name to read what it does.', 'Click Put In. A box says what will change. Say yes, and it is done.', 'Close the game first: Windows does not let anyone change an exe that is running.']],
+  ['Go Back', ['Take Out removes one patch. Edit > Undo The Last Change takes one step back. In History, Restore The Backup brings back the exe from before the first change.']],
+  ['What The Colours Say', ['In The Exe: your game has it. Not In: you can put it in. Partly In: only a part of it is there. Blocked: something else is written in the same place. Click the patch to see what.']],
+  ['Needs And Clashes', ['Some patches need another one. It goes in together with them. Two patches that clash cannot be in the same exe: the tool offers to replace one with the other.']],
+  ['Unknown Changes', ['Shows everything that is different from the original exe, and who made it. League sizes, promotion, cups and the Time Machine belong to a database: change them in CM Database Builder, not here.']],
+  ['Good To Know', ['Works only with the original exe, version 3.9.68. The launcher of CM 01-02 Bosman Edition does not start a changed exe.', 'A patch that says "not tested in game" was only checked in the code. Keep a copy of your saves.']],
+];
+const showGuide = () => showModal('<div class="guideText">' + GUIDE.map(([h, l]) => '<h3>' + h + '</h3>' + l.map(t => '<div>' + esc(t) + '</div>').join('')).join('') + '</div>', true);
+$('bHelp').addEventListener('click', showGuide);
 async function init() {
   const s = await window.api.getSettings();
   document.documentElement.dataset.theme = s.theme === 'light' ? 'light' : 'dark';
+  picked('pTheme', s.theme === 'light' ? 'light' : 'dark'); I18N.set(s.lang); picked('pLang', I18N.lang());
   await refreshInfo();
   window.api.onAsk(showAsk);
   window.api.onMenu(async (a) => {
@@ -273,6 +320,9 @@ async function init() {
     else if (a === 'tabHistory') tab('history');
     else if (a === 'themeDark') setTheme('dark');
     else if (a === 'themeLight') setTheme('light');
+    else if (a === 'langEn') setLang('en');
+    else if (a === 'langEl') setLang('el');
+    else if (a === 'guide') showGuide();
     else if (a === 'about') showModal('<b>CM Patch Manager</b><br>Version ' + esc(INFO.version) + '<br><br>Shows which patches the original Championship Manager 01/02 exe (cm0102.exe 3.9.68) has, puts patches in and takes them out after checking every old byte, and finds changes that no known patch explains.<br><br>'
       + 'Patches: CM0102Patcher by Nick (with work by Tapani, Saturn, xeno and the champman0102.co.uk community), the match engine, display and benchmark patches of Agevak (github.com/agevak/CM0102), the fault behind More Staff Rows found by maxevans60 (CM 01/02 Bosman Edition), and the .patch files of the community, by their authors. Function and variable names: CM 01/02 function map by maxevans60 (CC BY 4.0, github.com/maxevans60/cm0102-function-map). Disassembly: Capstone.<br><br>Free and open source software (MIT license): everyone can take the code.<br><a href="https://github.com/Executor21/CM-Patch-Manager" target="_blank">github.com/Executor21/CM-Patch-Manager</a><br><br>\u00a9 2026 Executor21');
   });

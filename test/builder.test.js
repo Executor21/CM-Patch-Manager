@@ -1,0 +1,149 @@
+'use strict';
+// node --test test/   (CM0102_EXE = the original cm0102.exe 3.9.68)
+const test = require('node:test');
+const assert = require('node:assert');
+const fs = require('fs');
+const cat = require('../src/core/catalog');
+const scan = require('../src/core/scan');
+const pf = require('../src/core/patchfile');
+const EXE = process.env.CM0102_EXE;
+const orig = EXE && fs.existsSync(EXE) ? new Uint8Array(fs.readFileSync(EXE)) : null;
+const skip = orig ? false : 'CM0102_EXE not set';
+const need = (id) => { const out = []; const visit = (x) => { for (const q of cat.relations.needs(x)) visit(q); out.push(x); }; visit(id); return [...new Set(out)]; };
+
+// ---- changes of the other CM tools (core 2.3)
+const sy = require('../src/cm0102-core/exe/core/startyear');
+const builder = require('../src/core/builder');
+const known = require('../src/core/known');
+const D = builder.DATA;
+const u32le = (v) => { const b = Buffer.alloc(4); b.writeUInt32LE(v); return b; };
+const labels = (s) => s.explained.map(e => e.label);
+
+test('CM Start Year: the 1997 date of the transfer lists is explained for a start before 2001', { skip }, () => {
+  for (const year of [1970, 1980, 1996, 2000]) {
+    const b = Uint8Array.from(orig);
+    sy.writeYear(b, year); sy.writeLongAgo(b, year);
+    const s = scan.scan(b, orig, { maker: false });
+    assert.strictEqual(s.unknownBytes, 0, String(year));
+    // another number in that place is not ours
+    b[sy.LONG_AGO[0]] ^= 0x10;
+    assert.strictEqual(scan.scan(b, orig, { maker: false }).unknownBytes, 1, String(year));
+  }
+  const b = Uint8Array.from(orig); sy.writeYear(b, 2026); sy.writeLongAgo(b, 2026);
+  assert.strictEqual(scan.scan(b, orig, { maker: false }).unknownBytes, 0);
+});
+
+test('CM Database Builder: every league size is explained, alone and all together with a start in 1980, and half of one is not', { skip }, () => {
+  const put = (b, place) => { for (const [o, old, nw] of D.sizes[place].runs) { assert.strictEqual(Buffer.from(orig.subarray(o, o + old.length / 2)).toString('hex'), old, place + ' 0x' + o.toString(16)); b.set(Buffer.from(nw, 'hex'), o); } };
+  const all = Uint8Array.from(orig);
+  for (const place of Object.keys(D.sizes)) {
+    const b = Uint8Array.from(orig); put(b, place); put(all, place);
+    const s = scan.scan(b, orig);
+    assert.strictEqual(s.unknownBytes, 0, place);
+    assert.deepStrictEqual(labels(s), ['League sizes of ' + D.sizes[place].season + ': ' + place + ' (CM Database Builder)']);
+    for (const p of cat.CATALOG) assert.ok(['off', 'off-assumed'].includes(cat.stateOf(b, p).state), place + ': ' + p.id);
+    const [o, old] = D.sizes[place].runs.find(x => x[1] !== x[2]);
+    b.set(Buffer.from(old, 'hex'), o);
+    const half = scan.scan(b, orig, { maker: false });
+    assert.ok(half.unknownBytes > 0 && half.unknownBytes === half.diffBytes, place + ' half');
+  }
+  sy.writeYear(all, 1980); sy.writeLongAgo(all, 1980);
+  const s = scan.scan(all, orig);
+  assert.strictEqual(s.unknownBytes, 0);
+  assert.strictEqual(labels(s).filter(l => /^League sizes/.test(l)).length, Object.keys(D.sizes).length);
+});
+
+test('a patch and the league sizes do not touch the same bytes: every patch still goes in and comes out', { skip }, () => {
+  const b = Uint8Array.from(orig);
+  for (const l of Object.values(D.sizes)) for (const [o, , nw] of l.runs) b.set(Buffer.from(nw, 'hex'), o);
+  for (const p of cat.CATALOG) {
+    if (p.hidden) continue;
+    const ids = need(p.id), plan = cat.planApply(b, ids);
+    assert.ok(plan.ok, p.id + ': ' + plan.errors.join(' | '));
+    const s = scan.scan(plan.buf, orig, { maker: false });
+    assert.strictEqual(s.unknownBytes, 0, p.id);
+    const rm = cat.planRemove(plan.buf, ids.slice().reverse());
+    assert.ok(rm.ok && b.every((v, i) => i < 0x400 || rm.buf[i] === v), p.id);
+  }
+});
+
+test('European cup places, nation swaps and switched-off competitions are explained; other values there are not', { skip }, () => {
+  const b = Uint8Array.from(orig);
+  assert.deepStrictEqual(builder.find(orig), []);
+  // 3.9.68 holds what the lists say
+  for (const [place, p] of Object.entries(D.places)) for (const o of p.sites) assert.ok(Buffer.from(orig.subarray(o, o + 4)).equals(u32le(D.nations[place.toLowerCase()])), place);
+  for (const o of D.switches) assert.strictEqual(orig[o], 0x74);
+  for (const o of D.places.Croatia.sites) b.set(u32le(D.nations.yugoslavia), o);
+  for (const [o, v] of [[0x5043ed, 12], [0x50440f, 31], [0x503d48, 31]]) b[o] = v;
+  b[D.switches[0]] = b[D.switches[5]] = 0xeb;
+  const s = scan.scan(b, orig, { maker: false });
+  assert.strictEqual(s.unknownBytes, 0);
+  assert.ok(labels(s).includes('Nation swap: Yugoslavia in the place of Croatia (CM Database Builder or Database Tool)'), labels(s).join());
+  b[0x5043ed] = 13;
+  assert.strictEqual(scan.scan(b, orig, { maker: false }).unknownBytes, 3);
+});
+
+// ---- changes of CM Database Builder 3.1 to 3.3 (core 2.5 to 2.7)
+const put = (b, l) => { for (const [o, old, nw] of l) { assert.strictEqual(Buffer.from(orig.subarray(o, o + old.length / 2)).toString('hex'), old, '0x' + o.toString(16)); b.set(Buffer.from(nw, 'hex'), o); } return b; };
+const copy = () => Uint8Array.from(orig);
+const only = (b, label, name) => { const s = scan.scan(b, orig, { maker: false }); assert.strictEqual(s.unknownBytes, 0, name); assert.deepStrictEqual(labels(s), [label], name); };
+
+test('promotion and relegation: every set of numbers has a name, half of one has not', { skip }, () => {
+  for (const [place, l] of Object.entries(D.promotion)) for (const o of l) {
+    const b = put(copy(), o.runs), name = place + ' ' + o.name;
+    only(b, 'Promotion and relegation: ' + place + ' (CM Database Builder)', name);
+    const last = o.runs[o.runs.length - 1]; b.set(Buffer.from(last[1], 'hex'), last[0]);
+    const s = scan.scan(b, orig, { maker: false }); assert.ok(s.unknownBytes > 0 && s.unknownBytes === s.diffBytes, name + ' half');
+  }
+});
+
+test('cups: every cup has a name with what was chosen, and a value that the Builder cannot write has none', { skip }, () => {
+  const ROW = 49;
+  for (const c of D.cups) c.shapes.forEach((sh, i) => {
+    const make = (f) => { const b = copy(); b.set(Buffer.from(sh.code, 'hex'), sh.at); put(b, sh.extra); const v = new DataView(b.buffer); for (let r = 0; r < sh.rounds; r++) f(v, sh.at + sh.table + r * ROW); return b; };
+    const label = (what) => 'Cup: ' + c.name + (i ? ', number of clubs' : '') + what + ' (CM Database Builder)', name = c.name + ' ' + i;
+    // the name of each choice; the whole scan once for each cup
+    const named = (f, what) => assert.deepStrictEqual(builder.find(make(f)).map(x => x.label), [label(what)], name);
+    named(() => {}, '');
+    named((v, r) => { v.setInt32(r + 32, 5000, true); v.setInt32(r + 36, 100, true); }, ', prize money');
+    named((v, r) => v.setUint16(r + 6, v.getUint16(r + 6, true) ^ 0x400, true), ', draw');
+    only(make((v, r) => { v.setUint16(r + 6, (v.getUint16(r + 6, true) & 0x700), true); v.setUint16(r + 8, 7, true); v.setUint16(r + 10, 0, true); v.setInt32(r + 12, 0, true); v.setUint8(r + 25, 0); v.setUint8(r + 26, 2); v.setUint8(r + 27, 13); }), label(', rounds'), name);
+    for (const bad of [(v, r) => v.setInt32(r + 32, 21e6, true), (v, r) => v.setUint8(r + 26, 3), (v, r) => v.setUint8(r, v.getUint8(r) ^ 1)]) assert.deepStrictEqual(builder.find(make(bad)), [], name + ' bad value');
+  });
+});
+
+test('German Cup and Time Machine', { skip }, () => {
+  for (const l of D.filling) only(put(copy(), l), 'Cup: German Cup, clubs of the lower divisions (CM Database Builder)', 'filling');
+  for (const y of D.seasons) {
+    const b = copy(); put(b, y.world); for (const l of [...Object.values(y.points), ...Object.values(y.places)]) put(b, l);
+    const s = scan.scan(b, orig, { maker: false }), all = labels(s).join('\n');
+    assert.strictEqual(s.unknownBytes, 0);
+    for (const k of Object.keys(y.points)) assert.ok(all.includes('two points for a win, ' + k), k);
+    assert.ok(all.includes('World Cups and European Championships')); for (const k of Object.keys(y.places)) assert.match(all, new RegExp('promotion and relegation[:,] ' + k, 'i'));
+  }
+});
+
+test('no patch of the catalog alone looks like a change of the Builder', { skip }, () => {
+  for (const p of cat.CATALOG) { const plan = cat.planApply(orig, need(p.id)); if (plan.ok) assert.deepStrictEqual(builder.find(plan.buf).map(x => x.label), [], p.id); }
+});
+
+test('a patch does not write over a change of the Builder and does not take one out', { skip }, () => {
+  const jap = cat.byId.get('fo:Japan 2nd Division: 2 relegation places'), b = put(copy(), D.promotion.Japan[0].runs);
+  assert.strictEqual(cat.planApply(b, [jap.id]).ok, false);
+  assert.deepStrictEqual(known.blockers(b, jap, known.explain(b).labels), ['Promotion and relegation: Japan (CM Database Builder)']);
+  // a patch of the user in the code of a cup: at a byte that the cup did not change, and with the byte that the cup has
+  const sh = D.cups[0].shapes[0], code = Buffer.from(sh.code, 'hex'), c = copy(); c.set(code, sh.at);
+  const free = [...code].findIndex((v, i) => orig[sh.at + i] === v), same = [...code].findIndex((v, i) => orig[sh.at + i] !== v);
+  const h2 = (v) => v.toString(16).padStart(2, '0');
+  const mk = (id, i, nw) => cat.addEntry(pf.toEntry(id, id, '0x' + (sh.at + i).toString(16) + ' 0x' + h2(orig[sh.at + i]) + ' 0x' + h2(nw), orig));
+  mk('user:free', free, code[free] ^ 1); mk('user:same', same, code[same]);
+  try {
+    assert.match(cat.planApply(c, ['user:free']).errors.join(), /a change of this database is there/);
+    assert.match(cat.planRemove(c, ['user:same']).errors.join(), /a change of this database is there/);
+    assert.ok(cat.planApply(orig, ['user:free']).ok);
+  } finally { cat.removeEntry('user:free'); cat.removeEntry('user:same'); }
+});
+
+test('exes made by CM Database Builder are fully explained', { skip: process.env.CMDB_EXES ? skip : 'CMDB_EXES not set (exes with ; between them)' }, () => {
+  for (const f of process.env.CMDB_EXES.split(';')) assert.strictEqual(scan.scan(new Uint8Array(fs.readFileSync(f)), orig, { maker: false }).unknownBytes, 0, f);
+});
