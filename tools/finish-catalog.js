@@ -21,7 +21,7 @@ function finish(catalog, orig) {
     c.desc = TEXTS[c.id];
     c.name = titleCase(c.name);
     c.group = titleCase(c.group || 'Other');
-    c.source = titleCase(c.source).replace(/Davdav/g, 'DavDav');
+    c.source = titleCase(c.source).replace(/Davdav/g, 'DavDav').replace(/Maxevans60/g, 'maxevans60');
   }
   return catalog;
 }

@@ -165,6 +165,17 @@ test('Exe header patches: Large Address Aware and Stack Increase', { skip }, () 
   }
 });
 
+test('More Staff Rows: the seven numbers, and no other patch touches them', { skip }, () => {
+  const p = cat.byId.get('bos:staffrows'), le = (h) => Buffer.from(h, 'hex').readUInt16LE(0);
+  assert.strictEqual(p.edits.length, 7);
+  for (const [o, ov, nv] of p.edits) {
+    assert.strictEqual(Buffer.from(orig.subarray(o, o + 2)).toString('hex'), ov);
+    assert.strictEqual(le(nv) - le(ov), 23000);      // every number grows by the same 23,000 rows
+    assert.deepStrictEqual([...orig.subarray(o + 2, o + 4)], [0, 0], 'a 32-bit number');
+    for (const q of cat.CATALOG) if (q !== p) for (const [a, h] of q.edits) assert.ok(a + h.length / 2 <= o || a >= o + 4, q.id);
+  }
+});
+
 test('the report lists the patches of every source', { skip }, () => {
   const report = require('../src/core/report'), buf = new Uint8Array(fs.readFileSync(EXE)), states = cat.stateAll(buf);
   const text = report.build({ exePath: 'x', buf, sha: '', scan: null, orig: null, states, journal: [], version: '0' });

@@ -99,10 +99,15 @@ const TEXTS = {
   'rust:appealdays': 'Fixes ban appeals that cut days: the game subtracted the whole ban from the ban instead of the days the appeal granted, so the ban usually ended although the news said 10 to 40 days were cut. Found in the Rust CM0102 v2.0 bug list; checked in the code, not tested in game.',
   'pe:laa': 'Marks the game as able to use up to 4 GB of memory instead of 2 GB (the Large Address Aware flag in the exe header). Helps big databases, many leagues and long careers that run out of memory. It needs a 64-bit Windows (a 32-bit Windows gives no extra). Only a header flag, no game code changes; not tested in game. A save above 2 GB still needs the save fix of the Rust tweaks (a DLL, not an exe patch).',
   'pe:stack': 'Raises the stack the game may use from 1 MB to 20 MB (the stack reserve field in the exe header), so very large databases do not overflow it. Only a header number, no game code changes; the same change as the community patch called Stack Increase. Not tested in game.',
+  'bos:staffrows': 'Lets big databases start with every league selected. At the start of a new game the original adds 23,000 empty staff rows, for the players and staff that it makes itself; when they run out, it stops with the error "Database.cpp 1844". This raises the number to 46,000. Seven databases of 2007 to 2013 stopped without it and started with it, with every league selected. A database that starts without it does not need it. The game uses a little more memory. The number is read when a new game starts; saves load with and without the patch.',
   'rust:historyorder': 'Fixes the order of competitions in a club\'s history: the comparison returned the same answer for any two different ones, so they were never sorted. Now they are in ascending order. Found in the Rust CM0102 v2.0 bug list; checked in the code, not tested in game.',
 };
 
 const RUST = [
+  // the blank staff rows: 23,000 (0x59d8) -> 46,000 (0xb3b0) in six places, and the last-rows limit 0x5f05 -> 0xb8dd
+  { id: 'bos:staffrows', name: 'More Staff Rows', desc: TEXTS['bos:staffrows'], group: 'Database and competitions', source: 'maxevans60 (CM 01/02 Bosman Edition)',
+    edits: [[0x12747f, 'd859', 'b0b3'], [0x127780, 'd859', 'b0b3'], [0x127a7b, 'd859', 'b0b3'], [0x127d45, 'd859', 'b0b3'], [0x129b3c, '055f', 'ddb8'], [0x129bd4, 'd859', 'b0b3'], [0x12a1c4, 'd859', 'b0b3']],
+    note: 'Fault found by maxevans60 (CM 01/02 Bosman Edition); the seven numbers were worked out from the original code. Tested by running the code of the original game outside Windows; not tested on Windows.' },
   { id: 'pe:laa', name: 'Large Address Aware (4 GB Memory)', desc: TEXTS['pe:laa'], group: 'Start And System', source: 'Exe Header Change', edits: [[0x10e, '0f', '2f']],
     note: 'Changes one flag in the PE header (Characteristics 0x010F to 0x012F). Found by checking the original exe: the flag was off. Not tested in game.' },
   { id: 'pe:stack', name: 'Stack Increase (20 MB)', desc: TEXTS['pe:stack'], group: 'Start And System', source: 'Exe Header Change', edits: [[0x158, '00001000', '00004001']],

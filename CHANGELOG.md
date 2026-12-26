@@ -1,5 +1,8 @@
 # Changelog — CM Patch Manager
 
+## 2.2
+- **New patch, More Staff Rows** (group Database And Competitions): big databases can start with every league selected. The original adds 23,000 empty staff rows at the start of a new game and stops with "Database.cpp 1844" when they run out; the patch raises them to 46,000. Seven databases of 2007 to 2013 stopped without it and started with it. Tested by running the code of the original game outside Windows, not on Windows yet. Fault found by maxevans60 (CM 01/02 Bosman Edition).
+
 ## 2.1
 - **Start years before 2001:** the two numbers that CM Start Year 2.8 writes for the transfer lists (the fixed date of 1997) are named in the scan; they were an unknown change. An exe with an old start year that still has 1997 there gets a note in Patch Check, because such a game can stop with "transfer_manager..cpp 10691". CM Start Year puts it right.
 - **CM Database Builder and CM Database Tool:** the changes that these two make for a database have a name in the scan and in the report: league sizes of 1980-81, places in the European cups, nation swaps, competitions switched off, leagues hidden on the start screen. They were unknown changes. This tool does not write them.
