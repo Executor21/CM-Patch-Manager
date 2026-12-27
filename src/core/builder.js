@@ -4,6 +4,7 @@
 // European cups, nation swaps, competitions that are switched off or hidden. Read only: they belong to a database, so this tool names them and never writes them.
 // A change is named only when ALL its bytes are there; half of one stays an unknown change.
 const D = require('../../data/builder-changes.json');
+const { currentYear } = require('../cm0102-core/exe/core/startyear');
 
 const u32 = (b, o) => (o + 4 <= b.length ? (b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 24)) >>> 0 : -1);
 const le = (v) => [v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255];
@@ -18,7 +19,7 @@ const SIZES = Object.entries(D.sizes).map(([place, s]) => ({ place, season: s.se
 const changedOnly = (l) => l.flatMap(([o, old, nw]) => { const a = bytes(old), b = bytes(nw); return [...b].map((v, i) => [o + i, [v], a[i]]).filter(x => x[1][0] !== x[2]).map(x => [x[0], x[1]]); });
 const PROMOTION = Object.entries(D.promotion).map(([place, l]) => ({ place, options: l.map(o => ({ runs: changedOnly(o.runs), whole: toRuns(o.runs) })).sort((a, b) => b.runs.length - a.runs.length) }));
 const FILLING = D.filling.map(changedOnly);
-const SEASONS = D.seasons.map(s => ({ year: s.year, world: changedOnly(s.world), places: Object.entries(s.places).map(([k, l]) => [k, changedOnly(l)]), points: Object.entries(s.points).map(([k, l]) => [k, changedOnly(l)]) }));
+const SEASONS = D.seasons.map(s => ({ year: s.year, leagues: Object.entries(s.leagues).map(([k, l]) => [k, changedOnly(l)]), world: changedOnly(s.world), places: Object.entries(s.places).map(([k, l]) => [k, changedOnly(l)]), points: Object.entries(s.points).map(([k, l]) => [k, changedOnly(l)]) }));
 const CUPS = D.cups.map(c => ({ name: c.name, shapes: c.shapes.map(s => ({ ...s, code: bytes(s.code), extra: toRuns(s.extra) })) }));
 
 // A cup (db/comps.ts): its code is fixed, the rows of its table hold what the user chose. Every value must be one that the
@@ -90,11 +91,15 @@ function find(buf) {
   }
   const fill = FILLING.find(l => has(buf, l));
   if (fill) out.push({ label: 'Cup: German Cup, clubs of the lower divisions (CM Database Builder)', runs: fill });
-  for (const s of SEASONS) {
+  // the seasons share many changes (two points for a win): the season of the exe's start year gives them its name, another season only what is left
+  const year = currentYear(buf), named = new Set();
+  const add = (label, runs) => { if (!has(buf, runs) || runs.every(([o]) => named.has(o))) return; for (const [o] of runs) named.add(o); out.push({ label: label + ' (CM Database Builder)', runs }); };
+  for (const s of [...SEASONS].sort((a, b) => (b.year === year) - (a.year === year))) {
     const name = 'Time Machine ' + s.year + '-' + String(s.year + 1).slice(2) + ': ';
-    for (const [k, l] of s.places) if (has(buf, l) && !out.some(x => x.label.startsWith('Promotion and relegation: ' + k))) out.push({ label: name + 'promotion and relegation, ' + k + ' (CM Database Builder)', runs: l });
-    for (const [k, l] of s.points) if (has(buf, l)) out.push({ label: name + 'two points for a win, ' + k + ' (CM Database Builder)', runs: l });
-    if (has(buf, s.world)) out.push({ label: name + 'World Cups and European Championships (CM Database Builder)', runs: s.world });
+    for (const [k, l] of s.leagues) add(name + k, l);
+    for (const [k, l] of s.places) if (!out.some(x => x.label.startsWith('Promotion and relegation: ' + k))) add(name + 'promotion and relegation, ' + k, l);
+    for (const [k, l] of s.points) add(name + 'two points for a win, ' + k, l);
+    add(name + 'World Cups and European Championships', s.world);
   }
   const euro = EURO_AT.map(o => buf[o]), set = EURO_SETS.findIndex(x => x.every((v, i) => v === euro[i]));
   if (set > 0) out.push({ label: 'Places in the European cups (CM Database Builder)', runs: EURO_AT.map((o, i) => [o, [euro[i]]]) });

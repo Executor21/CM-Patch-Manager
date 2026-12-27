@@ -19,17 +19,17 @@ const D = builder.DATA;
 const u32le = (v) => { const b = Buffer.alloc(4); b.writeUInt32LE(v); return b; };
 const labels = (s) => s.explained.map(e => e.label);
 
-test('CM Start Year: the 1997 date of the transfer lists is explained for a start before 2001', { skip }, () => {
+test('CM Start Year: the 1997 date, the first season and the first qualifiers are explained for a start before 2001', { skip }, () => {
   for (const year of [1970, 1980, 1996, 2000]) {
     const b = Uint8Array.from(orig);
-    sy.writeYear(b, year); sy.writeLongAgo(b, year);
+    sy.writeYear(b, year); sy.writeOldYears(b, year);
     const s = scan.scan(b, orig, { maker: false });
     assert.strictEqual(s.unknownBytes, 0, String(year));
     // another number in that place is not ours
     b[sy.LONG_AGO[0]] ^= 0x10;
     assert.strictEqual(scan.scan(b, orig, { maker: false }).unknownBytes, 1, String(year));
   }
-  const b = Uint8Array.from(orig); sy.writeYear(b, 2026); sy.writeLongAgo(b, 2026);
+  const b = Uint8Array.from(orig); sy.writeYear(b, 2026); sy.writeOldYears(b, 2026);
   assert.strictEqual(scan.scan(b, orig, { maker: false }).unknownBytes, 0);
 });
 
@@ -47,7 +47,7 @@ test('CM Database Builder: every league size is explained, alone and all togethe
     const half = scan.scan(b, orig, { maker: false });
     assert.ok(half.unknownBytes > 0 && half.unknownBytes === half.diffBytes, place + ' half');
   }
-  sy.writeYear(all, 1980); sy.writeLongAgo(all, 1980);
+  sy.writeYear(all, 1980); sy.writeOldYears(all, 1980);
   const s = scan.scan(all, orig);
   assert.strictEqual(s.unknownBytes, 0);
   assert.strictEqual(labels(s).filter(l => /^League sizes/.test(l)).length, Object.keys(D.sizes).length);
@@ -85,6 +85,7 @@ test('European cup places, nation swaps and switched-off competitions are explai
 
 // ---- changes of CM Database Builder 3.1 to 3.3 (core 2.5 to 2.7)
 const put = (b, l) => { for (const [o, old, nw] of l) { assert.strictEqual(Buffer.from(orig.subarray(o, o + old.length / 2)).toString('hex'), old, '0x' + o.toString(16)); b.set(Buffer.from(nw, 'hex'), o); } return b; };
+const put2 = (b, l) => { for (const [o, , nw] of l) b.set(Buffer.from(nw, 'hex'), o); };   // over the start year
 const copy = () => Uint8Array.from(orig);
 const only = (b, label, name) => { const s = scan.scan(b, orig, { maker: false }); assert.strictEqual(s.unknownBytes, 0, name); assert.deepStrictEqual(labels(s), [label], name); };
 
@@ -114,13 +115,27 @@ test('cups: every cup has a name with what was chosen, and a value that the Buil
 
 test('German Cup and Time Machine', { skip }, () => {
   for (const l of D.filling) only(put(copy(), l), 'Cup: German Cup, clubs of the lower divisions (CM Database Builder)', 'filling');
+  assert.deepStrictEqual(D.seasons.map(s => s.year), [1970, 1977, 1980, 1984]);
   for (const y of D.seasons) {
-    const b = copy(); put(b, y.world); for (const l of [...Object.values(y.points), ...Object.values(y.places)]) put(b, l);
-    const s = scan.scan(b, orig, { maker: false }), all = labels(s).join('\n');
-    assert.strictEqual(s.unknownBytes, 0);
-    for (const k of Object.keys(y.points)) assert.ok(all.includes('two points for a win, ' + k), k);
+    const b = copy(); put(b, y.world); for (const l of [...Object.values(y.points), ...Object.values(y.places), ...Object.values(y.leagues)]) put(b, l);
+    sy.writeYear(b, y.year); sy.writeOldYears(b, y.year); put2(b, y.leagues['French rules of 2001 left out']);
+    const s = scan.scan(b, orig, { maker: false }), all = labels(s).join('\n'), name = y.year + '-' + String(y.year + 1).slice(2);
+    assert.strictEqual(s.unknownBytes, 0, name);
+    for (const k of Object.keys(y.points)) assert.ok(all.includes('Time Machine ' + name + ': two points for a win, ' + k), k);
+    for (const k of Object.keys(y.leagues)) assert.ok(all.includes('Time Machine ' + name + ': ' + k), k);
     assert.ok(all.includes('World Cups and European Championships')); for (const k of Object.keys(y.places)) assert.match(all, new RegExp('promotion and relegation[:,] ' + k, 'i'));
+    // the seasons share changes: only the season of the start year gives its name
+    for (const l of labels(s)) assert.ok(!/^Time Machine/.test(l) || l.startsWith('Time Machine ' + name), name + ': ' + l);
+    // half of the leagues of the time is an unknown change
+    const [o, old] = y.leagues['leagues of the time'].find(x => x[1] !== x[2]), half = Uint8Array.from(b); half.set(Buffer.from(old, 'hex'), o);
+    assert.ok(scan.scan(half, orig, { maker: false }).unknownBytes > 1000, name + ' half');
   }
+});
+
+test('an old start year without the seasons of CM Start Year 2.9 gets a note', { skip }, () => {
+  const note = (year, f) => { const b = copy(); sy.writeYear(b, year); f(b); return known.seasonsNote(b, orig); };
+  for (const [y, re] of [[1970, /no league match/], [1979, /no league match/], [1980, /World Cup qualifiers/], [1990, /World Cup qualifiers/]]) { assert.match(note(y, b => sy.writeLongAgo(b, y)), re, String(y)); assert.strictEqual(note(y, b => sy.writeOldYears(b, y)), '', String(y)); }
+  for (const y of [2001, 2026]) assert.strictEqual(note(y, () => {}), '', String(y));
 });
 
 test('no patch of the catalog alone looks like a change of the Builder', { skip }, () => {

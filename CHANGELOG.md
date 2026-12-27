@@ -1,5 +1,11 @@
 # Changelog — CM Patch Manager
 
+## 2.4
+- **Time Machine 1970-71, 1977-78, 1980-81 and 1984-85** (CM Database Builder 3.7 to 4.1): all its changes have a name in the scan, also the league sizes of the season, the leagues of the time (Czechoslovakia, East Germany, Hungary, Spain, France, Holland, Belgium, Portugal, Scotland) and the French rules of 2001 that are left out. Each season shows under its own name. Before, 5,320 to 10,556 bytes of such an exe were unknown changes. Checked with four exes made by the Builder: no unknown byte is left.
+- **CM Start Year 2.9:** the first season that the game reads and the first World Cup qualifiers, for a start before 2001, are part of "Start year"; they were an unknown change.
+- **New note in Patch Check:** an exe with a start year before 2001 that still leaves out every season before 1980 (no league match is played) or still has the first qualifiers of 2004. It says how to put it right with CM Start Year.
+- No patch was added, changed or taken out. Built on cm0102-core 2.8.
+
 ## 2.3
 - **Greek.** The whole window, the menu, the questions and what every patch does. English stays the default: choose EN or ΕΛ at the top right, or View. The names of the patches, the report and the texts of the function map stay in English.
 - **Easier to use:** a guide (How To Use, F1), a line on every page that says what it is for, what a patch does right under its name, dark and light theme at the top right. When a patch is blocked, a click on it says what is in its place.

@@ -165,6 +165,7 @@ function describe(p) {
   for (const [id, s] of Object.entries(states)) patches[id] = { state: s.state, total: s.total, nw: s.nw, old: s.old, other: s.other, by: s.other ? known.blockers(buf, cat.byId.get(id), labels) : [] };
   const problems = check.checkExe(buf, {}).map(x => ({ level: x.level, text: check.describe(x) }));
   if (longAgoStays(buf)) problems.push({ level: 'warn', text: 'The game starts in ' + sy.currentYear(buf) + ', but a fixed date of the transfer lists is still 1997: a game like this can stop with "transfer_manager..cpp 10691". CM Start Year 2.8 or newer puts it right: open this exe there and apply the same start year again.' });
+  const seasons = ORIG && known.seasonsNote(buf, ORIG.buf); if (seasons) problems.push({ level: 'warn', text: seasons });
   Object.assign(out, {
     ok: true, size: buf.length, sha: sh, original, expanded: pt.isExpanded(buf), tapani: pt.isTapani(buf), bosman: findBosman(p),
     year: sy.currentYear(buf), patches, problems,

@@ -19,7 +19,7 @@ function settings(buf) {
   if (year !== sy.BASE_YEAR && year >= sy.MIN_YEAR && year <= sy.MAX_YEAR) {
     const rec = new Map();
     sy.writeYear(Uint8Array.from(buf), year, rec);
-    sy.writeLongAgo(Uint8Array.from(buf), year, rec);
+    sy.writeOldYears(Uint8Array.from(buf), year, rec);
     for (const [o, v] of rec) label(o, v, 'Start year ' + year);
   }
   const t = sy.titles(buf);
@@ -97,4 +97,15 @@ function blockers(buf, p, labels) {
   return [...out];
 }
 
-module.exports = { explain, settings, blockers, NAMES_LABEL };
+// An old start year of CM0102Patcher or of CM Start Year 2.8 and older: the game still reads no season before 1980 and starts
+// the first qualifiers for 2004. Only when those numbers are the original ones ('' = nothing to say).
+function seasonsNote(buf, orig) {
+  const year = sy.currentYear(buf), still = sy.seasonSites(year).filter(([o, y]) => buf[o] === orig[o] && buf[o + 1] === orig[o + 1] && (buf[o] | (buf[o + 1] << 8)) !== y);
+  if (!still.length) return '';
+  const cure = ' CM Start Year 2.9 or newer puts it right: open this exe there, apply the same start year again and start a new game.';
+  return 'The game starts in ' + year + (still.some(([o]) => o === sy.FIXTURES_FROM)
+    ? ', but it still leaves out every season before 1980: no league match is played in them.'
+    : ', but its first World Cup qualifiers are still those of 2004: there are none before.') + cure;
+}
+
+module.exports = { seasonsNote, explain, settings, blockers, NAMES_LABEL };

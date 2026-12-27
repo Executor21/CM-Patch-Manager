@@ -9,6 +9,7 @@ const from = (dir, f) => require(path.resolve(dir, f));
 const version = from(core, 'package.json').version;
 const sizes = from(core, 'src/db/sizesdata.json'), swap = from(core, 'src/db/swapdata.json'), comps = from(core, 'src/db/compsdata.json');
 const { ONOFF } = from(core, 'dist/src/db/onoff.js'), { germanCupFilling } = from(core, 'dist/src/db/comps.js');
+const sy = from(core, 'src/exe/core/startyear.js');
 const runs = (l) => l.map(b => [b.at, b.old, b.new]);
 
 // how many clubs of the lower divisions the German Cup can take: each number of clubs of the cup, with and without the other league sizes
@@ -23,7 +24,12 @@ const dir = path.resolve(app, 'src/core/seasons');
 const seasons = fs.readdirSync(dir).filter(f => /^\d{4}\.json$/.test(f)).sort().map(f => {
   const s = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
   const places = Object.keys(s.patches).filter(k => k.endsWith(':places')), points = Object.keys(s.patches).filter(k => !k.includes(':') && k !== 'world');
-  return { year: Number(f.slice(0, 4)), world: runs(s.patches.world), points: Object.fromEntries(points.map(k => [k, runs(s.patches[k])])), places: Object.fromEntries(places.map(k => [k.slice(0, -7), runs(s.patches[k])])) };
+  // leagues: divisions with sizes that League Sizes does not have (sizes), and the leagues that take another nation's place or that only this season has (era)
+  // france: places where Start Year writes the year and the Builder another number (the French rules of 2001 that a season does not use)
+  const year = Number(f.slice(0, 4)), own = new Map(); sy.writeYear(new Uint8Array(0x8dc000), year, own);
+  const france = s.startYear.filter(x => x.new.length === 2 && own.has(x.at) && own.get(x.at) !== parseInt(x.new, 16));
+  const extra = (s.extraSizes || []).flatMap(x => x.bytes), leagues = { ...(extra.length && { 'league sizes': runs(extra) }), ...(s.era && { 'leagues of the time': runs(s.era.bytes) }), ...(france.length && { 'French rules of 2001 left out': runs(france) }) };
+  return { year, leagues, world: runs(s.patches.world), points: Object.fromEntries(points.map(k => [k, runs(s.patches[k])])), places: Object.fromEntries(places.map(k => [k.slice(0, -7), runs(s.patches[k])])) };
 });
 
 const out = {

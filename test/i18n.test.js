@@ -41,6 +41,9 @@ test('names of the changes of CM Database Builder', () => {
   for (const c of D.cups) l.push('Cup: ' + c.name + ', number of clubs, rounds, prize money, draw (CM Database Builder)', c.name + ': rounds, draw');
   for (const p of Object.keys(D.places)) l.push('Nation swap: Yugoslavia in the place of ' + p + ' (CM Database Builder or Database Tool)', 'Nation swap: continental cups of ' + p + ' (CM Database Builder or Database Tool)');
   for (const s of D.seasons) for (const k of Object.keys(s.points)) l.push('Time Machine 1980-81: two points for a win, ' + k + ' (CM Database Builder)');
+  for (const s of D.seasons) for (const k of Object.keys(s.leagues)) l.push('Time Machine ' + s.year + '-' + String(s.year + 1).slice(2) + ': ' + k + ' (CM Database Builder)', k);
+  const cure = ' CM Start Year 2.9 or newer puts it right: open this exe there, apply the same start year again and start a new game.';
+  l.push('The game starts in 1970, but it still leaves out every season before 1980: no league match is played in them.' + cure, 'The game starts in 1990, but its first World Cup qualifiers are still those of 2004: there are none before.' + cure);
   greek(l);
 });
 test('questions and errors', () => greek(['Put in X?', 'Take out X, Y?', 'Undo "Put in X"?', 'Put in X (took out Y)', 'Took out X', 'X clashes with Y', 'X is not put in', 'X is not taken out', 'Take Y out and put X in?', 'It also needs: A, B (they are put in too).', 'About 1541 bytes change. All old bytes were checked: they are what the patch expects.',
