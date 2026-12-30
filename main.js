@@ -14,6 +14,7 @@ const pf = require('./src/core/patchfile');
 const journal = require('./src/core/journal');
 const report = require('./src/core/report');
 const known = require('./src/core/known');
+const solver = require('./src/core/solve');
 const EL = require('./src/renderer/lang_el');
 
 const APP_NAME = 'CM Patch Manager';
@@ -57,8 +58,9 @@ function buildMenu() {
     ] },
     { label: T('&View'), submenu: [
       { label: T('&Patches'), accelerator: 'CmdOrCtrl+1', click: () => send('tabPatches') },
-      { label: T('&Unknown Changes'), accelerator: 'CmdOrCtrl+2', click: () => send('tabUnknown') },
-      { label: T('&History'), accelerator: 'CmdOrCtrl+3', click: () => send('tabHistory') },
+      { label: T('&Check And Fix'), accelerator: 'CmdOrCtrl+2', click: () => send('tabFix') },
+      { label: T('&Unknown Changes'), accelerator: 'CmdOrCtrl+3', click: () => send('tabUnknown') },
+      { label: T('&History'), accelerator: 'CmdOrCtrl+4', click: () => send('tabHistory') },
       { type: 'separator' },
       { label: T('&Dark Theme'), type: 'radio', checked: dark, click: () => send('themeDark') },
       { label: T('&Light Theme'), type: 'radio', checked: !dark, click: () => send('themeLight') },
@@ -305,6 +307,21 @@ ipcMain.handle('patch:remove', async (_e, id) => {
     const a = await ask({ type: 'question', message: 'Take out ' + listNames(ids) + '?', detail: lines.join('\n\n'), buttons: ['Take out', 'Cancel'], defaultId: 0, cancelId: 1 });
     if (a.response !== 0) return describe(CUR.path);
     journal.commit(CUR.path, buf, plan.buf, 'Took out ' + listNames(ids), ids);
+    return describe(CUR.path);
+  } catch (e) { await tell('Nothing was written', friendly(e), 'warning'); return describe(CUR.path); }
+});
+
+// ---- the problems of the exe and their ways out
+const solveCtx = () => ({ bosman: !!findBosman(CUR.path) });
+ipcMain.handle('solve:list', () => (CUR ? solver.problems(CUR.buf, ORIG && ORIG.buf, solveCtx()) : []));
+ipcMain.handle('solve:apply', async (_e, picks) => {
+  if (!CUR) return null;
+  try {
+    const before = readExe(CUR.path), r = solver.solve(before, ORIG && ORIG.buf, picks, solveCtx());
+    if (Buffer.compare(Buffer.from(before), Buffer.from(r.buf)) === 0) { await tell('Nothing to write', r.notes.join('\n') || 'The exe stays as it is.'); return describe(CUR.path); }
+    const a = await ask({ type: 'question', message: 'Write these changes?', detail: r.notes.join('\n') + '\n\nEverything goes in as one change: Edit > Undo takes all of it back.', buttons: ['Write Them', 'Cancel'], defaultId: 0, cancelId: 1 });
+    if (a.response !== 0) return describe(CUR.path);
+    journal.commit(CUR.path, before, r.buf, 'Check And Fix: ' + r.notes.join(' '), r.ids);
     return describe(CUR.path);
   } catch (e) { await tell('Nothing was written', friendly(e), 'warning'); return describe(CUR.path); }
 });

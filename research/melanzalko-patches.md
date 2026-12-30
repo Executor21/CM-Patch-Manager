@@ -65,7 +65,7 @@ Original posts have more screenshots/options. Long cave patches are NOT copied h
 - Not copied in full: items 12,17,18 per-byte string lists; 20-24 redirect lists; the 33 option-font redirects in 22 (tail unseen).
 
 ---
-# Other champman0102 topics read 2026-12-19 (for tools; raw page-1 dumps in champman-raw/)
+# Other champman0102 topics read 2026-12-19 (for tools; the raw pages are kept apart from the source)
 
 ## t=11157 "Known bugs" (Rudi Assauer, Nov 2026, 78 posts/4 pages; only page 1 read) - code reading of clean 3.9.68, file offset = address - 0x400000
 Candidate byte patches posted (author: not tested in game):

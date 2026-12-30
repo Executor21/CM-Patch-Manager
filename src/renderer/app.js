@@ -33,6 +33,7 @@ function tab(name) {
   document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.tab === name));
   document.querySelectorAll('.page').forEach(p => p.classList.toggle('hidden', p.id !== 'page-' + name));
   document.querySelector('main').scrollTop = 0;
+  if (name === 'fix' && EXE && EXE.ok && !FIX) loadFix();
   if (name === 'unknown' && EXE && EXE.ok && !SCAN) rescan();
 }
 document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => tab(b.dataset.tab)));
@@ -60,9 +61,10 @@ function renderExe() {
 }
 
 async function load(r) {
-  EXE = r; SCAN = null; SELG = null; SELR = null;
+  EXE = r; SCAN = null; SELG = null; SELR = null; FIX = null;
   if (r && r.catalogChanged) await refreshInfo();
   renderExe(); renderUnknown();
+  if (r && r.ok) loadFix(); else renderFix();
   if (r && r.ok && !$('page-unknown').classList.contains('hidden')) rescan();
 }
 async function choose() { const r = await window.api.choose(); if (r) load(r); }
@@ -163,6 +165,32 @@ async function refreshInfo() {
   $('fGroup').innerHTML = '<option value="all">All Groups</option>' + groups.map(g => '<option value="' + esc(g) + '">' + esc(g) + '</option>').join('');
   $('fGroup').value = groups.includes(gc) ? gc : 'all';
 }
+
+// ------------------------------------------------------------ problems and their ways out
+let FIX = null, PICKS = {}, fixSeq = 0;
+const LEVEL = { stop: ['bad', 'Stops The Game'], warn: ['part', 'Warning'], tip: ['off', 'Suggestion'] };
+async function loadFix() {
+  const my = ++fixSeq; FIX = null; renderFix();
+  const l = await window.api.problems(); if (my !== fixSeq) return;
+  FIX = l; PICKS = Object.fromEntries(l.map(p => [p.id, p.recommended])); renderFix();
+}
+const works = (w) => w !== 'leave' && w !== 'hand';
+function renderFix() {
+  const top = $('fixTop'), body = $('fixBody'), count = $('fixCount'), n = FIX ? FIX.filter(p => p.level !== 'tip').length : 0;
+  count.textContent = n; count.classList.toggle('hidden', !n);
+  if (!EXE || !EXE.ok) { top.innerHTML = '<span class="muted">Choose the game\'s cm0102.exe.</span>'; body.innerHTML = ''; return; }
+  if (!FIX) { top.innerHTML = '<span class="muted">Checking the exe...</span>'; body.innerHTML = ''; return; }
+  const auto = FIX.filter(p => works(p.recommended)).length, hand = FIX.filter(p => p.recommended === 'hand').length;
+  const same = FIX.every(p => PICKS[p.id] === p.recommended), any = Object.values(PICKS).some(works);
+  top.innerHTML = '<b>Recommended</b><p><span>' + (!FIX.length ? 'Everything is in order.' : auto ? auto + ' of ' + FIX.length + ' findings are put right in one go with the ways that are marked.' : hand ? 'What is left needs you.' : 'What is left does no harm.') + '</span></p>'
+    + (any ? '<button id="bFixAll" class="btn def">' + (same ? 'Do All Recommended' : 'Do What Is Chosen') + '</button> ' : '') + (same ? '' : '<button id="bFixBack" class="btn">Choose The Recommended Again</button>');
+  body.innerHTML = FIX.map(p => '<div class="problem"><b>' + esc(p.title) + '</b> <span class="pill ' + LEVEL[p.level][0] + '">' + LEVEL[p.level][1] + '</span><div class="muted">' + esc(p.info) + '</div>'
+    + p.options.map(o => '<label class="way' + (o.id === p.recommended ? ' rec' : '') + '"><input type="radio" name="' + esc('w ' + p.id) + '" data-id="' + esc(p.id) + '" value="' + o.id + '"' + (PICKS[p.id] === o.id ? ' checked' : '') + '><b>' + esc(o.label) + '</b>' + (o.id === p.recommended ? ' <span class="pill on">Recommended</span>' : '') + '<div class="muted small">' + esc(o.text) + '</div></label>').join('') + '</div>').join('');
+  const go = $('bFixAll'), back = $('bFixBack');
+  if (go) go.addEventListener('click', async () => { go.disabled = true; const r = await window.api.solve(PICKS); if (r) load(r); });
+  if (back) back.addEventListener('click', () => { PICKS = Object.fromEntries(FIX.map(p => [p.id, p.recommended])); renderFix(); });
+}
+$('fixBody').addEventListener('change', (e) => { const i = e.target; if (i.dataset.id) { PICKS[i.dataset.id] = i.value; renderFix(); } });
 
 // ------------------------------------------------------------ unknown changes
 async function rescan() {
@@ -292,6 +320,7 @@ document.addEventListener('keydown', (e) => { if (ASK && e.key === 'Escape') ans
 const GUIDE = [
   ['Put A Patch In', ['Choose the cm0102.exe of your game.', 'In Patches, click a name to read what it does.', 'Click Put In. A box says what will change. Say yes, and it is done.', 'Close the game first: Windows does not let anyone change an exe that is running.']],
   ['Go Back', ['Take Out removes one patch. Edit > Undo The Last Change takes one step back. In History, Restore The Backup brings back the exe from before the first change.']],
+  ['Check And Fix', ['Shows what is not right in the exe: a patch that is only half there, a patch without the one that it needs, a start year that is not whole. Every problem has its ways out, and one is marked Recommended. Do All Recommended does them in one go, and one Undo takes all of it back.']],
   ['What The Colours Say', ['In The Exe: your game has it. Not In: you can put it in. Partly In: only a part of it is there. Blocked: something else is written in the same place. Click the patch to see what.']],
   ['Needs And Clashes', ['Some patches need another one. It goes in together with them. Two patches that clash cannot be in the same exe: the tool offers to replace one with the other.']],
   ['Unknown Changes', ['Shows everything that is different from the original exe, and who made it. League sizes, promotion, cups and the Time Machine belong to a database: change them in CM Database Builder, not here.']],
@@ -316,6 +345,7 @@ async function init() {
     else if (a === 'restore') { const r = await window.api.restoreBackup(); if (r) load(r); }
     else if (a === 'rescan') { tab('unknown'); rescan(); }
     else if (a === 'tabPatches') tab('patches');
+    else if (a === 'tabFix') tab('fix');
     else if (a === 'tabUnknown') tab('unknown');
     else if (a === 'tabHistory') tab('history');
     else if (a === 'themeDark') setTheme('dark');
@@ -324,7 +354,7 @@ async function init() {
     else if (a === 'langEl') setLang('el');
     else if (a === 'guide') showGuide();
     else if (a === 'about') showModal('<b>CM Patch Manager</b><br>Version ' + esc(INFO.version) + '<br><br>Shows which patches the original Championship Manager 01/02 exe (cm0102.exe 3.9.68) has, puts patches in and takes them out after checking every old byte, and finds changes that no known patch explains.<br><br>'
-      + 'Patches: CM0102Patcher by Nick (with work by Tapani, Saturn, xeno and the champman0102.co.uk community), the match engine, display and benchmark patches of Agevak (github.com/agevak/CM0102), the fault behind More Staff Rows found by maxevans60 (CM 01/02 Bosman Edition), and the .patch files of the community, by their authors. Function and variable names: CM 01/02 function map by maxevans60 (CC BY 4.0, github.com/maxevans60/cm0102-function-map). Disassembly: Capstone.<br><br>Free and open source software (MIT license): everyone can take the code.<br><a href="https://github.com/Executor21/CM-Patch-Manager" target="_blank">github.com/Executor21/CM-Patch-Manager</a><br><br>\u00a9 2026 Executor21');
+      + 'Patches: CM0102Patcher by Nick (with work by Tapani, Saturn, xeno and the champman0102.co.uk community), the match engine, display and benchmark patches of Agevak (github.com/agevak/CM0102), the fault behind More Staff Rows found by maxevans60 (CM 01/02 Bosman Edition), and the .patch files of the community, by their authors. Function and variable names: CM 01/02 function map by maxevans60 (CC BY 4.0, github.com/maxevans60/cm0102-function-map). Disassembly: Capstone.<br><br>Free and open source software (MIT license): everyone can take the code.<br>Parts of CM 01-02 Bosman Edition (maxevans60): PolyForm Noncommercial, not for sale.<br><a href="https://github.com/Executor21/CM-Patch-Manager" target="_blank">github.com/Executor21/CM-Patch-Manager</a><br><br>\u00a9 2026 Executor21');
   });
   renderExe(); renderUnknown();
   if (s.exe) { const r = await window.api.describe(s.exe); if (r) load(r); }

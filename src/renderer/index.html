@@ -23,6 +23,7 @@
 </div>
 <div class="tabs">
   <button class="tab on" data-tab="patches">Patches</button>
+  <button class="tab" data-tab="fix">Check And Fix <span id="fixCount" class="count hidden"></span></button>
   <button class="tab" data-tab="unknown">Unknown changes</button>
   <button class="tab" data-tab="history">History</button>
   <span class="grow"></span>
@@ -44,6 +45,13 @@
       </div>
       <div id="patchNote" class="info small"></div>
       <table class="list" id="patchTable"><thead><tr><th>Patch</th><th>In the exe?</th><th>Needs / clashes with</th><th></th></tr></thead><tbody id="patchBody"></tbody></table>
+    </section>
+  </div>
+  <div id="page-fix" class="page hidden">
+    <section class="box">
+      <div class="hint">Every problem has its ways out, and one of them is marked Recommended. The button does what is chosen in one go, and one Undo takes all of it back.</div>
+      <div id="fixTop" class="advice"></div>
+      <div id="fixBody"></div>
     </section>
   </div>
   <div id="page-unknown" class="page hidden">

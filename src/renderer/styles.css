@@ -145,3 +145,7 @@ table.list tr.grp .ghelp { font-weight:400; margin-top:2px; }
 .top { padding:12px 12px 0; } .toolbar.gap, .code.gap { margin-top:8px; }
 .bar .k, .bar .u { min-width:0; }
 .bar .u { min-width:2px; }
+.count { display:inline-block; min-width:18px; padding:0 5px; margin-left:4px; border-radius:9px; background:var(--warn); color:#111; font-size:12px; font-weight:600; text-align:center; } .count.hidden { display:none; }
+.advice { border:1px solid var(--accent); border-radius:4px; padding:10px 14px; margin-bottom:10px; } .advice p { margin:4px 0 8px; line-height:1.5; }
+.problem { border:1px solid var(--line); border-radius:4px; padding:10px 14px; margin-bottom:8px; line-height:1.5; }
+.way { display:block; padding:5px 8px 5px 28px; margin-top:6px; border-radius:4px; position:relative; } .way input { position:absolute; left:6px; top:8px; margin:0; } .way.rec { background:rgba(63,167,255,.08); }

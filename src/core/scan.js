@@ -14,7 +14,7 @@ function loadMakers() {
       const p = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(MAKER_DIR, f))).toString('utf8'));
       const vals = new Uint8Array(p.size), mask = new Uint8Array(p.size);
       for (const [o, b64] of p.runs) { const b = Buffer.from(b64, 'base64'); vals.set(b, o); mask.fill(1, o, o + b.length); }
-      const tail = Buffer.from(p.tail, 'base64'); vals.set(tail, 0x6dc000);
+      const tail = Buffer.from(p.tail, 'base64'); vals.set(tail, 0x6dc000); mask.fill(1, 0x6dc000, 0x6dc000 + tail.length);
       return { id: p.id, title: p.title, vals, mask, size: p.size };
     });
   }

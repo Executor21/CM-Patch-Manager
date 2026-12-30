@@ -13,6 +13,8 @@ contextBridge.exposeInMainWorld('api', {
   describeRange: (off, len) => inv('range:describe', off, len),
   apply: (id) => inv('patch:apply', id),
   remove: (id) => inv('patch:remove', id),
+  problems: () => inv('solve:list'),
+  solve: (picks) => inv('solve:apply', picks),
   undo: () => inv('exe:undo'),
   restoreBackup: () => inv('exe:restoreBackup'),
   addPatchFile: () => inv('patchfile:add'),

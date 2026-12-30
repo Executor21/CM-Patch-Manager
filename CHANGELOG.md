@@ -1,5 +1,12 @@
 # Changelog — CM Patch Manager
 
+## 2.5
+- **New page, Check And Fix:** everything that is wrong or missing in the exe in one list, each with its ways out in plain words and one marked Recommended. "Do All Recommended" does them all, and one Undo takes all of it back. It finds: patches that are in only partly, patches that lack another patch they need, two patches that clash, jumps into code that is not there, an old start year with a missing fix, and patches that a normal exe has.
+- **CM 65-66 v3 and CM 77-78 v3:** the scan knows the exes that come with the new versions of these two databases. Before, 98,717 and 34,028 bytes of them were unknown changes; now none is left. The older versions are still known.
+- **Fix:** in the exes of database makers up to 9,169 bytes of the added part were reported as unknown, although they belong to the maker's changes.
+- The recommendations leave the exe of a database maker as its maker made it.
+- No patch was added, changed or taken out. Built on cm0102-core 3.2.
+
 ## 2.4
 - **Time Machine 1970-71, 1977-78, 1980-81 and 1984-85** (CM Database Builder 3.7 to 4.1): all its changes have a name in the scan, also the league sizes of the season, the leagues of the time (Czechoslovakia, East Germany, Hungary, Spain, France, Holland, Belgium, Portugal, Scotland) and the French rules of 2001 that are left out. Each season shows under its own name. Before, 5,320 to 10,556 bytes of such an exe were unknown changes. Checked with four exes made by the Builder: no unknown byte is left.
 - **CM Start Year 2.9:** the first season that the game reads and the first World Cup qualifiers, for a start before 2001, are part of "Start year"; they were an unknown change.

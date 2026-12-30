@@ -3,6 +3,48 @@
 (function (root) {
   'use strict';
   const text = {
+    // problems and their ways out
+    "&Check And Fix": "Έλεγχος Και &Διόρθωση",
+    "Check And Fix": "Έλεγχος Και Διόρθωση",
+    "Recommended": "Προτείνεται",
+    "Stops The Game": "Σταματά Το Παιχνίδι",
+    "Warning": "Προειδοποίηση",
+    "Suggestion": "Πρόταση",
+    "Every problem has its ways out, and one of them is marked Recommended. The button does what is chosen in one go, and one Undo takes all of it back.": "Κάθε πρόβλημα έχει τις λύσεις του, και μία έχει την ένδειξη Προτείνεται. Το κουμπί κάνει μαζί όσα είναι επιλεγμένα, και μία Αναίρεση τα παίρνει όλα πίσω.",
+    "Shows what is not right in the exe: a patch that is only half there, a patch without the one that it needs, a start year that is not whole. Every problem has its ways out, and one is marked Recommended. Do All Recommended does them in one go, and one Undo takes all of it back.": "Δείχνει τι δεν είναι σωστό στο exe: ένα patch που υπάρχει μισό, ένα patch χωρίς αυτό που χρειάζεται, μια χρονιά έναρξης που δεν είναι ολόκληρη. Κάθε πρόβλημα έχει τις λύσεις του, και μία έχει την ένδειξη Προτείνεται. Το «Όλα Τα Προτεινόμενα» τις κάνει μαζί, και μία Αναίρεση τα παίρνει όλα πίσω.",
+    "Checking the exe...": "Έλεγχος του exe...",
+    "Everything is in order.": "Όλα είναι εντάξει.",
+    "What is left needs you.": "Ό,τι μένει χρειάζεται εσένα.",
+    "What is left does no harm.": "Ό,τι μένει δεν κάνει κακό.",
+    "Do All Recommended": "Όλα Τα Προτεινόμενα",
+    "Do What Is Chosen": "Κάνε Ό,τι Είναι Επιλεγμένο",
+    "Choose The Recommended Again": "Ξανά Οι Προτεινόμενες Επιλογές",
+    "Leave It": "Άφησέ Το",
+    "Nothing is written.": "Δεν γράφεται τίποτα.",
+    "Change It Yourself": "Άλλαξέ Το Εσύ",
+    "Take out the patch that you put in last, or restore the backup on the page History.": "Βγάλε το patch που έβαλες τελευταίο, ή επανάφερε το αντίγραφο στη σελίδα Ιστορικό.",
+    "Put In The Rest": "Βάλε Και Το Υπόλοιπο",
+    "The missing bytes of the patch are written.": "Γράφονται τα bytes του patch που λείπουν.",
+    "Take It Out": "Βγάλε Το",
+    "The original code comes back.": "Ξαναμπαίνει ο αρχικός κώδικας.",
+    "Put In What It Needs": "Βάλε Αυτό Που Χρειάζεται",
+    "Code that jumps into nothing": "Κώδικας που πηδά στο κενό",
+    "Repair": "Διόρθωση",
+    "The missing numbers are written, the same as CM Start Year writes.": "Γράφονται οι αριθμοί που λείπουν, οι ίδιοι που γράφει το CM Start Year.",
+    "Start a new game after it.": "Μετά ξεκίνα νέο παιχνίδι.",
+    "A fixed date of the transfer lists is still 1997: a game like this can stop with \"transfer_manager..cpp 10691\".": "Μια σταθερή ημερομηνία στις λίστες μεταγραφών είναι ακόμα 1997: ένα τέτοιο παιχνίδι μπορεί να σταματήσει με \"transfer_manager..cpp 10691\".",
+    "The game leaves out every season before 1980: no league match is played in them.": "Το παιχνίδι αφήνει έξω κάθε σεζόν πριν το 1980: δεν παίζεται κανένα ματς πρωταθλήματος σε αυτές.",
+    "The first World Cup qualifiers are still those of 2004.": "Τα πρώτα προκριματικά Μουντιάλ είναι ακόμα αυτά του 2004.",
+    "Some of the usual patches are not in": "Λείπουν μερικά από τα συνηθισμένα patches",
+    "CM0102Patcher ticks these by itself for an exe that it has not changed yet.": "Αυτά τα τικάρει μόνο του το CM0102Patcher σε exe που δεν έχει αλλάξει ακόμα.",
+    "Put Them In": "Βάλε Τα",
+    "Nothing to write": "Δεν υπάρχει κάτι να γραφτεί",
+    "The exe stays as it is.": "Το exe μένει όπως είναι.",
+    "Write these changes?": "Να γραφτούν αυτές οι αλλαγές;",
+    "Everything goes in as one change: Edit > Undo takes all of it back.": "Όλα γράφονται ως μία αλλαγή: το Επεξεργασία > Αναίρεση τα παίρνει όλα πίσω.",
+    "Write Them": "Γράψε Τες",
+    "The numbers of the start year are whole.": "Οι αριθμοί της χρονιάς έναρξης είναι ολόκληροι.",
+    "These changes would leave code that crashes the game, so nothing was written.": "Αυτές οι αλλαγές θα άφηναν κώδικα που ρίχνει το παιχνίδι, οπότε δεν γράφτηκε τίποτα.",
     // menu bar
     '&File': '&Αρχείο', '&Edit': '&Επεξεργασία', '&View': '&Προβολή', '&Help': '&Βοήθεια', '&Open cm0102.exe…': 'Ά&νοιγμα Του cm0102.exe…', 'Open The Game &Folder': 'Άνοιγμα Του &Φακέλου Του Παιχνιδιού',
     'Choose The &Original Exe For The Comparison…': 'Επιλογή Του Αρ&χικού Exe Για Τη Σύγκριση…', '&Add A .patch File…': '&Προσθήκη Αρχείου .patch…', '&Save The Report…': 'Απο&θήκευση Αναφοράς…',
@@ -89,6 +131,7 @@
     'A patch that says "not tested in game" was only checked in the code. Keep a copy of your saves.': 'Ένα patch που γράφει «δεν δοκιμάστηκε στο παιχνίδι» ελέγχθηκε μόνο στον κώδικα. Κράτα αντίγραφο από τα saves σου.',
     // about
     'Shows which patches the original Championship Manager 01/02 exe (cm0102.exe 3.9.68) has, puts patches in and takes them out after checking every old byte, and finds changes that no known patch explains.': 'Δείχνει ποια patches έχει το αρχικό exe του Championship Manager 01/02 (cm0102.exe 3.9.68), βάζει και βγάζει patches αφού ελέγξει κάθε παλιό byte, και βρίσκει αλλαγές που δεν εξηγεί κανένα γνωστό patch.',
+    'Parts of CM 01-02 Bosman Edition (maxevans60): PolyForm Noncommercial, not for sale.': 'Κομμάτια του CM 01-02 Bosman Edition (maxevans60): PolyForm Noncommercial, δεν πωλούνται.',
     'Free and open source software (MIT license): everyone can take the code.': 'Δωρεάν λογισμικό ανοιχτού κώδικα (άδεια MIT): μπορεί ο καθένας να πάρει τον κώδικα.',
     // nations of the league places
     'Argentina': 'Αργεντινή', 'Belgium': 'Βέλγιο', 'Brazil': 'Βραζιλία', 'Bulgaria': 'Βουλγαρία', 'Croatia': 'Κροατία', 'Czechoslovakia': 'Τσεχοσλοβακία', 'Denmark': 'Δανία', 'East Germany': 'Ανατολική Γερμανία', 'England': 'Αγγλία', 'Finland': 'Φινλανδία', 'France': 'Γαλλία', 'Germany': 'Γερμανία', 'Greece': 'Ελλάδα', 'Holland': 'Ολλανδία', 'Hungary': 'Ουγγαρία',
@@ -100,6 +143,10 @@
   const note = (rest, one) => { for (let i = rest.indexOf(': '); i >= 0; i = rest.indexOf(': ', i + 1)) { const t = sentences(rest.slice(i + 2), one); if (t) return 'Σημείωση: ' + rest.slice(0, i) + ': ' + t; } const t = sentences(rest, one); return 'Σημείωση: ' + (t || rest); };
   const sentences = (s, one) => { const w = one(s); if (w !== null) return w; const l = s.split(/(?<=[.!?]) (?=[A-Z0-9])/).map(x => one(x)); return l.length > 1 && l.every(x => x !== null) ? l.join(' ') : null; };
   const patterns = [
+    [/^(\d+) of (\d+) findings are put right in one go with the ways that are marked\.$/, '$1 από $2 ευρήματα διορθώνονται μαζί με τις λύσεις που έχουν την ένδειξη.'],
+    [/^(.+) is only partly in the exe$/, 'Το $1 υπάρχει μόνο κατά ένα μέρος στο exe'], [/^(\d+) of (\d+) bytes are there\.$/, 'Υπάρχουν $1 από $2 bytes.'], [/^It also needs: (.+)\.$/, 'Χρειάζεται και: $1.'],
+    [/^(.+) stands without a patch that it needs$/, 'Το $1 είναι χωρίς ένα patch που χρειάζεται'], [/^Missing: (.+)\.$/, 'Λείπει: $1.'], [/^These go in: (.+)\.$/, 'Μπαίνουν: $1.'], [/^(.+) does not suit this start year$/, 'Το $1 δεν ταιριάζει σε αυτή τη χρονιά έναρξης'],
+    [/^The start year (\d+) is not whole$/, 'Η χρονιά έναρξης $1 δεν είναι ολόκληρη'], [/^Taken out: (.+)\.$/, 'Βγήκαν: $1.'], [/^Put in: (.+)\.$/, 'Μπήκαν: $1.'], [/^Not possible: (.+)\.$/, 'Δεν γίνεται: $1.'], [/^Check And Fix: (.+)$/, 'Έλεγχος Και Διόρθωση: $1'],
     [/^Version ([\d.]+)$/, 'Έκδοση $1'],
     [/^([\d,]+) bytes?$/, n => many(n, 'byte', 'bytes')], [/^· ([\d,]+) bytes ·$/, '· $1 bytes ·'],
     [/^(\d+) of (\d+) known patches are in this exe\.$/, '$1 από τα $2 γνωστά patches υπάρχουν σε αυτό το exe.'],
