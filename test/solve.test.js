@@ -34,5 +34,5 @@ test('Load All Competitions with a start before 2001 comes out', { skip }, () =>
   const x = S.problems(b, orig).find(p => p.id === 'rule:loadallcomps'); assert.strictEqual(x.recommended, 'remove'); const r = all(b); assert.deepStrictEqual(r.left, []);
 });
 test('exes of the makers of old databases are recognised to the last byte, and nothing in them is called a fault', { skip: process.env.MAKER_EXES ? skip : 'MAKER_EXES not set (exes with ; between them)' }, () => {
-  for (const f of process.env.MAKER_EXES.split(';')) { const b = new Uint8Array(fs.readFileSync(f)); assert.strictEqual(scan.scan(b, orig).unknownBytes, 0, f); assert.deepStrictEqual(S.problems(b, orig).map(p => [p.id, p.recommended]).filter(p => p[1] !== 'leave'), [], f); }
+  for (const f of process.env.MAKER_EXES.split(';')) { const b = new Uint8Array(fs.readFileSync(f)); const s = scan.scan(b, orig); assert.strictEqual(s.unknownBytes, 0, f); assert.deepStrictEqual(s.explained.map(e => e.label).filter(l => /CM Database Builder/.test(l)), [], f); assert.deepStrictEqual(S.problems(b, orig).map(p => [p.id, p.recommended]).filter(p => p[1] !== 'leave'), [], f); }
 });

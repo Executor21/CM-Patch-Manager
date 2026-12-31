@@ -25,12 +25,15 @@ const seasons = fs.readdirSync(dir).filter(f => /^\d{4}\.json$/.test(f)).sort().
   const s = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
   const places = Object.keys(s.patches).filter(k => k.endsWith(':places')), points = Object.keys(s.patches).filter(k => !k.includes(':') && k !== 'world');
   // leagues: divisions with sizes that League Sizes does not have (sizes), and the leagues that take another nation's place or that only this season has (era)
-  // france: places where Start Year writes the year and the Builder another number (the French rules of 2001 that a season does not use)
-  const year = Number(f.slice(0, 4)), own = new Map(); sy.writeYear(new Uint8Array(0x8dc000), year, own);
-  const france = s.startYear.filter(x => x.new.length === 2 && own.has(x.at) && own.get(x.at) !== parseInt(x.new, 16));
+  // france: places where the Builder writes another number than Start Year, or where Start Year writes nothing (the French rules of 2001 that a season does not use)
+  const year = Number(f.slice(0, 4)), own = new Map(); { const b = new Uint8Array(0x8dc000); sy.writeYear(b, year, own); sy.writeOldYears(b, year, own); }
+  const france = s.startYear.filter(x => x.new.length === 2 && own.get(x.at) !== parseInt(x.new, 16));
   const extra = (s.extraSizes || []).flatMap(x => x.bytes), leagues = { ...(extra.length && { 'league sizes': runs(extra) }), ...(s.era && { 'leagues of the time': runs(s.era.bytes) }), ...(france.length && { 'French rules of 2001 left out': runs(france) }) };
   return { year, leagues, world: runs(s.patches.world), points: Object.fromEntries(points.map(k => [k, runs(s.patches[k])])), places: Object.fromEntries(places.map(k => [k.slice(0, -7), runs(s.patches[k])])) };
 });
+
+// points for a win: for each league its code, [with three points, with two points] for each number of clubs that the tools give it
+const points = Object.values(from(app, 'src/core/pointsdata.json')).map(l => ({ name: l.comp, at: l.at, code: l.code }));
 
 const out = {
   core: version, builder: from(app, 'package.json').version.replace(/\.0$/, ''),
@@ -48,7 +51,10 @@ const out = {
   cups: Object.values(comps.cups).map(c => ({ name: c.name, shapes: c.shapes.map(s => ({ at: s.at, code: s.new, table: s.table, rounds: s.rounds.length, extra: runs(s.extra) })) })),
   filling: [...filling.values()],
   seasons,
+  // what the Builder up to 4.4 wrote in another way for the four seasons that it had (taken from its data, tools/older-seasons.json)
+  older: require('./older-seasons.json'),
+  points,
 };
 fs.writeFileSync(path.join(__dirname, '..', 'data', 'builder-changes.json'), JSON.stringify(out));
 console.log('cm0102-core ' + version + ', CM Database Builder ' + out.builder + ': ' + Object.keys(out.sizes).length + ' league sizes, ' + Object.keys(out.places).length + ' places, ' + out.switches.length + ' switches, '
-  + Object.keys(out.promotion).length + ' nations with promotion, ' + out.cups.length + ' cups, ' + out.seasons.length + ' season(s)');
+  + Object.keys(out.promotion).length + ' nations with promotion, ' + out.cups.length + ' cups, ' + out.seasons.length + ' season(s), ' + out.points.length + ' leagues with points for a win');

@@ -73,6 +73,11 @@ function scan(buf, orig, opts = {}) {
       if (m && i < m.size && m.mask[i] && m.vals[i] === buf[i]) makerBytes.set(m.title, (makerBytes.get(m.title) || 0) + 1);
       else stillUnknown.push(i);
     }
+    // the exe of a maker has two points for a win and swapped nations of its own: such a byte is the maker's, not a change of our tools
+    if (m) for (const i of diff) {
+      const l = labels.get(i);
+      if (i < tailAt && i < m.size && l && / \(CM Database /.test(l) && m.mask[i] && m.vals[i] === buf[i]) { makerBytes.set(m.title, (makerBytes.get(m.title) || 0) + 1); const n = explainedBy.get(l) - 1; if (n) explainedBy.set(l, n); else explainedBy.delete(l); }
+    }
   } else stillUnknown.push(...unknown);
   for (const [t, c] of makerBytes) explainedBy.set('Code of the database maker: ' + t, c);
 
