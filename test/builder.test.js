@@ -115,21 +115,61 @@ test('cups: every cup has a name with what was chosen, and a value that the Buil
 
 test('German Cup and Time Machine', { skip }, () => {
   for (const l of D.filling) only(put(copy(), l), 'Cup: German Cup, clubs of the lower divisions (CM Database Builder)', 'filling');
-  assert.deepStrictEqual(D.seasons.map(s => s.year), [1970, 1977, 1980, 1984]);
+  assert.deepStrictEqual(D.seasons.map(s => s.year), Array.from({ length: 36 }, (_, i) => 1965 + i));
   for (const y of D.seasons) {
     const b = copy(); put(b, y.world); for (const l of [...Object.values(y.points), ...Object.values(y.places), ...Object.values(y.leagues)]) put(b, l);
-    sy.writeYear(b, y.year); sy.writeOldYears(b, y.year); put2(b, y.leagues['French rules of 2001 left out']);
+    sy.writeYear(b, y.year); sy.writeOldYears(b, y.year); for (const l of [...Object.values(y.leagues), ...Object.values(y.places), ...Object.values(y.points), y.world]) put2(b, l);
     const s = scan.scan(b, orig, { maker: false }), all = labels(s).join('\n'), name = y.year + '-' + String(y.year + 1).slice(2);
     assert.strictEqual(s.unknownBytes, 0, name);
-    for (const k of Object.keys(y.points)) assert.ok(all.includes('Time Machine ' + name + ': two points for a win, ' + k), k);
+    for (const [k, l] of Object.entries(y.points)) if (l.some(x => x[1] !== x[2])) assert.ok(all.includes('Time Machine ' + name + ': two points for a win' + (k === 'points' ? '' : ', ' + k)), name + ' ' + k);
     for (const k of Object.keys(y.leagues)) assert.ok(all.includes('Time Machine ' + name + ': ' + k), k);
     assert.ok(all.includes('World Cups and European Championships')); for (const k of Object.keys(y.places)) assert.match(all, new RegExp('promotion and relegation[:,] ' + k, 'i'));
     // the seasons share changes: only the season of the start year gives its name
     for (const l of labels(s)) assert.ok(!/^Time Machine/.test(l) || l.startsWith('Time Machine ' + name), name + ': ' + l);
+    // an exe of the Builder up to 4.4
+    const o44 = D.older.find(o => o.year === y.year);
+    if (o44) {
+      const older = Uint8Array.from(b); for (const l of [...Object.values(y.leagues).slice(-1), y.world]) for (const [o, was] of l) older.set(Buffer.from(was, 'hex'), o);
+      sy.writeYear(older, y.year); sy.writeOldYears(older, y.year); for (const l of [...Object.values(o44.leagues), o44.world]) put2(older, l);
+      const r = scan.scan(older, orig, { maker: false }); assert.strictEqual(r.unknownBytes, 0, name + ' older'); assert.deepStrictEqual(new Set(labels(r)), new Set(labels(s)), name + ' older');
+    }
     // half of the leagues of the time is an unknown change
-    const [o, old] = y.leagues['leagues of the time'].find(x => x[1] !== x[2]), half = Uint8Array.from(b); half.set(Buffer.from(old, 'hex'), o);
-    assert.ok(scan.scan(half, orig, { maker: false }).unknownBytes > 1000, name + ' half');
+    const pts = (o) => D.points.some(l => o >= l.at && o < l.at + l.code[0][0].length / 2), [o, old] = y.leagues['leagues of the time'].find(x => x[1] !== x[2] && !pts(x[0])), half = Uint8Array.from(b); half.set(Buffer.from(old, 'hex'), o);
+    // it loses its name; the leagues of the season before or after can be the same but for that place
+    assert.ok(!builder.find(half).some(x => x.label.startsWith('Time Machine ' + name + ': leagues of the time')), name + ' half');
   }
+});
+
+test('points for a win: every league has a name with two and with three points, half of one has not', { skip }, () => {
+  assert.strictEqual(D.points.length, 69);
+  for (const l of D.points) l.code.forEach(([three, two], i) => {
+    const place = Buffer.from(orig.subarray(l.at, l.at + three.length / 2)).toString('hex'); if (!i) assert.strictEqual(place, three, l.name);
+    const b = copy(); b.set(Buffer.from(two, 'hex'), l.at);
+    const found = builder.find(b); assert.ok(found.some(x => x.label === 'Two points for a win: ' + l.name + ' (CM Database Builder)'), l.name + ' ' + i);
+    if (i) return;
+    assert.strictEqual(scan.scan(b, orig, { maker: false }).unknownBytes, 0, l.name);
+    const diff = [...Buffer.from(two, 'hex')].flatMap((v, k) => (v === orig[l.at + k] ? [] : [l.at + k]));
+    if (diff.length > 1) { b[diff[0]] = orig[diff[0]]; assert.ok(scan.scan(b, orig, { maker: false }).unknownBytes > 0, l.name + ' half'); }
+  });
+  const all = copy(); for (const l of D.points) all.set(Buffer.from(l.code[0][1], 'hex'), l.at);
+  const s = scan.scan(all, orig, { maker: false }); assert.strictEqual(s.unknownBytes, 0); assert.strictEqual(labels(s).length, 69);
+});
+
+test('a season of the Time Machine where the user changed the points of some leagues', { skip }, () => {
+  for (const year of [1970, 1984, 1996]) {
+    const y = D.seasons.find(s => s.year === year), b = copy(), name = 'Time Machine ' + year + '-' + (year + 1) % 100;
+    for (const l of [y.world, ...Object.values(y.points), ...Object.values(y.places)]) put2(b, l);
+    sy.writeYear(b, year); sy.writeOldYears(b, year); for (const l of [...Object.values(y.leagues), ...Object.values(y.places), ...Object.values(y.points), y.world]) put2(b, l);
+    let n = 0; const is = (l, h) => Buffer.from(b.subarray(l.at, l.at + h.length / 2)).toString('hex') === h;
+    D.points.forEach((l, i) => { if (i % 2) return; for (const [three, two] of l.code) { if (is(l, three)) b.set(Buffer.from(two, 'hex'), l.at); else if (is(l, two)) b.set(Buffer.from(three, 'hex'), l.at); else continue; n++; break; } });
+    const s = scan.scan(b, orig, { maker: false }); assert.ok(n > 25, String(n)); assert.strictEqual(s.unknownBytes, 0, name);
+    assert.ok(labels(s).includes(name + ': leagues of the time (CM Database Builder)')); assert.ok(labels(s).filter(l => / points for a win: /.test(l)).length > 10);
+    for (const l of labels(s)) assert.ok(!/^Time Machine/.test(l) || l.startsWith(name), l);
+  }
+});
+
+test('the first World Cup of a start in 2005 to 2025 belongs to the start year', { skip }, () => {
+  for (const y of [2005, 2009, 2013, 2017, 2021, 2025]) { const b = copy(); sy.writeYear(b, y); sy.writeOldYears(b, y); const s = scan.scan(b, orig, { maker: false }); assert.strictEqual(s.unknownBytes, 0, String(y)); assert.deepStrictEqual(labels(s), ['Start year ' + y]); }
 });
 
 test('an old start year without the seasons of CM Start Year 2.9 gets a note', { skip }, () => {

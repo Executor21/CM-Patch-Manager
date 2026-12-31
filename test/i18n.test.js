@@ -40,7 +40,9 @@ test('names of the changes of CM Database Builder', () => {
   for (const p of Object.keys(D.promotion)) { l.push('Promotion and relegation: ' + p + ' (CM Database Builder)', p); assert.match(tr(p), /[Α-Ω]/, p); }
   for (const c of D.cups) l.push('Cup: ' + c.name + ', number of clubs, rounds, prize money, draw (CM Database Builder)', c.name + ': rounds, draw');
   for (const p of Object.keys(D.places)) l.push('Nation swap: Yugoslavia in the place of ' + p + ' (CM Database Builder or Database Tool)', 'Nation swap: continental cups of ' + p + ' (CM Database Builder or Database Tool)');
-  for (const s of D.seasons) for (const k of Object.keys(s.points)) l.push('Time Machine 1980-81: two points for a win, ' + k + ' (CM Database Builder)');
+  for (const s of D.seasons) for (const k of Object.keys(s.points)) l.push('Time Machine 1980-81: two points for a win' + (k === 'points' ? '' : ', ' + k) + ' (CM Database Builder)');
+  for (const p of D.points) l.push('Two points for a win: ' + p.name + ' (CM Database Builder)', 'Three points for a win: ' + p.name + ' (CM Database Builder)', p.name + ', two points', p.name + ', three points');
+  l.push('Points For A Win');
   for (const s of D.seasons) for (const k of Object.keys(s.leagues)) l.push('Time Machine ' + s.year + '-' + String(s.year + 1).slice(2) + ': ' + k + ' (CM Database Builder)', k);
   const cure = ' CM Start Year 2.9 or newer puts it right: open this exe there, apply the same start year again and start a new game.';
   l.push('The game starts in 1970, but it still leaves out every season before 1980: no league match is played in them.' + cure, 'The game starts in 1990, but its first World Cup qualifiers are still those of 2004: there are none before.' + cure);

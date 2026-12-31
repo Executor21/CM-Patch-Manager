@@ -201,6 +201,7 @@ async function rescan() {
 }
 // the changes that a tool makes for a database can be many (51 cups): one line for each kind, that opens
 const KIND = [[/^League sizes of ([\d-]+): (.+)$/, 'League Sizes', m => m[2] + ', ' + m[1]], [/^Promotion and relegation: (.+)$/, 'Promotion And Relegation'], [/^Cup: ([^,]+)(?:, (.+))?$/, 'Cups', m => m[1] + (m[2] ? ': ' + m[2] : '')],
+  [/^(Two|Three) points for a win: (.+)$/, 'Points For A Win', m => m[2] + ', ' + m[1].toLowerCase() + ' points'],
   [/^Nation swap: (.+)$/, 'Nation Swaps'], [/^Time Machine ([\d-]+): (.+)$/, m => 'Time Machine ' + m[1], m => m[2]]];
 const OPENED = new Set();
 function explainedHtml(list) {
@@ -323,7 +324,7 @@ const GUIDE = [
   ['Check And Fix', ['Shows what is not right in the exe: a patch that is only half there, a patch without the one that it needs, a start year that is not whole. Every problem has its ways out, and one is marked Recommended. Do All Recommended does them in one go, and one Undo takes all of it back.']],
   ['What The Colours Say', ['In The Exe: your game has it. Not In: you can put it in. Partly In: only a part of it is there. Blocked: something else is written in the same place. Click the patch to see what.']],
   ['Needs And Clashes', ['Some patches need another one. It goes in together with them. Two patches that clash cannot be in the same exe: the tool offers to replace one with the other.']],
-  ['Unknown Changes', ['Shows everything that is different from the original exe, and who made it. League sizes, promotion, cups and the Time Machine belong to a database: change them in CM Database Builder, not here.']],
+  ['Unknown Changes', ['Shows everything that is different from the original exe, and who made it. League sizes, promotion, cups, points for a win and the Time Machine belong to a database: change them in CM Database Builder, not here.']],
   ['Good To Know', ['Works only with the original exe, version 3.9.68. The launcher of CM 01-02 Bosman Edition does not start a changed exe.', 'A patch that says "not tested in game" was only checked in the code. Keep a copy of your saves.']],
 ];
 const showGuide = () => showModal('<div class="guideText">' + GUIDE.map(([h, l]) => '<h3>' + h + '</h3>' + l.map(t => '<div>' + esc(t) + '</div>').join('')).join('') + '</div>', true);

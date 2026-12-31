@@ -1,5 +1,12 @@
 # Changelog — CM Patch Manager
 
+## 2.6
+- **Time Machine, every season from 1965-66 to 2000-01** (CM Database Builder up to 4.6): all 36 seasons have their name in the scan, with their leagues, points for a win, World Cups and European Championships. 2.5 knew four of them and showed the changes of the others as unknown. Exes of older versions of the Builder keep their names. Checked with 72 exes made by the Builder: no unknown byte is left.
+- **Points For A Win:** two or three points have a name for each of the 69 leagues, in a group of their own. This works also when the points of a league were changed after a season of the Time Machine.
+- **CM Start Year 3.1:** the first World Cup of a game that starts in 2005, 2009, 2013, 2017, 2021 or 2025 is part of "Start year"; it was an unknown change.
+- **Fix:** in the exe of a database maker (CM 65-66 to 84-85) the two points for a win and the swapped nations are counted as the maker's code, not as changes of CM Database Builder.
+- No patch was added, changed or taken out. Built on cm0102-core 3.7.
+
 ## 2.5
 - **New page, Check And Fix:** everything that is wrong or missing in the exe in one list, each with its ways out in plain words and one marked Recommended. "Do All Recommended" does them all, and one Undo takes all of it back. It finds: patches that are in only partly, patches that lack another patch they need, two patches that clash, jumps into code that is not there, an old start year with a missing fix, and patches that a normal exe has.
 - **CM 65-66 v3 and CM 77-78 v3:** the scan knows the exes that come with the new versions of these two databases. Before, 98,717 and 34,028 bytes of them were unknown changes; now none is left. The older versions are still known.
