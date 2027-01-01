@@ -200,7 +200,7 @@ async function rescan() {
   renderUnknown();
 }
 // the changes that a tool makes for a database can be many (51 cups): one line for each kind, that opens
-const KIND = [[/^League sizes of ([\d-]+): (.+)$/, 'League Sizes', m => m[2] + ', ' + m[1]], [/^Promotion and relegation: (.+)$/, 'Promotion And Relegation'], [/^Cup: ([^,]+)(?:, (.+))?$/, 'Cups', m => m[1] + (m[2] ? ': ' + m[2] : '')],
+const KIND = [[/^League sizes of ([\d-]+): (.+)$/, 'League Sizes', m => m[2] + ', ' + m[1]], [/^League sizes of the user: (.+)$/, 'League Sizes'], [/^Promotion and relegation: (.+)$/, 'Promotion And Relegation'], [/^Cup: ([^,]+)(?:, (.+))?$/, 'Cups', m => m[1] + (m[2] ? ': ' + m[2] : '')],
   [/^(Two|Three) points for a win: (.+)$/, 'Points For A Win', m => m[2] + ', ' + m[1].toLowerCase() + ' points'],
   [/^Nation swap: (.+)$/, 'Nation Swaps'], [/^Time Machine ([\d-]+): (.+)$/, m => 'Time Machine ' + m[1], m => m[2]]];
 const OPENED = new Set();

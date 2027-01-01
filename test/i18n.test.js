@@ -42,7 +42,8 @@ test('names of the changes of CM Database Builder', () => {
   for (const p of Object.keys(D.places)) l.push('Nation swap: Yugoslavia in the place of ' + p + ' (CM Database Builder or Database Tool)', 'Nation swap: continental cups of ' + p + ' (CM Database Builder or Database Tool)');
   for (const s of D.seasons) for (const k of Object.keys(s.points)) l.push('Time Machine 1980-81: two points for a win' + (k === 'points' ? '' : ', ' + k) + ' (CM Database Builder)');
   for (const p of D.points) l.push('Two points for a win: ' + p.name + ' (CM Database Builder)', 'Three points for a win: ' + p.name + ' (CM Database Builder)', p.name + ', two points', p.name + ', three points');
-  l.push('Points For A Win');
+  l.push('Points For A Win', 'League Sizes', 'League sizes of the user: Greece 20, 18 (CM Database Builder)', 'Names Of The Competitions By Year (CM Database Builder)', 'South American Cups Of The Time (CM Database Builder)', "European Cups Of The Time, With The Cup Winners' Cup (CM Database Builder)", 'No Empty Years In The History Of These Cups (CM Database Builder)');
+  for (const p of ['England', 'Italy', 'Germany', 'Spain', 'France', 'Holland', 'Belgium', 'Turkey', 'Russia', 'Croatia', 'Scotland', 'Northern Ireland', 'Sweden', 'Denmark', 'Japan', 'Greece', 'Portugal']) { l.push(p + ' 24, 22'); assert.match(tr(p), /[Α-Ω]/, p); }
   for (const s of D.seasons) for (const k of Object.keys(s.leagues)) l.push('Time Machine ' + s.year + '-' + String(s.year + 1).slice(2) + ': ' + k + ' (CM Database Builder)', k);
   const cure = ' CM Start Year 2.9 or newer puts it right: open this exe there, apply the same start year again and start a new game.';
   l.push('The game starts in 1970, but it still leaves out every season before 1980: no league match is played in them.' + cure, 'The game starts in 1990, but its first World Cup qualifiers are still those of 2004: there are none before.' + cure);

@@ -12,9 +12,10 @@ const { ONOFF } = from(core, 'dist/src/db/onoff.js'), { germanCupFilling } = fro
 const sy = from(core, 'src/exe/core/startyear.js');
 const runs = (l) => l.map(b => [b.at, b.old, b.new]);
 
-// how many clubs of the lower divisions the German Cup can take: each number of clubs of the cup, with and without the other league sizes
-const filling = new Map();
-comps.cups.GerCup.shapes.forEach((_s, shape) => { for (const sized of [[], ['Germany']]) {
+// how many clubs of the lower divisions the German Cup can take: each number of clubs of the cup, with every number of clubs of the two German divisions
+// that League Sizes can write (own numbers and those of a season)
+const filling = new Map(), free = from(core, 'src/db/freesizes.json'), german = ['German First Division', 'German Second Division'].map(d => [free[d].min, free[d].max]);
+comps.cups.GerCup.shapes.forEach((_s, shape) => { for (const sized of [[], ['Germany'], ...Array.from({ length: german[0][1] - german[0][0] + german[1][1] - german[1][0] + 1 }, (_, i) => new Map([['german first division', german[0][0]], ['german second division', german[1][0] + i]]))]) {
   const p = germanCupFilling(new Map([['GerCup', { shape }]]), sized);
   if (p) filling.set(p.bytes[0].new, runs(p.bytes));
 } });
@@ -51,10 +52,19 @@ const out = {
   cups: Object.values(comps.cups).map(c => ({ name: c.name, shapes: c.shapes.map(s => ({ at: s.at, code: s.new, table: s.table, rounds: s.rounds.length, extra: runs(s.extra) })) })),
   filling: [...filling.values()],
   seasons,
-  // what the Builder up to 4.4 wrote in another way for the four seasons that it had (taken from its data, tools/older-seasons.json)
+  // what older versions of the Builder wrote in another way (taken from their data, tools/older-seasons.json)
   older: require('./older-seasons.json'),
   points,
+  // own numbers of clubs, and those of a season (League Sizes)
+  free,
+  // the cups of the time: their code, and the place for the clubs of the first season; the names of the competitions by year; no empty years in the history
+  cwc: (c => ({ runs: runs(c.bytes), realAt: c.realAt, realRoom: c.realRoom }))(from(app, 'src/core/cwcdata.json')),
+  southam: (c => ({ runs: runs(c.bytes), realAt: c.realAt, realRoom: c.realRoom }))(from(app, 'src/core/southamdata.json')),
+  cupnames: (c => ({ runs: runs(c.bytes), namesAt: c.namesAt, namesRoom: c.namesRoom }))(from(app, 'src/core/cupnamesdata.json')),
+  emptyrows: { runs: runs(from(app, 'src/core/emptyrowsdata.json').bytes) },
 };
+// the code of the library that reads the numbers of clubs out of an exe, as one file
+require(path.resolve(core, 'node_modules/esbuild')).buildSync({ entryPoints: [path.resolve(core, 'src/db/sizes.ts')], outfile: path.join(__dirname, '..', 'src', 'core', 'sizes.js'), bundle: true, platform: 'node', format: 'cjs', target: 'node16', logLevel: 'warning', banner: { js: '// Made by npm run builder from cm0102-core (src/db/sizes.ts). Do not edit it here.' } });
 fs.writeFileSync(path.join(__dirname, '..', 'data', 'builder-changes.json'), JSON.stringify(out));
 console.log('cm0102-core ' + version + ', CM Database Builder ' + out.builder + ': ' + Object.keys(out.sizes).length + ' league sizes, ' + Object.keys(out.places).length + ' places, ' + out.switches.length + ' switches, '
   + Object.keys(out.promotion).length + ' nations with promotion, ' + out.cups.length + ' cups, ' + out.seasons.length + ' season(s), ' + out.points.length + ' leagues with points for a win');
