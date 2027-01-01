@@ -1,5 +1,14 @@
 # Changelog — CM Patch Manager
 
+## 2.7
+**The scan knows everything that CM Database Builder 4.7 writes in an exe.**
+- **League Sizes:** own numbers of clubs in 17 nations and the sizes of any season from 1965-66 to 2000-01 have their name, with the nation and the numbers: "League sizes of the user: Greece 20, 18".
+- **The cups of the time:** the Cup Winners' Cup with the old Champions Cup and UEFA Cup, the South American cups, the names of the competitions by year, and the history of these cups without empty years.
+- **Time Machine:** 30 of the 36 seasons have new league sizes in Builder 4.7. Exes of Builder 4.5 and 4.6, and of 4.1 to 4.4, keep their names too.
+- **German Cup:** its clubs of the lower divisions have a name with every number of clubs in the two German divisions.
+- A patch is not written over these changes, and not taken out where they are.
+- No patch was added, changed or taken out. Built on cm0102-core 3.9.
+
 ## 2.6
 - **Time Machine, every season from 1965-66 to 2000-01** (CM Database Builder up to 4.6): all 36 seasons have their name in the scan, with their leagues, points for a win, World Cups and European Championships. 2.5 knew four of them and showed the changes of the others as unknown. Exes of older versions of the Builder keep their names. Checked with 72 exes made by the Builder: no unknown byte is left.
 - **Points For A Win:** two or three points have a name for each of the 69 leagues, in a group of their own. This works also when the points of a league were changed after a season of the Time Machine.

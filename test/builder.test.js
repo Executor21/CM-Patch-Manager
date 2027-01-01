@@ -126,15 +126,17 @@ test('German Cup and Time Machine', { skip }, () => {
     assert.ok(all.includes('World Cups and European Championships')); for (const k of Object.keys(y.places)) assert.match(all, new RegExp('promotion and relegation[:,] ' + k, 'i'));
     // the seasons share changes: only the season of the start year gives its name
     for (const l of labels(s)) assert.ok(!/^Time Machine/.test(l) || l.startsWith('Time Machine ' + name), name + ': ' + l);
-    // an exe of the Builder up to 4.4
-    const o44 = D.older.find(o => o.year === y.year);
-    if (o44) {
-      const older = Uint8Array.from(b); for (const l of [...Object.values(y.leagues).slice(-1), y.world]) for (const [o, was] of l) older.set(Buffer.from(was, 'hex'), o);
-      sy.writeYear(older, y.year); sy.writeOldYears(older, y.year); for (const l of [...Object.values(o44.leagues), o44.world]) put2(older, l);
+    // an exe of the Builder up to 4.4 (four seasons), and one of 4.5 or 4.6 (30 seasons have other leagues now)
+    const earlier = builder.OLDER.filter(o => o.year === y.year);
+    for (const o of earlier) {
+      const older = Uint8Array.from(b), part = o.leagues['leagues of the time'] ? 'leagues of the time' : 'French rules of 2001 left out';
+      for (const l of [y.leagues[part], ...(o.world.length ? [y.world] : [])]) for (const [at, was] of l) older.set(Buffer.from(was, 'hex'), at);
+      sy.writeYear(older, y.year); sy.writeOldYears(older, y.year); for (const l of [...Object.entries(y.leagues).filter(x => x[0] !== part).map(x => x[1]), ...Object.values(y.places), ...Object.values(y.points), ...Object.values(o.leagues), o.world.length ? o.world : y.world]) put2(older, l);
       const r = scan.scan(older, orig, { maker: false }); assert.strictEqual(r.unknownBytes, 0, name + ' older'); assert.deepStrictEqual(new Set(labels(r)), new Set(labels(s)), name + ' older');
     }
     // half of the leagues of the time is an unknown change
-    const pts = (o) => D.points.some(l => o >= l.at && o < l.at + l.code[0][0].length / 2), [o, old] = y.leagues['leagues of the time'].find(x => x[1] !== x[2] && !pts(x[0])), half = Uint8Array.from(b); half.set(Buffer.from(old, 'hex'), o);
+    const both = earlier.map(o => o.leagues['leagues of the time']).filter(Boolean).map(l => new Set(l.map(x => x[0])));   // a place that every way of writing the season has
+    const pts = (o) => D.points.some(l => o >= l.at && o < l.at + l.code[0][0].length / 2), [o, old] = y.leagues['leagues of the time'].find(x => x[1] !== x[2] && !pts(x[0]) && both.every(s => s.has(x[0]))), half = Uint8Array.from(b); half.set(Buffer.from(old, 'hex'), o);
     // it loses its name; the leagues of the season before or after can be the same but for that place
     assert.ok(!builder.find(half).some(x => x.label.startsWith('Time Machine ' + name + ': leagues of the time')), name + ' half');
   }
@@ -170,6 +172,28 @@ test('a season of the Time Machine where the user changed the points of some lea
 
 test('the first World Cup of a start in 2005 to 2025 belongs to the start year', { skip }, () => {
   for (const y of [2005, 2009, 2013, 2017, 2021, 2025]) { const b = copy(); sy.writeYear(b, y); sy.writeOldYears(b, y); const s = scan.scan(b, orig, { maker: false }); assert.strictEqual(s.unknownBytes, 0, String(y)); assert.deepStrictEqual(labels(s), ['Start year ' + y]); }
+});
+
+test('League Sizes: own numbers of clubs in 17 nations have a name, half of them have not', { skip }, () => {
+  const { freeSizeBytes, freeProblem, seasonSizes } = require('../src/core/sizes'), F = D.free, seen = new Set();
+  const PLACES = { England: ['English Premier Division', 'English First Division', 'English Second Division', 'English Third Division', 'English Conference'], Italy: ['Italian Serie A'], Germany: ['German First Division', 'German Second Division'], Spain: ['Spanish First Division', 'Spanish Second Division'], France: ['French First Division', 'French Second Division'], Holland: ['Dutch Premier Division', 'Dutch First Division'], Belgium: ['Belgian First Division', 'Belgian Second Division'], Turkey: ['Turkish Premier Division', 'Turkish 2. Division Category A'], Russia: ['Russian Premier Division', 'Russian First Division'], Croatia: ['Croatian First Division', 'Croatian Second Division North', 'Croatian Second Division South'], Scotland: ['Scottish First Division', 'Scottish Second Division', 'Scottish Third Division'], 'Northern Ireland': ['Northern Irish League Premier Division', 'Northern Irish League First Division'], Sweden: ['Swedish Premier Division'], Denmark: ['Danish Premier Division', 'Danish First Division', 'Danish Second Division'], Japan: ['Japanese J-League 2'], Greece: ['Greek National A Division', 'Greek National B Division'], Portugal: ['Portuguese Premier League', 'Portuguese Second League'] };
+  assert.strictEqual(Object.values(PLACES).flat().length, Object.keys(F).length);
+  for (const [place, divs] of Object.entries(PLACES)) for (const pick of [d => F[d].min, d => F[d].max, d => F[d].min + 1, d => F[d].clubs + 1, d => F[d].clubs - 1]) {
+    const s = Object.fromEntries(divs.map(d => [d, Math.max(F[d].min, Math.min(F[d].max, pick(d)))])); if (place === 'England') Object.assign(s, { [divs[0]]: 24, [divs[1]]: 22, [divs[2]]: 24, [divs[3]]: 22 });
+    if (freeProblem(place, s)) continue; const l = freeSizeBytes(place, s); if (!l.length) continue; seen.add(place);
+    const b = put(copy(), l.map(x => [x.at, x.old, x.new])), r = scan.scan(b, orig, { maker: false }); assert.strictEqual(r.unknownBytes, 0, place + ' ' + Object.values(s)); assert.deepStrictEqual(labels(r), ['League sizes of the user: ' + place + ' ' + Object.values(s).join(', ') + ' (CM Database Builder)']);
+    const x = l.find(x => x.old !== x.new); b.set(Buffer.from(x.old, 'hex'), x.at); assert.ok(scan.scan(b, orig, { maker: false }).unknownBytes > 0, place + ' half');
+  }
+  assert.strictEqual(seen.size, 17, [...seen].join());
+});
+
+test('the cups of the time and the names of the competitions by year have a name, half of one has not', { skip }, () => {
+  const pt = require('../src/cm0102-core/exe/core/patcher'), big = Uint8Array.from(pt.expand(Buffer.from(orig))), base = scan.scan(big, orig, { maker: false }).unknownBytes;
+  for (const [k, label] of [['cwc', "European Cups Of The Time, With The Cup Winners' Cup"], ['southam', 'South American Cups Of The Time'], ['cupnames', 'Names Of The Competitions By Year'], ['emptyrows', 'No Empty Years In The History Of These Cups']]) {
+    const c = D[k], b = Uint8Array.from(big); put2(b, c.runs); if (c.realAt || c.namesAt) b.set([1, 2, 3, 4, 5], c.realAt || c.namesAt);
+    const r = scan.scan(b, orig, { maker: false }); assert.strictEqual(r.unknownBytes, base, k); assert.ok(labels(r).includes(label + ' (CM Database Builder)'), k);
+    const [o] = c.runs[0]; b[o] ^= 1; assert.ok(scan.scan(b, orig, { maker: false }).unknownBytes > base, k + ' half');
+  }
 });
 
 test('an old start year without the seasons of CM Start Year 2.9 gets a note', { skip }, () => {
